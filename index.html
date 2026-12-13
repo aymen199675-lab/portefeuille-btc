@@ -308,7 +308,7 @@ tr[data-a]{cursor:pointer}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=['Crypto','Action','Métal','Indice','ETF','Forex','Matière première','Autre'];
+const CATS=['Crypto','Stablecoin','Action','Métal','Indice','ETF','Forex','Matière première','Autre'];
 const COLORS=['#f7931a','#4f8cff','#16c784','#a78bfa','#f2c94c','#ff6b8a','#22d3ee','#94a3b8','#fb923c','#34d399'];
 $('fcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 
@@ -350,7 +350,9 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const num=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinite(v)?v:NaN};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const normSym=s=>String(s||'').trim().toUpperCase().replace(/[^A-Z0-9._-]/g,'');
+const STABLE={USDC:'BINANCE:USDCUSDT/BINANCE:BTCUSDT',USDT:'1/BINANCE:BTCUSDT',FDUSD:'BINANCE:FDUSDUSDT/BINANCE:BTCUSDT',DAI:'1/BINANCE:BTCUSDT',EURC:'BINANCE:EURUSDT/BINANCE:BTCUSDT',EURI:'BINANCE:EURUSDT/BINANCE:BTCUSDT',EUR:'BINANCE:EURUSDT/BINANCE:BTCUSDT',USD:'1/BINANCE:BTCUSDT'};
 const tvDefault=(sym,cat)=>{
+  if(STABLE[sym])return STABLE[sym];
   if(cat==='Crypto')return sym==='BTC'?'1':`BINANCE:${sym}USDT/BINANCE:BTCUSDT`;
   if(cat==='Métal'||cat==='Forex')return `OANDA:${sym.length===3?sym+'USD':sym}/BINANCE:BTCUSDT`;
   return `${sym}/BINANCE:BTCUSDT`};
@@ -504,7 +506,7 @@ function render(){
 
   let h='';
   {
-    h+=`<div class="acts"><button class="btn pri" data-a="addbtc">Ajouter des BTC</button><button class="btn" data-a="xfer" data-s="BTC">Transférer des BTC</button>${v!=='all'?`<button class="btn" data-a="editwallet" data-w="${esc(v)}">Renommer ou supprimer</button>`:''}</div>`;
+    h+=`<div class="acts"><button class="btn pri" data-a="addbtc">Ajouter des BTC</button><button class="btn" data-a="addst">Ajouter des USDC / EURC</button><button class="btn" data-a="xfer" data-s="BTC">Transférer des BTC</button>${v!=='all'?`<button class="btn" data-a="editwallet" data-w="${esc(v)}">Renommer ou supprimer</button>`:''}</div>`;
     if(R.cash>1e-12){const cur=btcUsd(),avg=R.usdAvg,g=cur&&avg?(cur-avg)/avg:null;h+=`<article class="pos"><div class="ph"><div><div class="sym">BTC</div><div class="nm">Bitcoin disponible</div></div>${g!=null?`<div class="pl ${cls(g)}">${esc(pct(g))}<div class="nm ${cls(g)}">${g>=0?'+':''}${esc(fmtU(Math.abs((cur-avg)*R.cash)).replace(/^/,g<0?'−':''))}</div></div>`:''}</div><div class="grid"><div><span>Quantité</span><b>${esc(fmtB(R.cash))} BTC</b></div><div><span>Valeur en $</span><b>${cur?esc(fmtU(cur*R.cash)):'—'}</b></div><div><span>Prix moyen en $</span><b>${esc(fmtU(avg))}</b></div><div><span>Cours actuel</span><b>${esc(fmtU(cur))}</b></div></div>${avg?'':'<div class="src">Indique le prix d’achat en $ sur tes ajouts de BTC (Journal, puis Modifier) pour voir ton prix moyen.</div>'}<div class="acts"><button class="btn pri" data-a="addbtc">Ajouter</button><button class="btn" data-a="wdbtc">Retirer</button><button class="btn" data-a="xfer" data-s="BTC">Transférer</button><button class="btn" data-a="hist" data-s="BTC">Ordres</button></div></article>`}
     if(!open.length)h+=`<div class="empty">Aucune position ouverte${v!=='all'?' dans ce portefeuille':''}.<br>Touche « + Nouvel ordre » : choisis BTC comme actif pour ajouter des BTC, ou un autre actif pour l’acheter.</div>`}
   for(const a of Object.values(S.alerts||{}).filter(a=>a.hit&&!a.seen))h=`<div class="hit"><span>🔔 <b>${esc(a.sym)}</b> ${a.op==='>'?'a dépassé':'est passé sous'} ${esc(fmtPx(a.px))} BTC</span><button class="btn" data-a="aseen" data-id="${esc(a.id)}">OK</button></div>`+h;
@@ -582,7 +584,7 @@ let side='buy',editId=null;
 function setSide(s){side=s;$('sb').setAttribute('aria-pressed',s==='buy');$('ss').setAttribute('aria-pressed',s==='sell');$('sd').setAttribute('aria-pressed',s==='dep');$('sdhint').hidden=s!=='dep';$('fbtcl').textContent=s==='dep'?'Valeur d’entrée en BTC':'Montant total en BTC';$('fok').textContent=s==='buy'?'Acheter':s==='sell'?'Vendre':'Ajouter';hint()}
 $('sb').onclick=()=>setSide('buy');$('ss').onclick=()=>setSide('sell');$('sd').onclick=()=>setSide('dep');
 const fDef=()=>{const s=normSym($('fsym').value);return s?tvDefault(s,$('fcat').value):''};
-function fillAsset(){const s=normSym($('fsym').value);const a=S.assets[s];if(a){$('fcat').value=a.cat||'Crypto';if(!$('fname').value)$('fname').value=a.name||'';$('ftv').value=a.tv||''}$('ftv').placeholder=fDef()||'BINANCE:ETHBTC';hint();preview('ftv','fpx',fDef)}
+function fillAsset(){const s=normSym($('fsym').value);const a=S.assets[s];if(!a&&STABLE[s])$('fcat').value='Stablecoin';if(a){$('fcat').value=a.cat||'Crypto';if(!$('fname').value)$('fname').value=a.name||'';$('ftv').value=a.tv||''}$('ftv').placeholder=fDef()||'BINANCE:ETHBTC';hint();preview('ftv','fpx',fDef)}
 $('fsym').addEventListener('change',fillAsset);$('fcat').addEventListener('change',fillAsset);
 $('ftv').addEventListener('input',()=>preview('ftv','fpx',fDef));
 function hint(){
@@ -723,6 +725,7 @@ document.addEventListener('click',e=>{
   else if(a==='editx')openX({id:b.dataset.id});
   else if(a==='xfer')openX({sym:s});
   else if(a==='chart')chart(s);
+  else if(a==='addst'){openForm({sym:'USDC',side:'dep'});$('fcat').value='Stablecoin';fillAsset()}
   else if(a==='addbtc')openForm({sym:'BTC',side:'buy'});
   else if(a==='wdbtc')openForm({sym:'BTC',side:'sell'});
   else if(a==='pie'){CFG.pie=b.dataset.m;saveCfg();drawAna()}
