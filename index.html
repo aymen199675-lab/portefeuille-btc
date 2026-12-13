@@ -37,8 +37,13 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav .wrap{display:flex;gap:4px}
 nav button{background:none;border:0;padding:14px;min-height:48px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--or)}
-main{padding:18px 0 110px}
-.pos{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+.wbar{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.wbar button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap}
+.wbar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wbar button small{font-weight:500;opacity:.75;margin-left:6px}
+.wbar .addw{border-style:dashed;color:var(--mute)}
+main{padding:6px 0 110px}
+.pos{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin:12px 0}
 .ph{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .sym{font-size:22px;font-weight:700}
 .nm{color:var(--mute);font-size:14px}
@@ -46,6 +51,8 @@ main{padding:18px 0 110px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:10px;font-size:14px}
 .grid span{color:var(--mute);display:block;font-size:13px}
 .grid b{font-weight:600;overflow-wrap:anywhere}
+.wl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wl span{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 9px}
 .src{font-size:12px;color:var(--mute);margin-top:8px;overflow-wrap:anywhere}
 .src.err{color:var(--down)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -62,6 +69,7 @@ td.n{font-variant-numeric:tabular-nums}
 .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px}
 .tag.b{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
 .tag.s{background:color-mix(in srgb,var(--down) 18%,transparent);color:var(--down)}
+.tag.x{background:color-mix(in srgb,var(--or) 22%,transparent);color:light-dark(#8a4a00,#ffb44d)}
 .lnk{background:none;border:0;color:var(--mute);text-decoration:underline;padding:4px;min-height:32px}
 dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 20px));max-height:calc(100% - 20px);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
@@ -81,18 +89,21 @@ input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px sol
 .hint{font-size:14px;color:var(--mute);margin-top:8px;min-height:1.4em}
 .err{color:var(--down);font-weight:600}
 .fbtn{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-.set{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--card)}
+.fbtn .sp{margin-right:auto}
+.set{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:var(--card)}
 .set h2{margin:0 0 6px;font-size:20px}
 .set p,.set li{margin:6px 0;color:var(--mute);font-size:14px}
 .set code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:13px;overflow-wrap:anywhere}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wrow b{overflow-wrap:anywhere}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90%}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
-  <div class="top"><h1>Portefeuille virtuel en BTC</h1><button class="sync" id="sync">Prix : —</button></div>
+  <div class="top"><h1 id="htitle">Tous mes portefeuilles</h1><button class="sync" id="sync">Prix : —</button></div>
   <div class="big" id="total">— <small>BTC</small></div>
-  <div class="perf" id="perf">Valeur totale du portefeuille</div>
+  <div class="perf" id="perf">Valeur totale</div>
   <div class="kpis">
     <div>BTC disponibles<b id="cash">—</b></div>
     <div>Investi en positions<b id="inv">—</b></div>
@@ -107,14 +118,23 @@ input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px sol
   <button role="tab" id="t-set" aria-selected="false">Réglages</button>
 </div></nav>
 <main><div class="wrap">
+  <div class="wbar" id="wbar" aria-label="Portefeuilles"></div>
   <section id="v-pos"></section>
   <section id="v-jour" hidden></section>
   <section id="v-set" hidden>
     <div class="set">
+      <h2>Mes portefeuilles</h2>
+      <p>Crée un portefeuille par plateforme (Binance, Coinbase, Kraken…) ou par stratégie. Tu peux les renommer, les supprimer et transférer des BTC ou des actifs de l’un à l’autre.</p>
+      <div id="wlist"></div>
+      <div class="fbtn"><button class="btn pri" data-a="newwallet">+ Nouveau portefeuille</button></div>
+    </div>
+    <div class="set">
       <h2>Capital de départ</h2>
-      <p>Le nombre de BTC virtuels avec lesquels le portefeuille démarre. La performance est mesurée par rapport à ce montant.</p>
-      <label for="start">BTC de départ</label>
-      <input id="start" type="number" inputmode="decimal" step="any" min="0" placeholder="1">
+      <p>Le nombre de BTC virtuels avec lesquels tu démarres, et le portefeuille où ils sont déposés. Répartis-les ensuite avec des transferts. La performance globale est mesurée par rapport à ce montant.</p>
+      <div class="row">
+        <div><label for="start">BTC de départ</label><input id="start" type="number" inputmode="decimal" step="any" min="0" placeholder="1"></div>
+        <div><label for="startW">Déposés dans</label><select id="startW"></select></div>
+      </div>
       <div class="fbtn"><button class="btn pri" id="saveStart">Enregistrer</button></div>
     </div>
     <div class="set">
@@ -150,6 +170,7 @@ input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px sol
 <dialog id="dlg"><form id="frm" novalidate>
   <h2 id="fh">Nouvel ordre</h2>
   <div class="seg"><button type="button" id="sb" aria-pressed="true">Acheter</button><button type="button" id="ss" aria-pressed="false">Vendre</button></div>
+  <label for="fw">Portefeuille</label><select id="fw"></select>
   <div class="row">
     <div><label for="fsym">Actif</label><input id="fsym" list="syms" autocomplete="off" placeholder="ETH, AAPL, XAU…" required></div>
     <div><label for="fcat">Marché</label><select id="fcat"></select></div>
@@ -166,7 +187,34 @@ input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px sol
     <div><label for="fdate">Date</label><input id="fdate" type="date"></div>
     <div><label for="fnote">Note <small>(facultatif)</small></label><input id="fnote"></div>
   </div>
-  <div class="fbtn"><button type="button" class="btn dan" id="fdel" hidden>Supprimer</button><button type="button" class="btn" id="fcancel">Annuler</button><button class="btn pri" id="fok">Enregistrer</button></div>
+  <div class="fbtn"><button type="button" class="btn dan sp" id="fdel" hidden>Supprimer</button><button type="button" class="btn" id="fcancel">Annuler</button><button class="btn pri" id="fok">Enregistrer</button></div>
+</form></dialog>
+
+<dialog id="xdlg"><form id="xfrm" novalidate>
+  <h2 id="xh">Transférer</h2>
+  <div class="row">
+    <div><label for="xfrom">De</label><select id="xfrom"></select></div>
+    <div><label for="xto">Vers</label><select id="xto"></select></div>
+  </div>
+  <label for="xsym">Actif</label><select id="xsym"></select>
+  <label for="xqty">Quantité</label><input id="xqty" type="number" inputmode="decimal" step="any" min="0">
+  <div class="hint" id="xhint"></div>
+  <div class="row">
+    <div><label for="xdate">Date</label><input id="xdate" type="date"></div>
+    <div><label for="xnote">Note <small>(facultatif)</small></label><input id="xnote"></div>
+  </div>
+  <div class="fbtn"><button type="button" class="btn dan sp" id="xdel" hidden>Supprimer</button><button type="button" class="btn" id="xcancel">Annuler</button><button class="btn pri">Transférer</button></div>
+</form></dialog>
+
+<dialog id="wdlg"><form id="wfrm" novalidate>
+  <h2 id="wh">Nouveau portefeuille</h2>
+  <label for="wname">Nom du portefeuille</label><input id="wname" maxlength="40" placeholder="Binance, Coinbase, Long terme…">
+  <div id="wdelbox" hidden>
+    <label for="wdest">Si tu le supprimes, déplacer son contenu vers</label><select id="wdest"></select>
+    <p class="hint">Ses BTC, ses actifs et tout son historique d’ordres seront rattachés à ce portefeuille.</p>
+  </div>
+  <div class="hint" id="whint"></div>
+  <div class="fbtn"><button type="button" class="btn dan sp" id="wdel" hidden>Supprimer</button><button type="button" class="btn" id="wcancel">Annuler</button><button class="btn pri">Enregistrer</button></div>
 </form></dialog>
 
 <dialog id="adlg"><form id="afrm" novalidate>
@@ -179,7 +227,7 @@ input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px sol
 </form></dialog>
 
 <dialog id="cdlg"><form id="cfrm" novalidate>
-  <h2>Supprimer cet ordre ?</h2><p class="nm" id="csub"></p>
+  <h2 id="ch">Supprimer ?</h2><p class="nm" id="csub"></p>
   <div class="fbtn"><button type="button" class="btn" id="ccancel">Garder</button><button class="btn pri">Supprimer</button></div>
 </form></dialog>
 
@@ -199,13 +247,22 @@ const COLORS=['#1a1204','#ffffff','#7a3e00','#ffd08a','#4a2a00','#c76a00','#fff1
 $('fcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 
 // ---------- stockage local ----------
-const LS='pfbtc_v1', LSC='pfbtc_cfg';
-let S={settings:{startBtc:null},trades:{},assets:{}};
-let CFG={tdkey:'',every:60};
-try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.settings=v.settings||S.settings;S.trades=v.trades||{};S.assets=v.assets||{}}}catch(e){}
+const LS='pfbtc_v1',LSC='pfbtc_cfg';
+let S={settings:{startBtc:null,startWallet:'main'},wallets:{main:{id:'main',name:'Principal',ord:0}},trades:{},assets:{}};
+let CFG={tdkey:'',every:60,view:'all'};
+function normalize(){
+  if(!S.wallets||!Object.keys(S.wallets).length)S.wallets={main:{id:'main',name:'Principal',ord:0}};
+  const first=wList()[0].id;
+  for(const t of Object.values(S.trades)){if(t.side==='xfer'){if(!S.wallets[t.from])t.from=first;if(!S.wallets[t.to])t.to=first}else if(!t.w||!S.wallets[t.w])t.w=first}
+  if(!S.settings.startWallet||!S.wallets[S.settings.startWallet])S.settings.startWallet=first}
+try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.settings={...S.settings,...(v.settings||{})};S.trades=v.trades||{};S.assets=v.assets||{};if(v.wallets)S.wallets=v.wallets}}catch(e){}
 try{Object.assign(CFG,JSON.parse(localStorage.getItem(LSC)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Impossible d’enregistrer sur cet appareil')}render()};
 const saveCfg=()=>{try{localStorage.setItem(LSC,JSON.stringify(CFG))}catch(e){}};
+const save=()=>{normalize();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Impossible d’enregistrer sur cet appareil')}render()};
+const wList=()=>Object.values(S.wallets).sort((a,b)=>(a.ord??0)-(b.ord??0)||a.name.localeCompare(b.name));
+const wName=id=>S.wallets[id]?.name||'?';
+normalize();
+if(CFG.view!=='all'&&!S.wallets[CFG.view])CFG.view='all';
 
 // ---------- format ----------
 const fmtB=(v,d)=>{if(v==null||!isFinite(v))return '—';const a=Math.abs(v);let dec=d??(a>=100?4:a>=1?6:8);return v.toLocaleString('fr-FR',{minimumFractionDigits:Math.min(dec,2),maximumFractionDigits:dec})};
@@ -222,6 +279,7 @@ const tvDefault=(sym,cat)=>{
   if(cat==='Métal'||cat==='Forex')return `OANDA:${sym.length===3?sym+'USD':sym}/BINANCE:BTCUSDT`;
   return `${sym}/BINANCE:BTCUSDT`};
 const tvUrl=t=>'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(t);
+const wOpts=(sel,excl)=>wList().filter(w=>w.id!==excl).map(w=>`<option value="${esc(w.id)}"${w.id===sel?' selected':''}>${esc(w.name)}</option>`).join('');
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3200)}
 
 // ---------- formules façon TradingView ----------
@@ -255,7 +313,6 @@ function evalE(e,q){
   if(e.s){const v=q(e.s);if(v==null)throw new Error('Pas de cours pour '+e.s);return v}
   const a=evalE(e.a,q);if(e.op==='neg')return -a;const b=evalE(e.b,q);
   return e.op==='+'?a+b:e.op==='-'?a-b:e.op==='*'?a*b:a/b}
-// résolution d'un symbole TradingView vers une source de prix
 function route(s){
   const [ex,tk]=s.includes(':')?s.split(':'):['',s];
   if(CRYPTO_EX.has(ex)||(!ex&&/(USDT|USDC|BTC|FDUSD)$/.test(tk)&&tk.length>5)){
@@ -284,10 +341,8 @@ async function fetchTD(list){
     if(part.length===1){if(j.price)out[part[0]]=parseFloat(j.price)}
     else for(const k of part){if(j[k]?.price)out[k]=parseFloat(j[k].price)}}
   return out}
-function formulasInUse(){
-  const R=compute();const set=new Set();
-  for(const p of Object.values(R.P))if(p.qty>0)set.add(p.f);
-  return [...set]}
+const formulaOf=sym=>{const a=S.assets[sym]||{};return a.tv||tvDefault(sym,a.cat)};
+function formulasInUse(){const L=ledger();const set=new Set();for(const w in L.PW)for(const s in L.PW[w])if(L.PW[w][s].qty>0)set.add(formulaOf(s));return [...set]}
 async function refresh(extra=[]){
   if(running)return;running=true;$('sync').textContent='Prix : mise à jour…';
   const forms=[...formulasInUse(),...extra];
@@ -306,33 +361,47 @@ function livePx(formula){
 let timer;function schedule(){clearInterval(timer);if(CFG.every>0)timer=setInterval(()=>{if(!document.hidden)refresh()},CFG.every*1000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG.every>0&&Date.now()-lastRun>CFG.every*1000)refresh()});
 
-// ---------- calcul (prix moyen pondéré) ----------
-function compute(){
-  const start=S.settings.startBtc||0;
-  const list=Object.values(S.trades).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
-  let cash=start,realized=0;const P={};
+// ---------- registre par portefeuille (prix moyen pondéré) ----------
+function ledger(skipId){
+  const cash={},PW={};let realized={};
+  for(const w of wList()){cash[w.id]=0;PW[w.id]={};realized[w.id]=0}
+  if(S.settings.startBtc!=null)cash[S.settings.startWallet]+=S.settings.startBtc;
+  const list=Object.values(S.trades).filter(t=>t.id!==skipId).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
+  const pos=(w,s)=>(PW[w]??={})[s]??={sym:s,qty:0,cost:0,realized:0,bought:0,n:0};
   for(const t of list){
-    const p=P[t.sym]??={sym:t.sym,qty:0,cost:0,realized:0,bought:0,n:0};p.n++;
-    if(t.side==='buy'){cash-=t.btc;p.qty+=t.qty;p.cost+=t.btc;p.bought+=t.btc}
-    else{const avg=p.qty>0?p.cost/p.qty:0;const q=Math.min(t.qty,p.qty);const c=avg*q;const r=t.btc-c;p.qty-=q;p.cost-=c;p.realized+=r;realized+=r;cash+=t.btc;t._pl=r;if(p.qty<1e-12){p.qty=0;p.cost=0}}}
+    if(t.side==='xfer'){
+      if(t.sym==='BTC'){cash[t.from]-=t.qty;cash[t.to]+=t.qty;continue}
+      const a=pos(t.from,t.sym),b=pos(t.to,t.sym);const q=Math.min(t.qty,a.qty);const c=a.qty>0?a.cost/a.qty*q:0;
+      a.qty-=q;a.cost-=c;if(a.qty<1e-12){a.qty=0;a.cost=0}b.qty+=q;b.cost+=c;b.n++;continue}
+    const p=pos(t.w,t.sym);p.n++;
+    if(t.side==='buy'){cash[t.w]-=t.btc;p.qty+=t.qty;p.cost+=t.btc;p.bought+=t.btc}
+    else{const avg=p.qty>0?p.cost/p.qty:0;const q=Math.min(t.qty,p.qty);const c=avg*q;const r=t.btc-c;p.qty-=q;p.cost-=c;p.realized+=r;p.bought+=0;realized[t.w]+=r;cash[t.w]+=t.btc;t._pl=r;if(p.qty<1e-12){p.qty=0;p.cost=0}}}
+  return {cash,PW,realized,list}}
+function pxOf(sym,avg){
+  const a=S.assets[sym]||{};const f=formulaOf(sym);const L=livePx(f);
+  if(L.v)return {px:L.v,src:'live',at:L.at,f};
+  if(a.px)return {px:a.px,src:'manual',err:L.err,f};
+  return {px:avg,src:'avg',err:L.err,f}}
+function view(v){
+  const L=ledger();const ws=v==='all'?wList().map(w=>w.id):[v];
+  let cash=0,realized=0;const P={};
+  for(const w of ws){cash+=L.cash[w]||0;realized+=L.realized[w]||0;
+    for(const p of Object.values(L.PW[w]||{})){const g=P[p.sym]??={sym:p.sym,qty:0,cost:0,realized:0,bought:0,n:0,in:[]};
+      g.qty+=p.qty;g.cost+=p.cost;g.realized+=p.realized;g.bought+=p.bought;g.n+=p.n;if(p.qty>0)g.in.push([w,p.qty])}}
   let inv=0,val=0;
-  for(const p of Object.values(P)){
-    const a=S.assets[p.sym]||{};const f=a.tv||tvDefault(p.sym,a.cat);
-    p.avg=p.qty>0?p.cost/p.qty:0;
-    const L=livePx(f);
-    if(L.v){p.px=L.v;p.pxSrc='live';p.pxAt=L.at}
-    else if(a.px){p.px=a.px;p.pxSrc='manual';p.pxErr=L.err}
-    else{p.px=p.avg;p.pxSrc='avg';p.pxErr=L.err}
-    p.f=f;p.value=p.qty*p.px;p.unreal=p.value-p.cost;p.unrealPct=p.cost>0?p.unreal/p.cost:0;
-    inv+=p.cost;val+=p.value}
-  return {start,cash,inv,val,total:cash+val,realized,P,list}}
+  for(const p of Object.values(P)){p.avg=p.qty>0?p.cost/p.qty:0;Object.assign(p,pxOf(p.sym,p.avg));
+    p.value=p.qty*p.px;p.unreal=p.value-p.cost;p.unrealPct=p.cost>0?p.unreal/p.cost:0;inv+=p.cost;val+=p.value}
+  return {L,cash,inv,val,total:cash+val,realized,P}}
+function walletValue(w){const R=view(w);return R.total}
 
 // ---------- rendu ----------
 function render(){
-  const R=compute();const started=S.settings.startBtc!=null;
+  const v=CFG.view;const R=view(v);const started=S.settings.startBtc!=null;
+  $('htitle').textContent=v==='all'?'Tous mes portefeuilles':wName(v);
   $('total').innerHTML=(started?esc(fmtB(R.total)):'—')+' <small>BTC</small>';
-  if(started&&R.start>0){const g=R.total-R.start;$('perf').textContent=`${g>=0?'+':''}${fmtB(g)} BTC · ${pct(g/R.start)} depuis le départ (${fmtB(R.start)} BTC)`}
-  else $('perf').textContent='Commence par choisir ton capital de départ en BTC';
+  if(!started)$('perf').textContent='Commence par choisir ton capital de départ en BTC';
+  else if(v==='all'&&S.settings.startBtc>0){const g=R.total-S.settings.startBtc;$('perf').textContent=`${g>=0?'+':''}${fmtB(g)} BTC · ${pct(g/S.settings.startBtc)} depuis le départ (${fmtB(S.settings.startBtc)} BTC)`}
+  else{const u=R.val-R.inv;$('perf').textContent=`Latent sur positions : ${u>=0?'+':''}${fmtB(u)} BTC${R.inv>0?' · '+pct(u/R.inv):''}`}
   $('cash').textContent=started?fmtB(R.cash)+' BTC':'—';
   $('inv').textContent=fmtB(R.inv)+' BTC';
   $('real').textContent=(R.realized>0?'+':'')+fmtB(R.realized)+' BTC';
@@ -341,15 +410,23 @@ function render(){
   const tot=parts.reduce((s,x)=>s+x.v,0)||1;
   $('alloc').innerHTML=parts.map((x,i)=>`<i style="width:${x.v/tot*100}%;background:${COLORS[i%COLORS.length]}"></i>`).join('');
   $('legend').innerHTML=parts.map((x,i)=>`<span style="--c:${COLORS[i%COLORS.length]}">${esc(x.l)} ${esc((x.v/tot*100).toLocaleString('fr-FR',{maximumFractionDigits:1}))} %</span>`).join('');
-  $('syms').innerHTML=Object.keys({...S.assets,...R.P}).map(s=>`<option value="${esc(s)}">`).join('');
+  $('syms').innerHTML=Object.keys(S.assets).map(s=>`<option value="${esc(s)}">`).join('');
+
+  // barre des portefeuilles
+  const ws=wList();
+  $('wbar').innerHTML=`<button data-a="view" data-w="all" aria-pressed="${v==='all'}">Tous</button>`+
+    ws.map(w=>`<button data-a="view" data-w="${esc(w.id)}" aria-pressed="${v===w.id}">${esc(w.name)}<small>${started?esc(fmtB(walletValue(w.id),4)):''}</small></button>`).join('')+
+    `<button class="addw" data-a="newwallet">+ Portefeuille</button>`;
 
   let h='';
-  if(!started)h=`<div class="set"><h2>Bienvenue</h2><p>Indique avec combien de BTC virtuels tu démarres. Tous tes achats et ventes seront ensuite comptés en BTC.</p><label for="start0">BTC de départ</label><input id="start0" type="number" inputmode="decimal" step="any" min="0" value="1"><div class="fbtn"><button class="btn pri" data-a="start0">Démarrer</button></div></div>`;
-  else if(!open.length)h=`<div class="empty">Aucune position ouverte.<br>Appuie sur « + Nouvel ordre » pour acheter ton premier actif en BTC.</div>`;
-  if(lastErr&&open.length)h=`<div class="set"><p class="err">${esc(lastErr)}</p></div>`+h;
+  if(!started)h=`<div class="set"><h2>Bienvenue</h2><p>Indique avec combien de BTC virtuels tu démarres. Tous tes achats et ventes seront ensuite comptés en BTC. Tu pourras créer d’autres portefeuilles (Binance, Coinbase…) et y transférer des BTC.</p><label for="start0">BTC de départ</label><input id="start0" type="number" inputmode="decimal" step="any" min="0" value="1"><div class="fbtn"><button class="btn pri" data-a="start0">Démarrer</button></div></div>`;
+  else{
+    h+=`<div class="acts"><button class="btn" data-a="xfer" data-s="BTC">Transférer des BTC</button>${v!=='all'?`<button class="btn" data-a="editwallet" data-w="${esc(v)}">Renommer ou supprimer</button>`:''}</div>`;
+    if(!open.length)h+=`<div class="empty">Aucune position ouverte${v!=='all'?' dans ce portefeuille':''}.<br>Appuie sur « + Nouvel ordre » pour acheter un actif en BTC.</div>`}
+  if(lastErr&&open.length)h+=`<div class="set"><p class="err">${esc(lastErr)}</p></div>`;
   h+=open.map(p=>{const a=S.assets[p.sym]||{};
-    const src=p.pxSrc==='live'?`Cours en direct · ${new Date(p.pxAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`:p.pxSrc==='manual'?'Prix manuel':'Pas encore de cours : valorisé au prix moyen';
-    const bad=p.pxSrc!=='live'&&p.pxErr;
+    const src=p.src==='live'?`Cours en direct · ${new Date(p.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`:p.src==='manual'?'Prix manuel':'Pas encore de cours : valorisé au prix moyen';
+    const bad=p.src!=='live'&&p.err;
     return `<article class="pos">
     <div class="ph"><div><div class="sym">${esc(p.sym)}</div><div class="nm">${esc(a.name||'')}${a.name?' · ':''}${esc(a.cat||'')}</div></div>
     <div class="pl ${cls(p.unreal)}">${esc(pct(p.unrealPct))}<div class="nm ${cls(p.unreal)}">${p.unreal>=0?'+':''}${esc(fmtB(p.unreal))} BTC</div></div></div>
@@ -361,32 +438,45 @@ function render(){
       <div><span>Coût total</span><b>${esc(fmtB(p.cost))} BTC</b></div>
       <div><span>Réalisé sur ventes</span><b class="${cls(p.realized)}">${p.realized>0?'+':''}${esc(fmtB(p.realized))} BTC</b></div>
     </div>
-    <div class="src${bad?' err':''}">${esc(src)} · ${esc(p.f)}${bad?' · '+esc(p.pxErr):''}</div>
+    ${v==='all'||p.in.length>1?`<div class="wl">${p.in.map(([w,q])=>`<span>${esc(wName(w))} : ${esc(fmtQ(q))}</span>`).join('')}</div>`:''}
+    <div class="src${bad?' err':''}">${esc(src)} · ${esc(p.f)}${bad?' · '+esc(p.err):''}</div>
     <div class="acts">
       <button class="btn pri" data-a="buy" data-s="${esc(p.sym)}">Acheter</button>
       <button class="btn" data-a="sell" data-s="${esc(p.sym)}">Vendre</button>
+      <button class="btn" data-a="xfer" data-s="${esc(p.sym)}">Transférer</button>
       <button class="btn" data-a="chart" data-s="${esc(p.sym)}">Graphique</button>
       <button class="btn" data-a="asset" data-s="${esc(p.sym)}">Réglages</button>
     </div></article>`}).join('');
-  const closed=Object.values(R.P).filter(p=>p.qty===0&&p.n);
+  const closed=Object.values(R.P).filter(p=>p.qty===0&&p.n&&p.bought>0);
   if(closed.length)h+=`<h2 style="font-size:18px;margin:26px 0 8px">Positions clôturées</h2><table><thead><tr><th>Actif</th><th>Investi</th><th>Résultat</th></tr></thead><tbody>${closed.map(p=>`<tr><td><b>${esc(p.sym)}</b></td><td class="n">${esc(fmtB(p.bought))}</td><td class="n ${cls(p.realized)}">${p.realized>0?'+':''}${esc(fmtB(p.realized))} BTC</td></tr>`).join('')}</tbody></table>`;
   $('v-pos').innerHTML=h;
 
-  const L=[...R.list].reverse();
-  $('v-jour').innerHTML=L.length?`<table class="stack"><thead><tr><th>Date</th><th>Ordre</th><th>Actif</th><th>Quantité</th><th>Montant</th><th>Prix / unité</th><th>Résultat</th><th></th></tr></thead><tbody>${L.map(t=>`<tr>
+  // journal
+  const J=[...R.L.list].reverse().filter(t=>v==='all'||t.w===v||t.from===v||t.to===v);
+  $('v-jour').innerHTML=J.length?`<table class="stack"><thead><tr><th>Date</th><th>Ordre</th><th>Actif</th><th>Quantité</th><th>Montant</th><th>Prix / unité</th><th>Résultat</th><th></th></tr></thead><tbody>${J.map(t=>t.side==='xfer'?`<tr>
+    <td>${esc(new Date(t.date+'T12:00').toLocaleDateString('fr-FR'))}</td>
+    <td><span class="tag x">Transfert</span></td>
+    <td><b>${esc(t.sym)}</b><div class="nm">${esc(wName(t.from))} → ${esc(wName(t.to))}</div>${t.note?'<div class="nm">'+esc(t.note)+'</div>':''}</td>
+    <td class="n">${esc(fmtQ(t.qty))}</td><td></td><td></td><td></td>
+    <td><button class="lnk" data-a="editx" data-id="${esc(t.id)}">Modifier</button></td></tr>`:`<tr>
     <td>${esc(new Date(t.date+'T12:00').toLocaleDateString('fr-FR'))}</td>
     <td><span class="tag ${t.side==='buy'?'b':'s'}">${t.side==='buy'?'Achat':'Vente'}</span></td>
-    <td><b>${esc(t.sym)}</b>${t.note?'<div class="nm">'+esc(t.note)+'</div>':''}</td>
+    <td><b>${esc(t.sym)}</b>${v==='all'?'<div class="nm">'+esc(wName(t.w))+'</div>':''}${t.note?'<div class="nm">'+esc(t.note)+'</div>':''}</td>
     <td class="n">${esc(fmtQ(t.qty))}</td>
     <td class="n">${esc(fmtB(t.btc))} BTC</td>
     <td class="n">${esc(fmtPx(t.btc/t.qty))} BTC</td>
     <td class="n ${t.side==='sell'?cls(t._pl):''}">${t.side==='sell'?(t._pl>0?'+':'')+esc(fmtB(t._pl))+' BTC':''}</td>
     <td><button class="lnk" data-a="edit" data-id="${esc(t.id)}">Modifier</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">Aucun ordre pour l’instant.</div>`;
+
+  // réglages
+  $('wlist').innerHTML=ws.map(w=>`<div class="wrow"><div><b>${esc(w.name)}</b><div class="nm">${started?esc(fmtB(walletValue(w.id)))+' BTC':''}</div></div><button class="btn" data-a="editwallet" data-w="${esc(w.id)}">Modifier</button></div>`).join('');
   if(document.activeElement?.id!=='start')$('start').value=S.settings.startBtc??'';
+  if(document.activeElement?.id!=='startW')$('startW').innerHTML=wOpts(S.settings.startWallet);
+  $('add').hidden=!$('v-set').hidden;
 }
 
 // ---------- onglets ----------
-function show(t){for(const k of ['pos','jour','set']){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}}
+function show(t){for(const k of ['pos','jour','set']){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}$('wbar').hidden=t==='set';$('add').hidden=t==='set'}
 $('t-pos').onclick=()=>show('pos');$('t-jour').onclick=()=>show('jour');$('t-set').onclick=()=>show('set');
 $('sync').onclick=()=>refresh();
 
@@ -411,16 +501,19 @@ function fillAsset(){const s=normSym($('fsym').value);const a=S.assets[s];if(a){
 $('fsym').addEventListener('change',fillAsset);$('fcat').addEventListener('change',fillAsset);
 $('ftv').addEventListener('input',()=>preview('ftv','fpx',fDef));
 function hint(){
-  const q=num($('fqty').value),b=num($('fbtc').value),s=normSym($('fsym').value);const R=compute();const p=R.P[s];
+  const q=num($('fqty').value),b=num($('fbtc').value),s=normSym($('fsym').value),w=$('fw').value;const L=ledger(editId);
   let m='';if(q>0&&b>0)m=`Prix : ${fmtPx(b/q)} BTC par ${s||'unité'}`;
-  if(side==='buy'){const cash=R.cash+(editId&&S.trades[editId]?.side==='buy'?S.trades[editId].btc:0);m+=(m?' · ':'')+`Disponible : ${fmtB(cash)} BTC`}
-  else m+=(m?' · ':'')+`Détenu : ${p?fmtQ(p.qty):0} ${s}`;
+  if(side==='buy')m+=(m?' · ':'')+`Disponible dans ${wName(w)} : ${fmtB(L.cash[w])} BTC`;
+  else m+=(m?' · ':'')+`Détenu dans ${wName(w)} : ${fmtQ(L.PW[w]?.[s]?.qty||0)} ${s}`;
   $('fhint').textContent=m;$('fhint').classList.remove('err')}
-['fqty','fbtc','fsym'].forEach(i=>$(i).addEventListener('input',hint));
+['fqty','fbtc','fsym'].forEach(i=>$(i).addEventListener('input',hint));$('fw').addEventListener('change',hint);
 $('fqty').addEventListener('change',()=>{if($('fbtc').value)return;const L=livePx($('ftv').value.trim()||fDef());const q=num($('fqty').value);if(L.v&&q>0){$('fbtc').value=+(L.v*q).toFixed(8);hint()}});
 function openForm(o={}){
   editId=o.id||null;const t=editId?S.trades[editId]:null;
   $('fh').textContent=t?'Modifier l’ordre':'Nouvel ordre';
+  let w=t?t.w:(CFG.view!=='all'?CFG.view:S.settings.startWallet);
+  if(!t&&o.side==='sell'&&o.sym&&CFG.view==='all'){const L=ledger();const best=wList().map(x=>[x.id,L.PW[x.id]?.[o.sym]?.qty||0]).sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>0)w=best[0]}
+  $('fw').innerHTML=wOpts(w);
   $('fsym').value=t?t.sym:(o.sym||'');$('fname').value='';$('fcat').value='Crypto';$('ftv').value='';$('fpx').textContent='';
   $('fqty').value=t?t.qty:'';$('fbtc').value=t?t.btc:'';$('fdate').value=t?t.date:today();$('fnote').value=t?.note||'';
   $('fdel').hidden=!t;setSide(t?t.side:(o.side||'buy'));fillAsset();
@@ -429,26 +522,87 @@ $('fcancel').onclick=()=>$('dlg').close();
 $('frm').addEventListener('submit',e=>{
   e.preventDefault();
   if(S.settings.startBtc==null){$('dlg').close();toast('Choisis d’abord ton capital de départ');return}
-  const sym=normSym($('fsym').value),qty=num($('fqty').value),btc=num($('fbtc').value);
+  const sym=normSym($('fsym').value),qty=num($('fqty').value),btc=num($('fbtc').value),w=$('fw').value;
   const bad=m=>{$('fhint').textContent=m;$('fhint').classList.add('err')};
   if(!sym)return bad('Indique le symbole de l’actif.');
+  if(sym==='BTC')return bad('Le BTC est la devise du portefeuille : utilise « Transférer des BTC » pour le déplacer.');
   if(!(qty>0))return bad('Indique une quantité supérieure à zéro.');
   if(!(btc>0))return bad('Indique le montant en BTC.');
   const tv=$('ftv').value.trim();if(tv){try{parse(tv)}catch(err){return bad('Formule TradingView : '+err.message)}}
-  const old=editId?S.trades[editId]:null;if(editId)delete S.trades[editId];
-  const R=compute();if(old)S.trades[editId]=old;
-  if(side==='buy'&&btc>R.cash+1e-12)return bad(`Solde insuffisant : ${fmtB(R.cash)} BTC disponibles.`);
-  if(side==='sell'&&qty>(R.P[sym]?.qty||0)+1e-12)return bad(`Tu ne détiens que ${fmtQ(R.P[sym]?.qty||0)} ${sym}.`);
-  const id=editId||uid();
-  S.trades[id]={id,side,sym,qty,btc,date:$('fdate').value||today(),note:$('fnote').value.trim(),ts:old?.ts||new Date().toISOString()};
+  const L=ledger(editId);
+  if(side==='buy'&&btc>L.cash[w]+1e-12)return bad(`Solde insuffisant dans ${wName(w)} : ${fmtB(L.cash[w])} BTC disponibles.`);
+  if(side==='sell'&&qty>(L.PW[w]?.[sym]?.qty||0)+1e-12)return bad(`Tu ne détiens que ${fmtQ(L.PW[w]?.[sym]?.qty||0)} ${sym} dans ${wName(w)}.`);
+  const old=editId?S.trades[editId]:null;const id=editId||uid();
+  S.trades[id]={id,side,w,sym,qty,btc,date:$('fdate').value||today(),note:$('fnote').value.trim(),ts:old?.ts||new Date().toISOString()};
   const prev=S.assets[sym]||{};
   S.assets[sym]={...prev,sym,cat:$('fcat').value,name:$('fname').value.trim()||prev.name||'',tv:tv||prev.tv||tvDefault(sym,$('fcat').value)};
   $('dlg').close();save();refresh();
   toast(side==='buy'?`Achat de ${fmtQ(qty)} ${sym} enregistré`:`Vente de ${fmtQ(qty)} ${sym} enregistrée`)});
-let delId=null;
-$('fdel').onclick=()=>{delId=editId;const t=S.trades[delId];$('csub').textContent=`${t.side==='buy'?'Achat':'Vente'} de ${fmtQ(t.qty)} ${t.sym} pour ${fmtB(t.btc)} BTC`;$('dlg').close();$('cdlg').showModal()};
+
+// ---------- confirmation générique ----------
+let onConfirm=null;
+function confirmBox(title,sub,fn){$('ch').textContent=title;$('csub').textContent=sub;onConfirm=fn;$('cdlg').showModal()}
 $('ccancel').onclick=()=>$('cdlg').close();
-$('cfrm').addEventListener('submit',e=>{e.preventDefault();$('cdlg').close();if(delId){delete S.trades[delId];save();toast('Ordre supprimé')}});
+$('cfrm').addEventListener('submit',e=>{e.preventDefault();$('cdlg').close();onConfirm?.();onConfirm=null});
+$('fdel').onclick=()=>{const t=S.trades[editId];$('dlg').close();confirmBox('Supprimer cet ordre ?',`${t.side==='buy'?'Achat':'Vente'} de ${fmtQ(t.qty)} ${t.sym} pour ${fmtB(t.btc)} BTC`,()=>{delete S.trades[t.id];save();toast('Ordre supprimé')})};
+
+// ---------- transferts ----------
+let xId=null;
+function xAssets(){const L=ledger(xId);const f=$('xfrom').value;const cur=$('xsym').value;
+  const list=['BTC',...Object.values(L.PW[f]||{}).filter(p=>p.qty>0).map(p=>p.sym)];if(cur&&!list.includes(cur))list.push(cur);
+  $('xsym').innerHTML=list.map(s=>`<option${s===cur?' selected':''}>${esc(s)}</option>`).join('');xHint()}
+function xHint(){const L=ledger(xId);const f=$('xfrom').value,s=$('xsym').value;const have=s==='BTC'?L.cash[f]:(L.PW[f]?.[s]?.qty||0);
+  $('xhint').textContent=`Disponible dans ${wName(f)} : ${s==='BTC'?fmtB(have):fmtQ(have)} ${s}`;$('xhint').classList.remove('err');return have}
+function xTo(){const f=$('xfrom').value;const cur=$('xto').value;$('xto').innerHTML=wOpts(cur&&cur!==f?cur:null,f)}
+$('xfrom').addEventListener('change',()=>{xTo();xAssets()});$('xsym').addEventListener('change',xHint);
+function openX(o={}){
+  if(wList().length<2){toast('Crée d’abord un deuxième portefeuille');openW();return}
+  xId=o.id||null;const t=xId?S.trades[xId]:null;const L=ledger();
+  let from=t?t.from:(CFG.view!=='all'?CFG.view:S.settings.startWallet);
+  if(!t&&o.sym&&o.sym!=='BTC'&&!(L.PW[from]?.[o.sym]?.qty>0)){const b=wList().find(w=>L.PW[w.id]?.[o.sym]?.qty>0);if(b)from=b.id}
+  $('xh').textContent=t?'Modifier le transfert':'Transférer';
+  $('xfrom').innerHTML=wOpts(from);$('xto').innerHTML='';xTo();if(t)$('xto').value=t.to;
+  $('xsym').innerHTML=`<option>${esc(t?t.sym:(o.sym||'BTC'))}</option>`;xAssets();
+  $('xqty').value=t?t.qty:'';$('xdate').value=t?t.date:today();$('xnote').value=t?.note||'';$('xdel').hidden=!t;
+  $('xdlg').showModal();$('xqty').focus()}
+$('xcancel').onclick=()=>$('xdlg').close();
+$('xdel').onclick=()=>{const t=S.trades[xId];$('xdlg').close();confirmBox('Supprimer ce transfert ?',`${fmtQ(t.qty)} ${t.sym} de ${wName(t.from)} vers ${wName(t.to)}`,()=>{delete S.trades[t.id];save();toast('Transfert supprimé')})};
+$('xfrm').addEventListener('submit',e=>{e.preventDefault();
+  const from=$('xfrom').value,to=$('xto').value,sym=$('xsym').value,qty=num($('xqty').value);
+  const bad=m=>{$('xhint').textContent=m;$('xhint').classList.add('err')};
+  if(!to||to===from)return bad('Choisis deux portefeuilles différents.');
+  if(!(qty>0))return bad('Indique une quantité supérieure à zéro.');
+  const have=xHint();if(qty>have+1e-12)return bad(`Tu n’as que ${sym==='BTC'?fmtB(have):fmtQ(have)} ${sym} dans ${wName(from)}.`);
+  const old=xId?S.trades[xId]:null;const id=xId||uid();
+  S.trades[id]={id,side:'xfer',sym,qty,from,to,date:$('xdate').value||today(),note:$('xnote').value.trim(),ts:old?.ts||new Date().toISOString()};
+  $('xdlg').close();save();toast(`${fmtQ(qty)} ${sym} transférés vers ${wName(to)}`)});
+
+// ---------- gestion des portefeuilles ----------
+let wId=null;
+function openW(id){
+  wId=id||null;const w=wId?S.wallets[wId]:null;
+  $('wh').textContent=w?'Modifier le portefeuille':'Nouveau portefeuille';
+  $('wname').value=w?w.name:'';$('whint').textContent='';
+  const many=wList().length>1;
+  $('wdelbox').hidden=!(w&&many);$('wdel').hidden=!(w&&many);
+  if(w)$('wdest').innerHTML=wOpts(null,wId);
+  $('wdlg').showModal();$('wname').focus()}
+$('wcancel').onclick=()=>$('wdlg').close();
+$('wfrm').addEventListener('submit',e=>{e.preventDefault();
+  const n=$('wname').value.trim().slice(0,40);
+  if(!n){$('whint').textContent='Donne un nom au portefeuille.';$('whint').classList.add('err');return}
+  if(wList().some(w=>w.id!==wId&&w.name.toLowerCase()===n.toLowerCase())){$('whint').textContent='Un portefeuille porte déjà ce nom.';$('whint').classList.add('err');return}
+  if(wId)S.wallets[wId].name=n;
+  else{const id='w'+uid();S.wallets[id]={id,name:n,ord:Math.max(0,...wList().map(w=>w.ord??0))+1};CFG.view=id;saveCfg()}
+  $('wdlg').close();save();toast(wId?'Portefeuille renommé':'Portefeuille « '+n+' » créé')});
+$('wdel').onclick=()=>{const id=wId,dest=$('wdest').value;const name=wName(id);$('wdlg').close();
+  confirmBox('Supprimer « '+name+' » ?',`Son contenu et son historique seront déplacés vers « ${wName(dest)} ».`,()=>{
+    for(const [k,t] of Object.entries(S.trades)){
+      if(t.side==='xfer'){if(t.from===id)t.from=dest;if(t.to===id)t.to=dest;if(t.from===t.to)delete S.trades[k]}
+      else if(t.w===id)t.w=dest}
+    if(S.settings.startWallet===id)S.settings.startWallet=dest;
+    delete S.wallets[id];if(CFG.view===id){CFG.view=dest;saveCfg()}
+    save();toast('Portefeuille supprimé')})};
 
 // ---------- réglages d'un actif ----------
 let aSym=null;
@@ -464,7 +618,7 @@ $('afrm').addEventListener('submit',e=>{e.preventDefault();const tv=$('atv').val
 let tvLoad=null;
 function loadTv(){return tvLoad??=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://s3.tradingview.com/tv.js';s.onload=ok;s.onerror=()=>{tvLoad=null;ko()};document.head.appendChild(s)})}
 async function chart(sym){
-  const a=S.assets[sym]||{};const f=a.tv||tvDefault(sym,a.cat);
+  const f=formulaOf(sym);
   $('gh').textContent=sym+' en BTC';$('gopen').href=tvUrl(f);$('tvc').innerHTML='';$('gdlg').showModal();
   try{await loadTv();new TradingView.widget({container_id:'tvc',symbol:f,interval:'D',autosize:true,timezone:'Etc/UTC',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'fr',allow_symbol_change:true})}
   catch(e){$('tvc').textContent='Impossible de charger le graphique TradingView. Utilise le bouton « Ouvrir TradingView ».'}}
@@ -475,20 +629,28 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,s=b.dataset.s;
   if(a==='buy'||a==='sell')openForm({sym:s,side:a});
   else if(a==='edit')openForm({id:b.dataset.id});
+  else if(a==='editx')openX({id:b.dataset.id});
+  else if(a==='xfer')openX({sym:s});
   else if(a==='chart')chart(s);
+  else if(a==='view'){CFG.view=b.dataset.w;saveCfg();render()}
+  else if(a==='newwallet')openW();
+  else if(a==='editwallet')openW(b.dataset.w);
   else if(a==='asset'){aSym=s;const x=S.assets[s]||{};$('ah').textContent='Réglages de '+s;$('aname').value=x.name||'';$('atv').value=x.tv||aDef();$('aman').value=x.px||'';$('apx').textContent='';$('adlg').showModal();preview('atv','apx',aDef)}
-  else if(a==='start0'){const v=num($('start0').value);if(v>0){S.settings={startBtc:v};save();toast('Portefeuille démarré avec '+fmtB(v)+' BTC')}}
+  else if(a==='start0'){const v=num($('start0').value);if(v>0){S.settings.startBtc=v;save();toast('Portefeuille démarré avec '+fmtB(v)+' BTC')}}
 });
 $('add').onclick=()=>{if(S.settings.startBtc==null){show('pos');toast('Choisis d’abord ton capital de départ');return}openForm()};
-$('saveStart').onclick=()=>{const v=num($('start').value);if(!(v>=0))return toast('Montant invalide');S.settings={startBtc:v};save();toast('Capital de départ enregistré')};
+$('saveStart').onclick=()=>{const v=num($('start').value);if(!(v>=0))return toast('Montant invalide');S.settings.startBtc=v;S.settings.startWallet=$('startW').value;save();toast('Capital de départ enregistré')};
 $('tdkey').value=CFG.tdkey;$('every').value=String(CFG.every);
 $('saveKey').onclick=()=>{CFG.tdkey=$('tdkey').value.trim();CFG.every=+$('every').value;saveCfg();schedule();refresh();toast('Réglages enregistrés')};
 $('cp').onclick=async()=>{const txt=JSON.stringify(S);$('bk').value=txt;try{await navigator.clipboard.writeText(txt);toast('Sauvegarde copiée')}catch(e){$('bk').select();toast('Sélectionnée : copie-la manuellement')}};
 $('imp').onclick=()=>{let v;try{v=JSON.parse($('bk').value)}catch(e){return toast('Texte de sauvegarde illisible')}
   if(!v||typeof v.trades!=='object')return toast('Texte de sauvegarde illisible');
-  if(v.settings&&v.settings.startBtc!=null)S.settings={startBtc:+v.settings.startBtc};
+  for(const [k,w] of Object.entries(v.wallets||{})){const id=String(k).replace(/[^A-Za-z0-9_-]/g,'');if(id)S.wallets[id]={id,name:String(w.name||id).slice(0,40),ord:+w.ord||0}}
+  if(v.settings&&v.settings.startBtc!=null){S.settings.startBtc=+v.settings.startBtc;if(v.settings.startWallet&&S.wallets[v.settings.startWallet])S.settings.startWallet=v.settings.startWallet}
   for(const [k,a] of Object.entries(v.assets||{})){const s=normSym(k);S.assets[s]={sym:s,cat:CATS.includes(a.cat)?a.cat:'Autre',name:String(a.name||''),tv:String(a.tv||''),...(a.px>0?{px:+a.px}:{})}}
-  for(const t of Object.values(v.trades)){if(t&&t.id&&t.sym&&t.qty>0&&t.btc>0)S.trades[String(t.id)]={id:String(t.id),side:t.side==='sell'?'sell':'buy',sym:normSym(t.sym),qty:+t.qty,btc:+t.btc,date:String(t.date||today()).slice(0,10),note:String(t.note||''),ts:String(t.ts||'')}}
+  for(const t of Object.values(v.trades)){if(!t||!t.id||!t.sym||!(t.qty>0))continue;const id=String(t.id),base={id,sym:normSym(t.sym),qty:+t.qty,date:String(t.date||today()).slice(0,10),note:String(t.note||''),ts:String(t.ts||'')};
+    if(t.side==='xfer')S.trades[id]={...base,side:'xfer',from:String(t.from),to:String(t.to)};
+    else if(t.btc>0)S.trades[id]={...base,side:t.side==='sell'?'sell':'buy',w:String(t.w||''),btc:+t.btc}}
   $('bk').value='';save();refresh();toast('Sauvegarde importée')};
 
 render();schedule();refresh();
