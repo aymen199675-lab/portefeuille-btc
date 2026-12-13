@@ -308,7 +308,7 @@ tr[data-a]{cursor:pointer}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=['Crypto','Stablecoin','Action','Métal','Indice','ETF','Forex','Matière première','Autre'];
+const CATS=['Crypto','Stablecoin','Action tokenisée','Action','Métal','Indice','ETF','Forex','Matière première','Autre'];
 const COLORS=['#f7931a','#4f8cff','#16c784','#a78bfa','#f2c94c','#ff6b8a','#22d3ee','#94a3b8','#fb923c','#34d399'];
 $('fcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 
@@ -353,6 +353,7 @@ const normSym=s=>String(s||'').trim().toUpperCase().replace(/[^A-Z0-9._-]/g,'');
 const STABLE={USDC:'BINANCE:USDCUSDT/BINANCE:BTCUSDT',USDT:'1/BINANCE:BTCUSDT',FDUSD:'BINANCE:FDUSDUSDT/BINANCE:BTCUSDT',DAI:'1/BINANCE:BTCUSDT',EURC:'BINANCE:EURUSDT/BINANCE:BTCUSDT',EURI:'BINANCE:EURUSDT/BINANCE:BTCUSDT',EUR:'BINANCE:EURUSDT/BINANCE:BTCUSDT',USD:'1/BINANCE:BTCUSDT'};
 const tvDefault=(sym,cat)=>{
   if(STABLE[sym])return STABLE[sym];
+  if(cat==='Action tokenisée')return `OKX:${sym}USDT/BINANCE:BTCUSDT`;
   if(cat==='Crypto')return sym==='BTC'?'1':`BINANCE:${sym}USDT/BINANCE:BTCUSDT`;
   if(cat==='Métal'||cat==='Forex')return `OANDA:${sym.length===3?sym+'USD':sym}/BINANCE:BTCUSDT`;
   return `${sym}/BINANCE:BTCUSDT`};
@@ -393,6 +394,7 @@ function evalE(e,q){
   return e.op==='+'?a+b:e.op==='-'?a-b:e.op==='*'?a*b:a/b}
 function route(s){
   const [ex,tk]=s.includes(':')?s.split(':'):['',s];
+  if(ex==='OKX'){const m=tk.match(/^(.+?)-?(USDT|USDC|USD)$/);if(m){const base=m[1];return {src:'okx',k:base+'-'+(m[2]==='USD'?'USDT':m[2]),alt:/^X[A-Z]{2,6}$/.test(base)?base.slice(1):null}}}
   if(CRYPTO_EX.has(ex)||(!ex&&/(USDT|USDC|BTC|FDUSD)$/.test(tk)&&tk.length>5)){
     let b=tk.replace(/\.P$/,'');
     if(/USD$/.test(b)&&!/(USDT|USDC|BUSD|TUSD|FDUSD)$/.test(b))b=b.replace(/USD$/,'USDT');
@@ -425,8 +427,11 @@ async function refresh(extra=[]){
   if(running)return;running=true;$('sync').textContent='Prix : mise à jour…';
   const forms=[...formulasInUse(),...extra];
   const need=new Set();for(const f of forms){try{for(const s of syms(parse(f)))need.add(s)}catch(e){}}
-  const td=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='td');
   const errs=[];
+  // OKX (actions tokenisées, etc.) avec repli sur l'action sous-jacente via Twelve Data
+  const okx=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='okx');const okMiss=[];
+  for(const [s,r] of okx){try{const j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();const v=parseFloat(j?.data?.[0]?.last);if(v>0)Q[s]={v,at:Date.now()};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}
+  const td=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='td').concat(okMiss.filter(([,r])=>r.alt).map(([s,r])=>[s,{src:'td',k:r.alt}]));
   if([...need].some(s=>route(s).src==='bn')){try{await fetchBinance();const now=Date.now();for(const s of need){const r=route(s);if(r.src==='bn'&&bnAll[r.k]!=null)Q[s]={v:bnAll[r.k],at:now}}}catch(e){errs.push('Binance injoignable')}}
   if(td.length){try{const m=await fetchTD([...new Set(td.map(x=>x[1].k))]);const now=Date.now();for(const [s,r] of td)if(m[r.k]!=null)Q[s]={v:m[r.k],at:now}}catch(e){errs.push('Twelve Data : '+e.message)}}
   lastErr=errs.join(' · ');lastRun=Date.now();running=false;
@@ -584,7 +589,7 @@ let side='buy',editId=null;
 function setSide(s){side=s;$('sb').setAttribute('aria-pressed',s==='buy');$('ss').setAttribute('aria-pressed',s==='sell');$('sd').setAttribute('aria-pressed',s==='dep');$('sdhint').hidden=s!=='dep';$('fbtcl').textContent=s==='dep'?'Valeur d’entrée en BTC':'Montant total en BTC';$('fok').textContent=s==='buy'?'Acheter':s==='sell'?'Vendre':'Ajouter';hint()}
 $('sb').onclick=()=>setSide('buy');$('ss').onclick=()=>setSide('sell');$('sd').onclick=()=>setSide('dep');
 const fDef=()=>{const s=normSym($('fsym').value);return s?tvDefault(s,$('fcat').value):''};
-function fillAsset(){const s=normSym($('fsym').value);const a=S.assets[s];if(!a&&STABLE[s])$('fcat').value='Stablecoin';if(a){$('fcat').value=a.cat||'Crypto';if(!$('fname').value)$('fname').value=a.name||'';$('ftv').value=a.tv||''}$('ftv').placeholder=fDef()||'BINANCE:ETHBTC';hint();preview('ftv','fpx',fDef)}
+function fillAsset(){const s=normSym($('fsym').value);const a=S.assets[s];if(!a&&STABLE[s])$('fcat').value='Stablecoin';if(!a&&/^X[A-Z]{3,6}$/.test(s)&&!['XRP','XLM','XMR','XTZ','XEC','XDC','XAI','XVS','XEM','XCN','XVG','XYO','XAUT','XCH'].includes(s))$('fcat').value='Action tokenisée';if(a){$('fcat').value=a.cat||'Crypto';if(!$('fname').value)$('fname').value=a.name||'';$('ftv').value=a.tv||''}$('ftv').placeholder=fDef()||'BINANCE:ETHBTC';hint();preview('ftv','fpx',fDef)}
 $('fsym').addEventListener('change',fillAsset);$('fcat').addEventListener('change',fillAsset);
 $('ftv').addEventListener('input',()=>preview('ftv','fpx',fDef));
 function hint(){
