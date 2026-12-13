@@ -195,7 +195,7 @@ tr[data-a]{cursor:pointer}
     </div>
     <div class="set">
       <h2>Investissement initial</h2>
-      <p>Le montant en euros que tu as investi. Le « prix moyen d’achat » affiché en haut = ce montant ÷ la valeur totale de tes portefeuilles en BTC. Il baisse quand ton nombre de BTC augmente.</p>
+      <p>Le montant en euros que tu as investi. Le « prix moyen d’achat » affiché en haut, en dollars, est égal à ce montant converti au taux EUR/USD du moment, divisé par la valeur totale de tes portefeuilles en BTC. Il baisse quand ton nombre de BTC augmente.</p>
       <label for="inveur">Investissement initial en €</label><input id="inveur" type="number" inputmode="decimal" step="any" min="0" placeholder="140000">
       <div class="fbtn"><button class="btn pri" id="saveInv">Enregistrer</button></div>
     </div>
@@ -418,7 +418,7 @@ async function fetchTD(list){
     else for(const k of part){if(j[k]?.price)out[k]=parseFloat(j[k].price)}}
   return out}
 const formulaOf=sym=>{const a=S.assets[sym]||{};return a.tv||tvDefault(sym,a.cat)};
-function formulasInUse(){const L=ledger();const set=new Set(['BINANCE:BTCUSDT','BINANCE:BTCEUR']);for(const a of Object.values(S.alerts||{}))if(a.on&&!a.hit)set.add(formulaOf(a.sym));for(const w in L.PW)for(const s in L.PW[w])if(L.PW[w][s].qty>0)set.add(formulaOf(s));return [...set]}
+function formulasInUse(){const L=ledger();const set=new Set(['BINANCE:BTCUSDT','BINANCE:EURUSDT']);for(const a of Object.values(S.alerts||{}))if(a.on&&!a.hit)set.add(formulaOf(a.sym));for(const w in L.PW)for(const s in L.PW[w])if(L.PW[w][s].qty>0)set.add(formulaOf(s));return [...set]}
 async function refresh(extra=[]){
   if(running)return;running=true;$('sync').textContent='Prix : mise à jour…';
   const forms=[...formulasInUse(),...extra];
@@ -484,8 +484,8 @@ function render(){
   if(!Object.keys(S.trades).length)$('perf').textContent='Ajoute tes BTC avec « + Nouvel ordre » pour commencer';
   else if(v==='all'&&base()>0){const b=base(),g=R.total-b;$('perf').textContent=`${g>=0?'+':''}${fmtB(g)} BTC · ${pct(g/b)} pour ${fmtB(b)} BTC apportés`}
   else{const u=R.val-R.inv;$('perf').textContent=`Latent sur positions : ${u>=0?'+':''}${fmtB(u)} BTC${R.inv>0?' · '+pct(u/R.inv):''}`}
-  {const inv=S.settings.invEur;const all=view('all').total;const eur=Q['BINANCE:BTCEUR']?.v;
-   $('pm').hidden=!(inv>0);if(inv>0)$('pm').innerHTML=`<span>Prix moyen d’achat de ton portefeuille : <b>${all>0?esc(Math.round(inv/all).toLocaleString('fr-FR')):'—'} €</b> par BTC</span><span>${esc(Math.round(inv).toLocaleString('fr-FR'))} € investis</span>${eur?`<span>Cours BTC : ${esc(Math.round(eur).toLocaleString('fr-FR'))} €</span>`:''}`}
+  {const inv=S.settings.invEur;const all=view('all').total;const fx=Q['BINANCE:EURUSDT']?.v,bu=btcUsd();const invU=fx?inv*fx:null;const avg=invU&&all>0?invU/all:null;
+   $('pm').hidden=!(inv>0);if(inv>0)$('pm').innerHTML=`<span>Prix moyen d’achat : <b>${avg?esc(fmtU(avg)):'—'}</b> par BTC</span>${bu&&avg?`<span class="${cls(bu-avg)}">${esc(pct((bu-avg)/avg))} vs cours ${esc(fmtU(bu))}</span>`:''}<span>${esc(Math.round(inv).toLocaleString('fr-FR'))} € investis${fx?' · 1 € = '+esc(fx.toLocaleString('fr-FR',{maximumFractionDigits:4}))+' $':''}</span>`}
   $('cash').textContent=started?fmtB(R.cash)+' BTC':'—';
   $('inv').textContent=fmtB(R.inv)+' BTC';
   $('real').textContent=(R.realized>0?'+':'')+fmtB(R.realized)+' BTC';
