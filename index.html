@@ -485,7 +485,7 @@ function render(){
   else if(v==='all'&&base()>0){const b=base(),g=R.total-b;$('perf').textContent=`${g>=0?'+':''}${fmtB(g)} BTC · ${pct(g/b)} pour ${fmtB(b)} BTC apportés`}
   else{const u=R.val-R.inv;$('perf').textContent=`Latent sur positions : ${u>=0?'+':''}${fmtB(u)} BTC${R.inv>0?' · '+pct(u/R.inv):''}`}
   {const inv=S.settings.invEur;const all=view('all').total;const fx=Q['BINANCE:EURUSDT']?.v,bu=btcUsd();const invU=fx?inv*fx:null;const avg=invU&&all>0?invU/all:null;
-   $('pm').hidden=!(inv>0);if(inv>0)$('pm').innerHTML=`<span>Prix moyen d’achat : <b>${avg?esc(fmtU(avg)):'—'}</b> par BTC</span>${bu&&avg?`<span class="${cls(bu-avg)}">${esc(pct((bu-avg)/avg))} vs cours ${esc(fmtU(bu))}</span>`:''}<span>${esc(Math.round(inv).toLocaleString('fr-FR'))} € investis${fx?' · 1 € = '+esc(fx.toLocaleString('fr-FR',{maximumFractionDigits:4}))+' $':''}</span>`}
+   $('pm').hidden=!(inv>0);if(inv>0)$('pm').innerHTML=`<span>Prix moyen d’achat : <b>${avg?esc(fmtU(avg)):'—'}</b> par BTC</span>${bu&&avg?`<span class="${cls(bu-avg)}">${esc(pct((bu-avg)/avg))} vs cours ${esc(fmtU(bu))}</span>`:''}`}
   $('cash').textContent=started?fmtB(R.cash)+' BTC':'—';
   $('inv').textContent=fmtB(R.inv)+' BTC';
   $('real').textContent=(R.realized>0?'+':'')+fmtB(R.realized)+' BTC';
