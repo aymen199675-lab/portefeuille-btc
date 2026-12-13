@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portefeuille BTC">
+<meta name="theme-color" content="#f7931a">
+<title>Portefeuille BTC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7931a'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' font-family='Arial' font-weight='700' fill='%231a1204'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0c0a);--ink:light-dark(#0b0b10,#f3efe8);--mute:light-dark(#5d5a55,#a8a39a);--line:light-dark(#e7e3dc,#2a2723);--card:light-dark(#faf8f5,#171512);--or:#f7931a;--orInk:#1a1204;--up:light-dark(#0a7d4a,#3ccf8a);--down:light-dark(#c42a1c,#ff6b5a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.sym{font-family:"Space Grotesk",Inter,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+header{background:var(--or);color:var(--orInk);padding:calc(18px + env(safe-area-inset-top)) 0 26px}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:18px;margin:0;font-weight:700}
+.sync{font-size:13px;background:none;border:0;color:inherit;opacity:.8;text-decoration:underline;min-height:36px;padding:0 4px}
+.big{font-size:clamp(40px,11vw,64px);font-weight:700;line-height:1.05;margin:18px 0 4px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.big small{font-size:.45em;font-weight:500}
+.perf{font-size:17px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;border-top:1px solid rgba(26,18,4,.25);padding-top:14px}
+.kpis div{font-size:13px}.kpis b{display:block;font-size:17px;font-family:"Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.alloc{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:16px;background:rgba(26,18,4,.15)}
+.alloc i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px}
+nav button{background:none;border:0;padding:14px;min-height:48px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--or)}
+main{padding:18px 0 110px}
+.pos{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sym{font-size:22px;font-weight:700}
+.nm{color:var(--mute);font-size:14px}
+.pl{font-weight:600;text-align:end;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:10px;font-size:14px}
+.grid span{color:var(--mute);display:block;font-size:13px}
+.grid b{font-weight:600;overflow-wrap:anywhere}
+.src{font-size:12px;color:var(--mute);margin-top:8px;overflow-wrap:anywhere}
+.src.err{color:var(--down)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn.pri{background:var(--or);color:var(--orInk);border-color:var(--or)}
+.btn.dan{color:var(--down)}
+.up{color:var(--up)}.down{color:var(--down)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;background:var(--ink);color:var(--bg);border:0;border-radius:28px;padding:16px 22px;font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.n{font-variant-numeric:tabular-nums}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px}
+.tag.b{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+.tag.s{background:color-mix(in srgb,var(--down) 18%,transparent);color:var(--down)}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;padding:4px;min-height:32px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 20px));max-height:calc(100% - 20px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog.chart{width:min(1100px,calc(100% - 12px));height:calc(100% - 24px)}
+dialog.chart .in{display:flex;flex-direction:column;height:100%;padding:12px}
+dialog.chart .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;flex-wrap:wrap}
+#tvc{flex:1;min-height:300px}
+form{padding:20px}
+form h2{margin:0 0 14px;font-size:24px}
+label{display:block;font-size:14px;font-weight:600;margin-top:12px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:4px;min-height:44px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{border:0;background:none;border-radius:9px;min-height:44px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hint{font-size:14px;color:var(--mute);margin-top:8px;min-height:1.4em}
+.err{color:var(--down);font-weight:600}
+.fbtn{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.set{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--card)}
+.set h2{margin:0 0 6px;font-size:20px}
+.set p,.set li{margin:6px 0;color:var(--mute);font-size:14px}
+.set code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:13px;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90%}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>Portefeuille virtuel en BTC</h1><button class="sync" id="sync">Prix : —</button></div>
+  <div class="big" id="total">— <small>BTC</small></div>
+  <div class="perf" id="perf">Valeur totale du portefeuille</div>
+  <div class="kpis">
+    <div>BTC disponibles<b id="cash">—</b></div>
+    <div>Investi en positions<b id="inv">—</b></div>
+    <div>Gains réalisés<b id="real">—</b></div>
+  </div>
+  <div class="alloc" id="alloc"></div>
+  <div class="legend" id="legend"></div>
+</div></header>
+<nav><div class="wrap" role="tablist">
+  <button role="tab" id="t-pos" aria-selected="true">Positions</button>
+  <button role="tab" id="t-jour" aria-selected="false">Journal</button>
+  <button role="tab" id="t-set" aria-selected="false">Réglages</button>
+</div></nav>
+<main><div class="wrap">
+  <section id="v-pos"></section>
+  <section id="v-jour" hidden></section>
+  <section id="v-set" hidden>
+    <div class="set">
+      <h2>Capital de départ</h2>
+      <p>Le nombre de BTC virtuels avec lesquels le portefeuille démarre. La performance est mesurée par rapport à ce montant.</p>
+      <label for="start">BTC de départ</label>
+      <input id="start" type="number" inputmode="decimal" step="any" min="0" placeholder="1">
+      <div class="fbtn"><button class="btn pri" id="saveStart">Enregistrer</button></div>
+    </div>
+    <div class="set">
+      <h2>Prix des actions, métaux et indices</h2>
+      <p>Les cryptos sont cotées gratuitement via Binance. Pour les actions, ETF, métaux, forex et indices, l’appli utilise Twelve Data : crée une clé gratuite sur twelvedata.com (800 requêtes par jour) et colle-la ici.</p>
+      <label for="tdkey">Clé API Twelve Data</label>
+      <input id="tdkey" autocomplete="off" spellcheck="false" placeholder="ex. 3f9c…">
+      <label for="every">Actualisation automatique</label>
+      <select id="every"><option value="30">Toutes les 30 secondes</option><option value="60">Toutes les minutes</option><option value="300">Toutes les 5 minutes</option><option value="0">Manuelle</option></select>
+      <div class="fbtn"><button class="btn pri" id="saveKey">Enregistrer</button></div>
+    </div>
+    <div class="set">
+      <h2>Tes tickers TradingView</h2>
+      <p>Chaque actif a une « formule de prix » écrite comme sur TradingView. Elle sert à la fois à calculer le prix en BTC et à afficher le graphique. Recopie simplement la formule de ton ticker perso TradingView.</p>
+      <ul>
+        <li><code>BINANCE:ETHBTC</code> paire directe contre le BTC</li>
+        <li><code>NASDAQ:AAPL/BINANCE:BTCUSDT</code> action Apple en BTC</li>
+        <li><code>OANDA:XAUUSD/BINANCE:BTCUSDT</code> once d’or en BTC</li>
+        <li><code>(BINANCE:SOLUSDT+BINANCE:ETHUSDT)/BINANCE:BTCUSDT</code> panier perso</li>
+      </ul>
+      <p>Opérations acceptées : + − × ÷, parenthèses et nombres. Les symboles crypto (Binance, Coinbase, Bitstamp, Kraken…) sont cotés via Binance, les autres via Twelve Data.</p>
+    </div>
+    <div class="set">
+      <h2>Sauvegarde</h2>
+      <p>Tes données restent sur cet appareil. Copie une sauvegarde pour la garder ailleurs ou la transférer sur un autre appareil. Tu peux aussi coller ici la sauvegarde de la version précédente du portefeuille.</p>
+      <textarea id="bk" rows="5" placeholder="Colle une sauvegarde ici pour l’importer"></textarea>
+      <div class="fbtn"><button class="btn" id="cp">Copier la sauvegarde</button><button class="btn" id="imp">Importer</button></div>
+    </div>
+  </section>
+</div></main>
+<button class="fab" id="add">+ Nouvel ordre</button>
+
+<dialog id="dlg"><form id="frm" novalidate>
+  <h2 id="fh">Nouvel ordre</h2>
+  <div class="seg"><button type="button" id="sb" aria-pressed="true">Acheter</button><button type="button" id="ss" aria-pressed="false">Vendre</button></div>
+  <div class="row">
+    <div><label for="fsym">Actif</label><input id="fsym" list="syms" autocomplete="off" placeholder="ETH, AAPL, XAU…" required></div>
+    <div><label for="fcat">Marché</label><select id="fcat"></select></div>
+  </div>
+  <label for="fname">Nom <small>(facultatif)</small></label><input id="fname" placeholder="Ethereum, Apple, Or…">
+  <label for="ftv">Formule de prix TradingView <small>(en BTC)</small></label><input id="ftv" autocomplete="off" spellcheck="false" placeholder="BINANCE:ETHBTC">
+  <div class="hint" id="fpx"></div>
+  <div class="row">
+    <div><label for="fqty">Quantité de l’actif</label><input id="fqty" type="number" inputmode="decimal" step="any" min="0" placeholder="2.5"></div>
+    <div><label for="fbtc">Montant total en BTC</label><input id="fbtc" type="number" inputmode="decimal" step="any" min="0" placeholder="0.09"></div>
+  </div>
+  <div class="hint" id="fhint"></div>
+  <div class="row">
+    <div><label for="fdate">Date</label><input id="fdate" type="date"></div>
+    <div><label for="fnote">Note <small>(facultatif)</small></label><input id="fnote"></div>
+  </div>
+  <div class="fbtn"><button type="button" class="btn dan" id="fdel" hidden>Supprimer</button><button type="button" class="btn" id="fcancel">Annuler</button><button class="btn pri" id="fok">Enregistrer</button></div>
+</form></dialog>
+
+<dialog id="adlg"><form id="afrm" novalidate>
+  <h2 id="ah">Réglages de l’actif</h2>
+  <label for="aname">Nom</label><input id="aname">
+  <label for="atv">Formule de prix TradingView <small>(en BTC)</small></label><input id="atv" autocomplete="off" spellcheck="false">
+  <div class="hint" id="apx"></div>
+  <label for="aman">Prix manuel en BTC <small>(utilisé seulement si la formule ne donne pas de prix)</small></label><input id="aman" type="number" inputmode="decimal" step="any" min="0">
+  <div class="fbtn"><button type="button" class="btn" id="acancel">Annuler</button><button class="btn pri">Enregistrer</button></div>
+</form></dialog>
+
+<dialog id="cdlg"><form id="cfrm" novalidate>
+  <h2>Supprimer cet ordre ?</h2><p class="nm" id="csub"></p>
+  <div class="fbtn"><button type="button" class="btn" id="ccancel">Garder</button><button class="btn pri">Supprimer</button></div>
+</form></dialog>
+
+<dialog id="gdlg" class="chart"><div class="in">
+  <div class="bar"><b id="gh"></b><span><a class="btn" id="gopen" target="_blank" rel="noopener">Ouvrir TradingView ↗</a> <button class="btn" id="gclose">Fermer</button></span></div>
+  <div id="tvc"></div>
+</div></dialog>
+<datalist id="syms"></datalist>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['Crypto','Action','Métal','Indice','ETF','Forex','Matière première','Autre'];
+const COLORS=['#1a1204','#ffffff','#7a3e00','#ffd08a','#4a2a00','#c76a00','#fff1dc','#3b2a14'];
+$('fcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+
+// ---------- stockage local ----------
+const LS='pfbtc_v1', LSC='pfbtc_cfg';
+let S={settings:{startBtc:null},trades:{},assets:{}};
+let CFG={tdkey:'',every:60};
+try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.settings=v.settings||S.settings;S.trades=v.trades||{};S.assets=v.assets||{}}}catch(e){}
+try{Object.assign(CFG,JSON.parse(localStorage.getItem(LSC)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Impossible d’enregistrer sur cet appareil')}render()};
+const saveCfg=()=>{try{localStorage.setItem(LSC,JSON.stringify(CFG))}catch(e){}};
+
+// ---------- format ----------
+const fmtB=(v,d)=>{if(v==null||!isFinite(v))return '—';const a=Math.abs(v);let dec=d??(a>=100?4:a>=1?6:8);return v.toLocaleString('fr-FR',{minimumFractionDigits:Math.min(dec,2),maximumFractionDigits:dec})};
+const fmtPx=v=>{if(v==null||!isFinite(v)||v===0)return '—';const a=Math.abs(v);if(a>=1)return fmtB(v,6);const z=Math.max(0,-Math.floor(Math.log10(a))-1);return v.toLocaleString('fr-FR',{maximumFractionDigits:Math.min(z+5,12)})};
+const fmtQ=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:8});
+const pct=v=>(v>0?'+':'')+(v*100).toLocaleString('fr-FR',{maximumFractionDigits:2})+' %';
+const cls=v=>v>0?'up':v<0?'down':'';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const num=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinite(v)?v:NaN};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const normSym=s=>String(s||'').trim().toUpperCase().replace(/[^A-Z0-9._-]/g,'');
+const tvDefault=(sym,cat)=>{
+  if(cat==='Crypto')return sym==='BTC'?'1':`BINANCE:${sym}USDT/BINANCE:BTCUSDT`;
+  if(cat==='Métal'||cat==='Forex')return `OANDA:${sym.length===3?sym+'USD':sym}/BINANCE:BTCUSDT`;
+  return `${sym}/BINANCE:BTCUSDT`};
+const tvUrl=t=>'https://www.tradingview.com/chart/?symbol='+encodeURIComponent(t);
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3200)}
+
+// ---------- formules façon TradingView ----------
+const CRYPTO_EX=new Set(['BINANCE','BINANCEUS','COINBASE','BITSTAMP','KRAKEN','BYBIT','OKX','BITFINEX','KUCOIN','GEMINI','CRYPTO','CRYPTOCAP','BITGET','MEXC','GATEIO','HTX']);
+function lex(src){
+  const out=[];let i=0;const s=String(src||'');
+  while(i<s.length){const c=s[i];
+    if(/\s/.test(c)){i++;continue}
+    if('+-*/()'.includes(c)){out.push({t:c});i++;continue}
+    const m=s.slice(i).match(/^([0-9]+(?:[.,][0-9]+)?)(?![A-Za-z0-9_:])/);
+    if(m){out.push({t:'n',v:parseFloat(m[1].replace(',','.'))});i+=m[1].length;continue}
+    const k=s.slice(i).match(/^[A-Za-z0-9_.!&]+(?::[A-Za-z0-9_.!&]+)?/);
+    if(k){out.push({t:'s',v:k[0].toUpperCase()});i+=k[0].length;continue}
+    throw new Error('Caractère inattendu « '+c+' »')}
+  return out}
+function parse(src){
+  const tk=lex(src);let p=0;
+  const peek=()=>tk[p],eat=t=>{if(tk[p]?.t!==t)throw new Error('Formule incomplète');return tk[p++]};
+  function prim(){const x=peek();if(!x)throw new Error('Formule incomplète');
+    if(x.t==='-'){p++;return {op:'neg',a:prim()}}
+    if(x.t==='('){p++;const e=expr();eat(')');return e}
+    if(x.t==='n'){p++;return {n:x.v}}
+    if(x.t==='s'){p++;return {s:x.v}}
+    throw new Error('Formule invalide')}
+  function term(){let a=prim();while(peek()&&'*/'.includes(peek().t)){const op=tk[p++].t;a={op,a,b:prim()}}return a}
+  function expr(){let a=term();while(peek()&&'+-'.includes(peek().t)){const op=tk[p++].t;a={op,a,b:term()}}return a}
+  const e=expr();if(p<tk.length)throw new Error('Formule invalide');return e}
+function syms(e,o=new Set()){if(e.s)o.add(e.s);if(e.a)syms(e.a,o);if(e.b)syms(e.b,o);return o}
+function evalE(e,q){
+  if(e.n!=null)return e.n;
+  if(e.s){const v=q(e.s);if(v==null)throw new Error('Pas de cours pour '+e.s);return v}
+  const a=evalE(e.a,q);if(e.op==='neg')return -a;const b=evalE(e.b,q);
+  return e.op==='+'?a+b:e.op==='-'?a-b:e.op==='*'?a*b:a/b}
+// résolution d'un symbole TradingView vers une source de prix
+function route(s){
+  const [ex,tk]=s.includes(':')?s.split(':'):['',s];
+  if(CRYPTO_EX.has(ex)||(!ex&&/(USDT|USDC|BTC|FDUSD)$/.test(tk)&&tk.length>5)){
+    let b=tk.replace(/\.P$/,'');
+    if(/USD$/.test(b)&&!/(USDT|USDC|BUSD|TUSD|FDUSD)$/.test(b))b=b.replace(/USD$/,'USDT');
+    return {src:'bn',k:b}}
+  if(['OANDA','FX','FX_IDC','FOREXCOM','FXCM','TVC','PEPPERSTONE','SAXO','CAPITALCOM','ICMARKETS'].includes(ex)&&/^[A-Z]{6}$/.test(tk))return {src:'td',k:tk.slice(0,3)+'/'+tk.slice(3)};
+  return {src:'td',k:tk}}
+
+// ---------- prix en direct ----------
+const Q={};
+let bnAll=null,lastRun=0,running=false,lastErr='';
+async function fetchBinance(){
+  const r=await fetch('https://api.binance.com/api/v3/ticker/price');
+  if(!r.ok)throw new Error('Binance '+r.status);
+  const a=await r.json();bnAll={};for(const x of a)bnAll[x.symbol]=parseFloat(x.price)}
+async function fetchTD(list){
+  if(!list.length)return {};
+  if(!CFG.tdkey)throw new Error('ajoute ta clé gratuite dans Réglages');
+  const out={};
+  for(let i=0;i<list.length;i+=8){
+    const part=list.slice(i,i+8);
+    const r=await fetch('https://api.twelvedata.com/price?symbol='+encodeURIComponent(part.join(','))+'&apikey='+encodeURIComponent(CFG.tdkey));
+    const j=await r.json();
+    if(j.code&&j.status==='error')throw new Error(j.message||'erreur');
+    if(part.length===1){if(j.price)out[part[0]]=parseFloat(j.price)}
+    else for(const k of part){if(j[k]?.price)out[k]=parseFloat(j[k].price)}}
+  return out}
+function formulasInUse(){
+  const R=compute();const set=new Set();
+  for(const p of Object.values(R.P))if(p.qty>0)set.add(p.f);
+  return [...set]}
+async function refresh(extra=[]){
+  if(running)return;running=true;$('sync').textContent='Prix : mise à jour…';
+  const forms=[...formulasInUse(),...extra];
+  const need=new Set();for(const f of forms){try{for(const s of syms(parse(f)))need.add(s)}catch(e){}}
+  const td=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='td');
+  const errs=[];
+  if([...need].some(s=>route(s).src==='bn')){try{await fetchBinance();const now=Date.now();for(const s of need){const r=route(s);if(r.src==='bn'&&bnAll[r.k]!=null)Q[s]={v:bnAll[r.k],at:now}}}catch(e){errs.push('Binance injoignable')}}
+  if(td.length){try{const m=await fetchTD([...new Set(td.map(x=>x[1].k))]);const now=Date.now();for(const [s,r] of td)if(m[r.k]!=null)Q[s]={v:m[r.k],at:now}}catch(e){errs.push('Twelve Data : '+e.message)}}
+  lastErr=errs.join(' · ');lastRun=Date.now();running=false;
+  $('sync').textContent=lastErr?'Prix : erreur':'Prix à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  render()}
+function livePx(formula){
+  try{const e=parse(formula);let at=Infinity;const v=evalE(e,s=>{const q=Q[s];if(!q)return null;at=Math.min(at,q.at);return q.v});
+    if(!isFinite(v)||v<=0)throw new Error('Résultat invalide');return {v,at:isFinite(at)?at:Date.now()}}
+  catch(e){return {err:e.message}}}
+let timer;function schedule(){clearInterval(timer);if(CFG.every>0)timer=setInterval(()=>{if(!document.hidden)refresh()},CFG.every*1000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG.every>0&&Date.now()-lastRun>CFG.every*1000)refresh()});
+
+// ---------- calcul (prix moyen pondéré) ----------
+function compute(){
+  const start=S.settings.startBtc||0;
+  const list=Object.values(S.trades).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
+  let cash=start,realized=0;const P={};
+  for(const t of list){
+    const p=P[t.sym]??={sym:t.sym,qty:0,cost:0,realized:0,bought:0,n:0};p.n++;
+    if(t.side==='buy'){cash-=t.btc;p.qty+=t.qty;p.cost+=t.btc;p.bought+=t.btc}
+    else{const avg=p.qty>0?p.cost/p.qty:0;const q=Math.min(t.qty,p.qty);const c=avg*q;const r=t.btc-c;p.qty-=q;p.cost-=c;p.realized+=r;realized+=r;cash+=t.btc;t._pl=r;if(p.qty<1e-12){p.qty=0;p.cost=0}}}
+  let inv=0,val=0;
+  for(const p of Object.values(P)){
+    const a=S.assets[p.sym]||{};const f=a.tv||tvDefault(p.sym,a.cat);
+    p.avg=p.qty>0?p.cost/p.qty:0;
+    const L=livePx(f);
+    if(L.v){p.px=L.v;p.pxSrc='live';p.pxAt=L.at}
+    else if(a.px){p.px=a.px;p.pxSrc='manual';p.pxErr=L.err}
+    else{p.px=p.avg;p.pxSrc='avg';p.pxErr=L.err}
+    p.f=f;p.value=p.qty*p.px;p.unreal=p.value-p.cost;p.unrealPct=p.cost>0?p.unreal/p.cost:0;
+    inv+=p.cost;val+=p.value}
+  return {start,cash,inv,val,total:cash+val,realized,P,list}}
+
+// ---------- rendu ----------
+function render(){
+  const R=compute();const started=S.settings.startBtc!=null;
+  $('total').innerHTML=(started?esc(fmtB(R.total)):'—')+' <small>BTC</small>';
+  if(started&&R.start>0){const g=R.total-R.start;$('perf').textContent=`${g>=0?'+':''}${fmtB(g)} BTC · ${pct(g/R.start)} depuis le départ (${fmtB(R.start)} BTC)`}
+  else $('perf').textContent='Commence par choisir ton capital de départ en BTC';
+  $('cash').textContent=started?fmtB(R.cash)+' BTC':'—';
+  $('inv').textContent=fmtB(R.inv)+' BTC';
+  $('real').textContent=(R.realized>0?'+':'')+fmtB(R.realized)+' BTC';
+  const open=Object.values(R.P).filter(p=>p.qty>0).sort((a,b)=>b.value-a.value);
+  const parts=[{l:'BTC',v:Math.max(R.cash,0)},...open.map(p=>({l:p.sym,v:p.value}))].filter(x=>x.v>0);
+  const tot=parts.reduce((s,x)=>s+x.v,0)||1;
+  $('alloc').innerHTML=parts.map((x,i)=>`<i style="width:${x.v/tot*100}%;background:${COLORS[i%COLORS.length]}"></i>`).join('');
+  $('legend').innerHTML=parts.map((x,i)=>`<span style="--c:${COLORS[i%COLORS.length]}">${esc(x.l)} ${esc((x.v/tot*100).toLocaleString('fr-FR',{maximumFractionDigits:1}))} %</span>`).join('');
+  $('syms').innerHTML=Object.keys({...S.assets,...R.P}).map(s=>`<option value="${esc(s)}">`).join('');
+
+  let h='';
+  if(!started)h=`<div class="set"><h2>Bienvenue</h2><p>Indique avec combien de BTC virtuels tu démarres. Tous tes achats et ventes seront ensuite comptés en BTC.</p><label for="start0">BTC de départ</label><input id="start0" type="number" inputmode="decimal" step="any" min="0" value="1"><div class="fbtn"><button class="btn pri" data-a="start0">Démarrer</button></div></div>`;
+  else if(!open.length)h=`<div class="empty">Aucune position ouverte.<br>Appuie sur « + Nouvel ordre » pour acheter ton premier actif en BTC.</div>`;
+  if(lastErr&&open.length)h=`<div class="set"><p class="err">${esc(lastErr)}</p></div>`+h;
+  h+=open.map(p=>{const a=S.assets[p.sym]||{};
+    const src=p.pxSrc==='live'?`Cours en direct · ${new Date(p.pxAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`:p.pxSrc==='manual'?'Prix manuel':'Pas encore de cours : valorisé au prix moyen';
+    const bad=p.pxSrc!=='live'&&p.pxErr;
+    return `<article class="pos">
+    <div class="ph"><div><div class="sym">${esc(p.sym)}</div><div class="nm">${esc(a.name||'')}${a.name?' · ':''}${esc(a.cat||'')}</div></div>
+    <div class="pl ${cls(p.unreal)}">${esc(pct(p.unrealPct))}<div class="nm ${cls(p.unreal)}">${p.unreal>=0?'+':''}${esc(fmtB(p.unreal))} BTC</div></div></div>
+    <div class="grid">
+      <div><span>Quantité</span><b>${esc(fmtQ(p.qty))}</b></div>
+      <div><span>Valeur</span><b>${esc(fmtB(p.value))} BTC</b></div>
+      <div><span>Prix moyen</span><b>${esc(fmtPx(p.avg))} BTC</b></div>
+      <div><span>Prix actuel</span><b>${esc(fmtPx(p.px))} BTC</b></div>
+      <div><span>Coût total</span><b>${esc(fmtB(p.cost))} BTC</b></div>
+      <div><span>Réalisé sur ventes</span><b class="${cls(p.realized)}">${p.realized>0?'+':''}${esc(fmtB(p.realized))} BTC</b></div>
+    </div>
+    <div class="src${bad?' err':''}">${esc(src)} · ${esc(p.f)}${bad?' · '+esc(p.pxErr):''}</div>
+    <div class="acts">
+      <button class="btn pri" data-a="buy" data-s="${esc(p.sym)}">Acheter</button>
+      <button class="btn" data-a="sell" data-s="${esc(p.sym)}">Vendre</button>
+      <button class="btn" data-a="chart" data-s="${esc(p.sym)}">Graphique</button>
+      <button class="btn" data-a="asset" data-s="${esc(p.sym)}">Réglages</button>
+    </div></article>`}).join('');
+  const closed=Object.values(R.P).filter(p=>p.qty===0&&p.n);
+  if(closed.length)h+=`<h2 style="font-size:18px;margin:26px 0 8px">Positions clôturées</h2><table><thead><tr><th>Actif</th><th>Investi</th><th>Résultat</th></tr></thead><tbody>${closed.map(p=>`<tr><td><b>${esc(p.sym)}</b></td><td class="n">${esc(fmtB(p.bought))}</td><td class="n ${cls(p.realized)}">${p.realized>0?'+':''}${esc(fmtB(p.realized))} BTC</td></tr>`).join('')}</tbody></table>`;
+  $('v-pos').innerHTML=h;
+
+  const L=[...R.list].reverse();
+  $('v-jour').innerHTML=L.length?`<table class="stack"><thead><tr><th>Date</th><th>Ordre</th><th>Actif</th><th>Quantité</th><th>Montant</th><th>Prix / unité</th><th>Résultat</th><th></th></tr></thead><tbody>${L.map(t=>`<tr>
+    <td>${esc(new Date(t.date+'T12:00').toLocaleDateString('fr-FR'))}</td>
+    <td><span class="tag ${t.side==='buy'?'b':'s'}">${t.side==='buy'?'Achat':'Vente'}</span></td>
+    <td><b>${esc(t.sym)}</b>${t.note?'<div class="nm">'+esc(t.note)+'</div>':''}</td>
+    <td class="n">${esc(fmtQ(t.qty))}</td>
+    <td class="n">${esc(fmtB(t.btc))} BTC</td>
+    <td class="n">${esc(fmtPx(t.btc/t.qty))} BTC</td>
+    <td class="n ${t.side==='sell'?cls(t._pl):''}">${t.side==='sell'?(t._pl>0?'+':'')+esc(fmtB(t._pl))+' BTC':''}</td>
+    <td><button class="lnk" data-a="edit" data-id="${esc(t.id)}">Modifier</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">Aucun ordre pour l’instant.</div>`;
+  if(document.activeElement?.id!=='start')$('start').value=S.settings.startBtc??'';
+}
+
+// ---------- onglets ----------
+function show(t){for(const k of ['pos','jour','set']){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}}
+$('t-pos').onclick=()=>show('pos');$('t-jour').onclick=()=>show('jour');$('t-set').onclick=()=>show('set');
+$('sync').onclick=()=>refresh();
+
+// ---------- aperçu de formule ----------
+let pvT;
+function preview(inputId,outId,fallback){
+  clearTimeout(pvT);pvT=setTimeout(async()=>{
+    const f=$(inputId).value.trim()||fallback();const o=$(outId);o.classList.remove('err');
+    if(!f){o.textContent='';return}
+    try{parse(f)}catch(e){o.textContent=e.message;o.classList.add('err');return}
+    let L=livePx(f);
+    if(!L.v){o.textContent='Recherche du cours…';await refresh([f]);L=livePx(f)}
+    if(L.v)o.textContent=`Cours actuel : ${fmtPx(L.v)} BTC`;else{o.textContent=L.err+(lastErr?' ('+lastErr+')':'');o.classList.add('err')}
+  },600)}
+
+// ---------- formulaire d'ordre ----------
+let side='buy',editId=null;
+function setSide(s){side=s;$('sb').setAttribute('aria-pressed',s==='buy');$('ss').setAttribute('aria-pressed',s==='sell');$('fok').textContent=s==='buy'?'Acheter':'Vendre';hint()}
+$('sb').onclick=()=>setSide('buy');$('ss').onclick=()=>setSide('sell');
+const fDef=()=>{const s=normSym($('fsym').value);return s?tvDefault(s,$('fcat').value):''};
+function fillAsset(){const s=normSym($('fsym').value);const a=S.assets[s];if(a){$('fcat').value=a.cat||'Crypto';if(!$('fname').value)$('fname').value=a.name||'';$('ftv').value=a.tv||''}$('ftv').placeholder=fDef()||'BINANCE:ETHBTC';hint();preview('ftv','fpx',fDef)}
+$('fsym').addEventListener('change',fillAsset);$('fcat').addEventListener('change',fillAsset);
+$('ftv').addEventListener('input',()=>preview('ftv','fpx',fDef));
+function hint(){
+  const q=num($('fqty').value),b=num($('fbtc').value),s=normSym($('fsym').value);const R=compute();const p=R.P[s];
+  let m='';if(q>0&&b>0)m=`Prix : ${fmtPx(b/q)} BTC par ${s||'unité'}`;
+  if(side==='buy'){const cash=R.cash+(editId&&S.trades[editId]?.side==='buy'?S.trades[editId].btc:0);m+=(m?' · ':'')+`Disponible : ${fmtB(cash)} BTC`}
+  else m+=(m?' · ':'')+`Détenu : ${p?fmtQ(p.qty):0} ${s}`;
+  $('fhint').textContent=m;$('fhint').classList.remove('err')}
+['fqty','fbtc','fsym'].forEach(i=>$(i).addEventListener('input',hint));
+$('fqty').addEventListener('change',()=>{if($('fbtc').value)return;const L=livePx($('ftv').value.trim()||fDef());const q=num($('fqty').value);if(L.v&&q>0){$('fbtc').value=+(L.v*q).toFixed(8);hint()}});
+function openForm(o={}){
+  editId=o.id||null;const t=editId?S.trades[editId]:null;
+  $('fh').textContent=t?'Modifier l’ordre':'Nouvel ordre';
+  $('fsym').value=t?t.sym:(o.sym||'');$('fname').value='';$('fcat').value='Crypto';$('ftv').value='';$('fpx').textContent='';
+  $('fqty').value=t?t.qty:'';$('fbtc').value=t?t.btc:'';$('fdate').value=t?t.date:today();$('fnote').value=t?.note||'';
+  $('fdel').hidden=!t;setSide(t?t.side:(o.side||'buy'));fillAsset();
+  $('dlg').showModal();if(!t&&!o.sym)$('fsym').focus();else $('fqty').focus()}
+$('fcancel').onclick=()=>$('dlg').close();
+$('frm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(S.settings.startBtc==null){$('dlg').close();toast('Choisis d’abord ton capital de départ');return}
+  const sym=normSym($('fsym').value),qty=num($('fqty').value),btc=num($('fbtc').value);
+  const bad=m=>{$('fhint').textContent=m;$('fhint').classList.add('err')};
+  if(!sym)return bad('Indique le symbole de l’actif.');
+  if(!(qty>0))return bad('Indique une quantité supérieure à zéro.');
+  if(!(btc>0))return bad('Indique le montant en BTC.');
+  const tv=$('ftv').value.trim();if(tv){try{parse(tv)}catch(err){return bad('Formule TradingView : '+err.message)}}
+  const old=editId?S.trades[editId]:null;if(editId)delete S.trades[editId];
+  const R=compute();if(old)S.trades[editId]=old;
+  if(side==='buy'&&btc>R.cash+1e-12)return bad(`Solde insuffisant : ${fmtB(R.cash)} BTC disponibles.`);
+  if(side==='sell'&&qty>(R.P[sym]?.qty||0)+1e-12)return bad(`Tu ne détiens que ${fmtQ(R.P[sym]?.qty||0)} ${sym}.`);
+  const id=editId||uid();
+  S.trades[id]={id,side,sym,qty,btc,date:$('fdate').value||today(),note:$('fnote').value.trim(),ts:old?.ts||new Date().toISOString()};
+  const prev=S.assets[sym]||{};
+  S.assets[sym]={...prev,sym,cat:$('fcat').value,name:$('fname').value.trim()||prev.name||'',tv:tv||prev.tv||tvDefault(sym,$('fcat').value)};
+  $('dlg').close();save();refresh();
+  toast(side==='buy'?`Achat de ${fmtQ(qty)} ${sym} enregistré`:`Vente de ${fmtQ(qty)} ${sym} enregistrée`)});
+let delId=null;
+$('fdel').onclick=()=>{delId=editId;const t=S.trades[delId];$('csub').textContent=`${t.side==='buy'?'Achat':'Vente'} de ${fmtQ(t.qty)} ${t.sym} pour ${fmtB(t.btc)} BTC`;$('dlg').close();$('cdlg').showModal()};
+$('ccancel').onclick=()=>$('cdlg').close();
+$('cfrm').addEventListener('submit',e=>{e.preventDefault();$('cdlg').close();if(delId){delete S.trades[delId];save();toast('Ordre supprimé')}});
+
+// ---------- réglages d'un actif ----------
+let aSym=null;
+const aDef=()=>{const a=S.assets[aSym]||{};return tvDefault(aSym,a.cat)};
+$('atv').addEventListener('input',()=>preview('atv','apx',aDef));
+$('acancel').onclick=()=>$('adlg').close();
+$('afrm').addEventListener('submit',e=>{e.preventDefault();const tv=$('atv').value.trim();
+  if(tv){try{parse(tv)}catch(err){$('apx').textContent=err.message;$('apx').classList.add('err');return}}
+  const m=num($('aman').value);const a={...(S.assets[aSym]||{sym:aSym}),name:$('aname').value.trim(),tv:tv||aDef()};
+  if(m>0)a.px=m;else delete a.px;S.assets[aSym]=a;$('adlg').close();save();refresh();toast('Réglages de '+aSym+' enregistrés')});
+
+// ---------- graphique TradingView ----------
+let tvLoad=null;
+function loadTv(){return tvLoad??=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://s3.tradingview.com/tv.js';s.onload=ok;s.onerror=()=>{tvLoad=null;ko()};document.head.appendChild(s)})}
+async function chart(sym){
+  const a=S.assets[sym]||{};const f=a.tv||tvDefault(sym,a.cat);
+  $('gh').textContent=sym+' en BTC';$('gopen').href=tvUrl(f);$('tvc').innerHTML='';$('gdlg').showModal();
+  try{await loadTv();new TradingView.widget({container_id:'tvc',symbol:f,interval:'D',autosize:true,timezone:'Etc/UTC',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'fr',allow_symbol_change:true})}
+  catch(e){$('tvc').textContent='Impossible de charger le graphique TradingView. Utilise le bouton « Ouvrir TradingView ».'}}
+$('gclose').onclick=()=>{$('gdlg').close();$('tvc').innerHTML=''};
+
+// ---------- clics ----------
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,s=b.dataset.s;
+  if(a==='buy'||a==='sell')openForm({sym:s,side:a});
+  else if(a==='edit')openForm({id:b.dataset.id});
+  else if(a==='chart')chart(s);
+  else if(a==='asset'){aSym=s;const x=S.assets[s]||{};$('ah').textContent='Réglages de '+s;$('aname').value=x.name||'';$('atv').value=x.tv||aDef();$('aman').value=x.px||'';$('apx').textContent='';$('adlg').showModal();preview('atv','apx',aDef)}
+  else if(a==='start0'){const v=num($('start0').value);if(v>0){S.settings={startBtc:v};save();toast('Portefeuille démarré avec '+fmtB(v)+' BTC')}}
+});
+$('add').onclick=()=>{if(S.settings.startBtc==null){show('pos');toast('Choisis d’abord ton capital de départ');return}openForm()};
+$('saveStart').onclick=()=>{const v=num($('start').value);if(!(v>=0))return toast('Montant invalide');S.settings={startBtc:v};save();toast('Capital de départ enregistré')};
+$('tdkey').value=CFG.tdkey;$('every').value=String(CFG.every);
+$('saveKey').onclick=()=>{CFG.tdkey=$('tdkey').value.trim();CFG.every=+$('every').value;saveCfg();schedule();refresh();toast('Réglages enregistrés')};
+$('cp').onclick=async()=>{const txt=JSON.stringify(S);$('bk').value=txt;try{await navigator.clipboard.writeText(txt);toast('Sauvegarde copiée')}catch(e){$('bk').select();toast('Sélectionnée : copie-la manuellement')}};
+$('imp').onclick=()=>{let v;try{v=JSON.parse($('bk').value)}catch(e){return toast('Texte de sauvegarde illisible')}
+  if(!v||typeof v.trades!=='object')return toast('Texte de sauvegarde illisible');
+  if(v.settings&&v.settings.startBtc!=null)S.settings={startBtc:+v.settings.startBtc};
+  for(const [k,a] of Object.entries(v.assets||{})){const s=normSym(k);S.assets[s]={sym:s,cat:CATS.includes(a.cat)?a.cat:'Autre',name:String(a.name||''),tv:String(a.tv||''),...(a.px>0?{px:+a.px}:{})}}
+  for(const t of Object.values(v.trades)){if(t&&t.id&&t.sym&&t.qty>0&&t.btc>0)S.trades[String(t.id)]={id:String(t.id),side:t.side==='sell'?'sell':'buy',sym:normSym(t.sym),qty:+t.qty,btc:+t.btc,date:String(t.date||today()).slice(0,10),note:String(t.note||''),ts:String(t.ts||'')}}
+  $('bk').value='';save();refresh();toast('Sauvegarde importée')};
+
+render();schedule();refresh();
+}
+</script>
+</body>
+</html>
