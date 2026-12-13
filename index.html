@@ -97,12 +97,16 @@ input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px sol
 .set code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:13px;overflow-wrap:anywhere}
 .wrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .wrow b{overflow-wrap:anywhere}
+.tut form{padding:22px}.tut .n{font-size:13px;color:var(--mute);font-weight:600}.tut h2{margin:6px 0 10px}.tut ol,.tut ul{padding-left:20px;margin:8px 0}.tut li{margin:6px 0}.tut .ill{background:var(--or);color:var(--orInk);border-radius:12px;padding:12px 14px;font-weight:600;margin:12px 0}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}.dots i{width:8px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--or);width:20px}
+.fchip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px;margin:12px 0}
+tr[data-a]{cursor:pointer}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:90%}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
-  <div class="top"><h1 id="htitle">Tous mes portefeuilles</h1><button class="sync" id="sync">Prix : —</button></div>
+  <div class="top"><h1 id="htitle">Tous mes portefeuilles</h1><span><button class="sync" id="help">Aide</button> <button class="sync" id="sync">Prix : —</button></span></div>
   <div class="big" id="total">— <small>BTC</small></div>
   <div class="perf" id="perf">Valeur totale</div>
   <div class="kpis">
@@ -232,6 +236,8 @@ input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px sol
   <h2 id="ch">Supprimer ?</h2><p class="nm" id="csub"></p>
   <div class="fbtn"><button type="button" class="btn" id="ccancel">Garder</button><button class="btn pri">Supprimer</button></div>
 </form></dialog>
+
+<dialog id="tdlg" class="tut"><form id="tfrm" novalidate><div id="tbody"></div><div class="dots" id="tdots"></div><div class="fbtn"><button type="button" class="btn sp" id="tskip">Fermer</button><button type="button" class="btn" id="tprev">Précédent</button><button class="btn pri" id="tnext">Suivant</button></div></form></dialog>
 
 <dialog id="gdlg" class="chart"><div class="in">
   <div class="bar"><b id="gh"></b><span><a class="btn" id="gopen" target="_blank" rel="noopener">Ouvrir TradingView ↗</a> <button class="btn" id="gclose">Fermer</button></span></div>
@@ -398,6 +404,7 @@ function view(v){
 const base=()=>{const L=ledger();return (S.settings.startBtc||0)+Object.values(L.dep).reduce((a,b)=>a+b,0)};
 function walletValue(w){const R=view(w);return R.total}
 
+let jsym=null;
 // ---------- rendu ----------
 function render(){
   const v=CFG.view;const R=view(v);const started=S.settings.startBtc!=null;
@@ -448,6 +455,7 @@ function render(){
       <button class="btn pri" data-a="buy" data-s="${esc(p.sym)}">Acheter</button>
       <button class="btn" data-a="sell" data-s="${esc(p.sym)}">Vendre</button>
       <button class="btn" data-a="xfer" data-s="${esc(p.sym)}">Transférer</button>
+      <button class="btn" data-a="hist" data-s="${esc(p.sym)}">Ordres</button>
       <button class="btn" data-a="chart" data-s="${esc(p.sym)}">Graphique</button>
       <button class="btn" data-a="asset" data-s="${esc(p.sym)}">Réglages</button>
     </div></article>`}).join('');
@@ -456,13 +464,14 @@ function render(){
   $('v-pos').innerHTML=h;
 
   // journal
-  const J=[...R.L.list].reverse().filter(t=>v==='all'||t.w===v||t.from===v||t.to===v);
-  $('v-jour').innerHTML=J.length?`<table class="stack"><thead><tr><th>Date</th><th>Ordre</th><th>Actif</th><th>Quantité</th><th>Montant</th><th>Prix / unité</th><th>Résultat</th><th></th></tr></thead><tbody>${J.map(t=>t.side==='xfer'?`<tr>
+  const J=[...R.L.list].reverse().filter(t=>(v==='all'||t.w===v||t.from===v||t.to===v)&&(!jsym||t.sym===jsym));
+  const jh=jsym?`<div class="fchip"><span>Ordres de <b>${esc(jsym)}</b></span><button class="btn" data-a="jall">Tout afficher</button></div>`:`<p class="nm">Touche un ordre pour le modifier ou le supprimer.</p>`;
+  $('v-jour').innerHTML=jh+(J.length?`<table class="stack"><thead><tr><th>Date</th><th>Ordre</th><th>Actif</th><th>Quantité</th><th>Montant</th><th>Prix / unité</th><th>Résultat</th><th></th></tr></thead><tbody>${J.map(t=>t.side==='xfer'?`<tr data-a="editx" data-id="${esc(t.id)}">
     <td>${esc(new Date(t.date+'T12:00').toLocaleDateString('fr-FR'))}</td>
     <td><span class="tag x">Transfert</span></td>
     <td><b>${esc(t.sym)}</b><div class="nm">${esc(wName(t.from))} → ${esc(wName(t.to))}</div>${t.note?'<div class="nm">'+esc(t.note)+'</div>':''}</td>
     <td class="n">${esc(fmtQ(t.qty))}</td><td></td><td></td><td></td>
-    <td><button class="lnk" data-a="editx" data-id="${esc(t.id)}">Modifier</button></td></tr>`:`<tr>
+    <td><button class="btn" data-a="editx" data-id="${esc(t.id)}">Modifier</button></td></tr>`:`<tr data-a="edit" data-id="${esc(t.id)}">
     <td>${esc(new Date(t.date+'T12:00').toLocaleDateString('fr-FR'))}</td>
     <td><span class="tag ${t.side==='buy'?'b':t.side==='dep'?'d':'s'}">${t.side==='buy'?'Achat':t.side==='dep'?'Départ':'Vente'}</span></td>
     <td><b>${esc(t.sym)}</b>${v==='all'?'<div class="nm">'+esc(wName(t.w))+'</div>':''}${t.note?'<div class="nm">'+esc(t.note)+'</div>':''}</td>
@@ -470,7 +479,7 @@ function render(){
     <td class="n">${esc(fmtB(t.btc))} BTC</td>
     <td class="n">${esc(fmtPx(t.btc/t.qty))} BTC</td>
     <td class="n ${t.side==='sell'?cls(t._pl):''}">${t.side==='sell'?(t._pl>0?'+':'')+esc(fmtB(t._pl))+' BTC':''}</td>
-    <td><button class="lnk" data-a="edit" data-id="${esc(t.id)}">Modifier</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">Aucun ordre pour l’instant.</div>`;
+    <td><button class="btn" data-a="edit" data-id="${esc(t.id)}">Modifier</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">Aucun ordre pour l’instant.</div>`);
 
   // réglages
   $('wlist').innerHTML=ws.map(w=>`<div class="wrow"><div><b>${esc(w.name)}</b><div class="nm">${started?esc(fmtB(walletValue(w.id)))+' BTC':''}</div></div><button class="btn" data-a="editwallet" data-w="${esc(w.id)}">Modifier</button></div>`).join('');
@@ -481,7 +490,7 @@ function render(){
 
 // ---------- onglets ----------
 function show(t){for(const k of ['pos','jour','set']){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}$('wbar').hidden=t==='set';$('add').hidden=t==='set'}
-$('t-pos').onclick=()=>show('pos');$('t-jour').onclick=()=>show('jour');$('t-set').onclick=()=>show('set');
+$('t-pos').onclick=()=>show('pos');$('t-jour').onclick=()=>{jsym=null;render();show('jour')};$('t-set').onclick=()=>show('set');
 $('sync').onclick=()=>refresh();
 
 // ---------- aperçu de formule ----------
@@ -636,6 +645,8 @@ document.addEventListener('click',e=>{
   else if(a==='editx')openX({id:b.dataset.id});
   else if(a==='xfer')openX({sym:s});
   else if(a==='chart')chart(s);
+  else if(a==='hist'){jsym=s;render();show('jour');scrollTo(0,0)}
+  else if(a==='jall'){jsym=null;render()}
   else if(a==='view'){CFG.view=b.dataset.w;saveCfg();render()}
   else if(a==='newwallet')openW();
   else if(a==='editwallet')openW(b.dataset.w);
@@ -657,7 +668,29 @@ $('imp').onclick=()=>{let v;try{v=JSON.parse($('bk').value)}catch(e){return toas
     else if(t.btc>0)S.trades[id]={...base,side:['sell','dep'].includes(t.side)?t.side:'buy',w:String(t.w||''),btc:+t.btc}}
   $('bk').value='';save();refresh();toast('Sauvegarde importée')};
 
+// ---------- tutoriel ----------
+const TUT=[
+ ['Bienvenue','<p>Cette appli suit tes placements virtuels, et tout est compté en <b>bitcoin (BTC)</b>.</p><div class="ill">Le grand chiffre sur fond orange = la valeur totale de tout ce que tu possèdes, en BTC.</div><p>En dessous : les BTC disponibles, ce qui est investi et tes gains déjà encaissés.</p>'],
+ ['1. Démarrer','<ol><li>Sur l’écran d’accueil, indique combien de <b>BTC</b> tu as au départ (mets 0 si tu n’en as pas).</li><li>Touche <b>Démarrer</b>.</li></ol><p>Tu peux corriger ce chiffre plus tard dans <b>Réglages</b>, puis « Capital de départ ».</p>'],
+ ['2. Ajouter les actifs que tu as déjà','<ol><li>Touche le bouton noir <b>+ Nouvel ordre</b> en bas à droite.</li><li>Choisis <b>Départ</b> en haut.</li><li>Choisis le portefeuille, tape l’actif (ETH, AAPL, XAU…) et choisis le marché.</li><li>Indique la <b>quantité</b> et sa <b>valeur d’entrée en BTC</b>. Laisse ce champ vide pour prendre le cours actuel.</li><li>Touche <b>Ajouter</b>.</li></ol><p>Recommence pour chaque actif.</p>'],
+ ['3. Acheter ou vendre','<ol><li><b>+ Nouvel ordre</b>, puis <b>Acheter</b> ou <b>Vendre</b>.</li><li>Actif, quantité, puis le <b>montant total en BTC</b> payé ou reçu.</li><li>Touche <b>Acheter</b> ou <b>Vendre</b>.</li></ol><p>L’appli calcule seule le <b>prix moyen</b> en BTC et le gain ou la perte. Raccourci : sur une position, les boutons <b>Acheter</b> et <b>Vendre</b> préremplissent l’actif.</p>'],
+ ['4. Modifier ou supprimer un ordre','<ol><li>Va dans l’onglet <b>Journal</b>.</li><li>Touche l’ordre à corriger (ou son bouton <b>Modifier</b>).</li><li>Change ce que tu veux (quantité, montant, date, portefeuille…) puis <b>Enregistrer</b>.</li><li>Pour l’effacer : bouton rouge <b>Supprimer</b>.</li></ol><p>Depuis une position, le bouton <b>Ordres</b> affiche seulement les ordres de cet actif.</p>'],
+ ['5. Plusieurs portefeuilles','<ul><li>Sous les onglets, les boutons <b>Tous</b>, <b>Principal</b>… changent de portefeuille.</li><li><b>+ Portefeuille</b> en crée un (Binance, Coinbase…).</li><li>Dans un portefeuille, <b>Renommer ou supprimer</b>.</li><li><b>Transférer des BTC</b> ou le bouton <b>Transférer</b> d’un actif le déplace d’un portefeuille à l’autre.</li></ul>'],
+ ['6. Prix en direct et TradingView','<ul><li>Les cryptos se mettent à jour toutes seules.</li><li>Pour les actions et les métaux : crée une clé gratuite sur twelvedata.com et colle-la dans <b>Réglages</b>.</li><li>Sur une position, <b>Réglages</b> te permet de coller la formule de ton ticker TradingView, par exemple <code>NASDAQ:AAPL/BINANCE:BTCUSDT</code>.</li><li><b>Graphique</b> ouvre la courbe TradingView.</li></ul>'],
+ ['7. Sur ton téléphone','<ul><li>iPhone (Safari) : bouton Partager, puis « Sur l’écran d’accueil ».</li><li>Android (Chrome) : menu ⋮, puis « Ajouter à l’écran d’accueil ».</li></ul><p>Tes données restent sur ton téléphone. Pense à <b>Réglages</b>, puis « Copier la sauvegarde », de temps en temps.</p><p>Tu peux revoir ce guide à tout moment avec le bouton <b>Aide</b> en haut.</p>'],
+];
+let ti=0;
+function tShow(){const [h,b]=TUT[ti];$('tbody').innerHTML=`<div class="n">Étape ${ti+1} sur ${TUT.length}</div><h2>${h}</h2>${b}`;$('tdots').innerHTML=TUT.map((_,i)=>`<i class="${i===ti?'on':''}"></i>`).join('');$('tprev').hidden=ti===0;$('tnext').textContent=ti===TUT.length-1?'C’est parti':'Suivant'}
+function tOpen(){ti=0;tShow();$('tdlg').showModal()}
+function tDone(){$('tdlg').close();try{localStorage.setItem('pfbtc_tuto','1')}catch(e){}}
+$('help').onclick=tOpen;$('tskip').onclick=tDone;
+$('tprev').onclick=()=>{if(ti>0){ti--;tShow()}};
+$('tfrm').addEventListener('submit',e=>{e.preventDefault();if(ti<TUT.length-1){ti++;tShow()}else tDone()});
+$('tdlg').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&ti<TUT.length-1){ti++;tShow()}if(e.key==='ArrowLeft'&&ti>0){ti--;tShow()}});
+
 render();schedule();refresh();
+let seen=null;try{seen=localStorage.getItem('pfbtc_tuto')}catch(e){}
+if(!seen)tOpen();
 }
 </script>
 </body>
