@@ -245,6 +245,7 @@ tr[data-a]{cursor:pointer}
     <div><label for="fqty">Quantité de l’actif</label><input id="fqty" type="number" inputmode="decimal" step="any" min="0" placeholder="2.5"></div>
     <div><label for="fbtc" id="fbtcl">Montant total en BTC</label><input id="fbtc" type="number" inputmode="decimal" step="any" min="0" placeholder="0.09"></div>
   </div>
+  <label id="fdedw" style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="fded" checked style="width:22px;height:22px;min-height:0;margin:0;accent-color:var(--or)"> Déduire des BTC déjà présents</label>
   <div id="fusdw" hidden><label for="fusd">Prix moyen d’achat du BTC en $ <small>(1 BTC = …)</small></label><input id="fusd" type="number" inputmode="decimal" step="any" min="0" placeholder="95000"></div>
   <div class="hint" id="fhint"></div>
   <div class="row">
@@ -595,12 +596,13 @@ $('ftv').addEventListener('input',()=>preview('ftv','fpx',fDef));
 function hint(){
   const q=num($('fqty').value),b=num($('fbtc').value),s=normSym($('fsym').value),w=$('fw').value;const L=ledger(editId);
   let m='';if(q>0&&b>0)m=`Prix : ${fmtPx(b/q)} BTC par ${s||'unité'}`;
-  if(side==='buy')m+=(m?' · ':'')+`Disponible dans ${wName(w)} : ${fmtB(L.cash[w])} BTC`;
+  if(side==='buy'&&!$('fded').checked&&!(s==='BTC'))m+=(m?' · ':'')+'Tes BTC ne seront pas touchés';
+  else if(side==='buy')m+=(m?' · ':'')+`Disponible dans ${wName(w)} : ${fmtB(L.cash[w])} BTC`;
   else if(side==='sell')m+=(m?' · ':'')+`Détenu dans ${wName(w)} : ${fmtQ(L.PW[w]?.[s]?.qty||0)} ${s}`;
-  const isB=s==='BTC';$('fusdw').hidden=!(isB&&side!=='sell');if(isB&&side!=='sell'&&!$('fusd').value&&btcUsd())$('fusd').value=Math.round(btcUsd());$('fbtc').parentElement.hidden=isB;$('fcat').parentElement.hidden=isB;$('fname').hidden=$('ftv').hidden=$('fpx').hidden=isB;for(const l of document.querySelectorAll('label[for=fname],label[for=ftv]'))l.hidden=isB;
+  const isB=s==='BTC';$('fdedw').hidden=!(side==='buy'&&!isB);$('fusdw').hidden=!(isB&&side!=='sell');if(isB&&side!=='sell'&&!$('fusd').value&&btcUsd())$('fusd').value=Math.round(btcUsd());$('fbtc').parentElement.hidden=isB;$('fcat').parentElement.hidden=isB;$('fname').hidden=$('ftv').hidden=$('fpx').hidden=isB;for(const l of document.querySelectorAll('label[for=fname],label[for=ftv]'))l.hidden=isB;
   if(isB)m=(q>0?`${fmtQ(q)} BTC seront ${side==='sell'?'retirés de':'ajoutés à'} ${wName(w)} · `:'')+`Solde BTC : ${fmtB(L.cash[w])}`;
   $('fhint').textContent=m;$('fhint').classList.remove('err')}
-['fqty','fbtc','fsym'].forEach(i=>$(i).addEventListener('input',hint));$('fw').addEventListener('change',hint);
+['fqty','fbtc','fsym'].forEach(i=>$(i).addEventListener('input',hint));$('fded').addEventListener('change',hint);$('fw').addEventListener('change',hint);
 $('fqty').addEventListener('change',()=>{if($('fbtc').value)return;const L=livePx($('ftv').value.trim()||fDef());const q=num($('fqty').value);if(L.v&&q>0){$('fbtc').value=+(L.v*q).toFixed(8);hint()}});
 function openForm(o={}){
   editId=o.id||null;const t=editId?S.trades[editId]:null;
@@ -611,7 +613,8 @@ function openForm(o={}){
   $('fsym').value=t?t.sym:(o.sym||'');$('fname').value='';$('fcat').value='Crypto';$('ftv').value='';$('fpx').textContent='';
   $('fusd').value=t?.usd||'';
   $('fqty').value=t?t.qty:'';$('fbtc').value=t?t.btc:'';$('fdate').value=t?t.date:today();$('fnote').value=t?.note||'';
-  $('fdel').hidden=!t;setSide(t?(t.side==='wd'?'sell':t.sym==='BTC'?'buy':t.side):(o.side||'buy'));fillAsset();
+  $('fded').checked=!(t&&t.side==='dep');
+  $('fdel').hidden=!t;setSide(t?(t.side==='wd'?'sell':t.sym==='BTC'||t.side==='dep'?'buy':t.side):(o.side||'buy'));fillAsset();
   $('dlg').showModal();if(!t&&!o.sym)$('fsym').focus();else $('fqty').focus()}
 $('fcancel').onclick=()=>$('dlg').close();
 $('frm').addEventListener('submit',e=>{
@@ -620,13 +623,13 @@ $('frm').addEventListener('submit',e=>{
   const bad=m=>{$('fhint').textContent=m;$('fhint').classList.add('err')};
   if(!sym)return bad('Indique le symbole de l’actif.');
   if(!(qty>0))return bad('Indique une quantité supérieure à zéro.');
-  const sd=sym==='BTC'?(side==='sell'?'wd':'dep'):side;
+  const sd=sym==='BTC'?(side==='sell'?'wd':'dep'):(side==='buy'&&!$('fded').checked)?'dep':side;
   const btc=sym==='BTC'?qty:btc0;
   if(!(btc>0))return bad('Indique le montant en BTC.');
   const tv=$('ftv').value.trim();if(tv){try{parse(tv)}catch(err){return bad('Formule TradingView : '+err.message)}}
   const L=ledger(editId);
   if(sd==='wd'&&qty>L.cash[w]+1e-12)return bad(`Tu n’as que ${fmtB(L.cash[w])} BTC dans ${wName(w)}.`);
-  if(side==='buy'&&sym!=='BTC'&&btc>L.cash[w]+1e-12)return bad(`Solde insuffisant dans ${wName(w)} : ${fmtB(L.cash[w])} BTC disponibles.`);
+  if(sd==='buy'&&sym!=='BTC'&&btc>L.cash[w]+1e-12)return bad(`Solde insuffisant dans ${wName(w)} : ${fmtB(L.cash[w])} BTC disponibles.`);
   if(side==='sell'&&sym!=='BTC'&&qty>(L.PW[w]?.[sym]?.qty||0)+1e-12)return bad(`Tu ne détiens que ${fmtQ(L.PW[w]?.[sym]?.qty||0)} ${sym} dans ${wName(w)}.`);
   const old=editId?S.trades[editId]:null;const id=editId||uid();
   const usdv=num($('fusd').value);
