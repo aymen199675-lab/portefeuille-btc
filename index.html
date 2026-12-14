@@ -285,7 +285,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.14.2020</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.14.2030</span></p></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
       <h2>Synchronisation téléphone et ordinateur</h2>
@@ -571,7 +571,7 @@ async function fetchTD(list){
     const r=await fetch('https://api.twelvedata.com/quote?symbol='+encodeURIComponent(part.join(','))+'&apikey='+encodeURIComponent(CFG.tdkey));
     const j=await r.json();
     if(j.code&&j.status==='error')throw new Error(j.message||'erreur');
-    const one=x=>x&&x.close?{v:parseFloat(x.close),o:parseFloat(x.previous_close)||parseFloat(x.close)}:null;
+    const one=x=>x&&x.close?{v:parseFloat(x.close),o:parseFloat(x.open)||parseFloat(x.previous_close)||parseFloat(x.close),src:'Twelve Data'}:null;
     if(part.length===1){const q=one(j);if(q)out[part[0]]=q}
     else for(const k of part){const q=one(j[k]);if(q)out[k]=q}}
   return out}
@@ -586,11 +586,11 @@ async function refresh(extra=[],auto=false){
   const errs=[];
   // OKX (actions tokenisées, etc.) avec repli sur l'action sous-jacente via Twelve Data
   const okx=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='okx');const okMiss=[];
-  if(!auto||t0-okAt>=5e3){okAt=t0;for(const [s,r] of okx){try{const j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();const v=parseFloat(j?.data?.[0]?.last),o=parseFloat(j?.data?.[0]?.sodUtc0||j?.data?.[0]?.open24h);if(v>0)Q[s]={v,o:o>0?o:v,at:Date.now()};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}}
+  if(!auto||t0-okAt>=5e3){okAt=t0;for(const [s,r] of okx){try{const j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();const v=parseFloat(j?.data?.[0]?.last),o=parseFloat(j?.data?.[0]?.sodUtc0||j?.data?.[0]?.open24h);if(v>0)Q[s]={v,o:o>0?o:v,at:Date.now(),src:'OKX'};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}}
   const td=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='td').concat(okMiss.filter(([,r])=>r.alt).map(([s,r])=>[s,{src:'td',k:r.alt}]));
-  {const bk=[...need].map(s=>route(s)).filter(r=>r.src==='bn').map(r=>r.k);if(bk.length){try{await fetchBinance(bk);const now=Date.now();for(const s of need){const r=route(s);if(r.src==='bn'&&bnAll[r.k])Q[s]={...bnAll[r.k],at:now}}}catch(e){errs.push('Binance injoignable')}}}
+  {const bk=[...need].map(s=>route(s)).filter(r=>r.src==='bn').map(r=>r.k);if(bk.length){try{await fetchBinance(bk);const now=Date.now();for(const s of need){const r=route(s);if(r.src==='bn'&&bnAll[r.k])Q[s]={...bnAll[r.k],at:now,src:'Binance'}}}catch(e){errs.push('Binance injoignable')}}}
   // Twelve Data gratuit : 800 requêtes/jour, on espace donc ces cours-là automatiquement
-  if(td.length&&(!auto||t0>=tdAt)){tdAt=t0+Math.max(60e3,new Set(td.map(x=>x[1].k)).size*86400e3/700);try{const m=await fetchTD([...new Set(td.map(x=>x[1].k))]);const now=Date.now();for(const [s,r] of td)if(m[r.k])Q[s]={...m[r.k],at:now}}catch(e){errs.push('Twelve Data : '+e.message)}}
+  if(td.length&&(!auto||t0>=tdAt)){tdAt=t0+Math.max(60e3,new Set(td.map(x=>x[1].k)).size*86400e3/700);try{const m=await fetchTD([...new Set(td.map(x=>x[1].k))]);const now=Date.now();for(const [s,r] of td)if(m[r.k])Q[s]={...m[r.k],at:now,src:'Twelve Data'+(r.k!==s.split(':').pop()?' ('+r.k+')':'')}}catch(e){errs.push('Twelve Data : '+e.message)}}
   lastErr=errs.join(' · ');lastRun=Date.now();running=false;
   if(!errs.length||Object.keys(Q).length){if(!auto||t0-histAt>=30e3){histAt=t0;recordHist()}checkAlerts()}
   {const hm=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:CFG.every<60?'2-digit':undefined});$('sync').innerHTML=`<i class="dot ${lastErr?'ko':'ok'}"></i>${hm}`;$('sync').title=lastErr?'Certains prix n’ont pas pu être mis à jour ('+lastErr+'). Touche pour réessayer.':'Prix à jour à '+hm+'. Touche pour actualiser.'}
@@ -751,7 +751,7 @@ function detailTop(){
     ${fi&&held?`<div class="dpx">${esc(fmtB(p.value))} <small style="font-size:.5em;color:var(--or)">BTC</small></div>`:`<div class="dpx">${pr.px?esc(fmtPx(pr.px))+' <small style="font-size:.5em;color:var(--or)">BTC</small>':'—'}</div><div style="font-weight:600"><span class="${cls(c)}">${c!=null&&!fi?esc(pct(c))+' aujourd’hui':''}</span>${bu&&pr.px?' <span class="nm">≈ '+esc(fmtU(pr.px*bu))+'</span>':''}</div>`}
     ${held&&fi?`<div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtQ(p.qty))} ${esc(sym)}</b></div><div><span>Équivalent en BTC</span><b class="amt">${esc(fmtB(p.value))} BTC</b></div></div><div class="wl">${p.in.map(([w,q])=>`<span>${esc(wName(w))} : ${esc(fmtQ(q))}</span>`).join('')}</div>`:held?`<div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtQ(p.qty))}</b></div><div><span>Valeur</span><b class="amt">${esc(fmtC(p.value))}</b></div><div><span>Prix moyen</span><b>${esc(fmtPx(p.avg))} BTC</b></div><div><span>Plus-value latente</span><b class="amt ${cls(p.unreal)}">${esc(fmtC(p.unreal,1))} (${esc(pct(p.unrealPct))})</b></div><div><span>Coût total</span><b class="amt">${esc(fmtB(p.cost))} BTC</b></div><div><span>Réalisé</span><b class="amt ${cls(p.realized)}">${esc(fmtB(p.realized))} BTC</b></div></div>
     <div class="wl">${p.in.map(([w,q])=>`<span>${esc(wName(w))} : ${esc(fmtQ(q))}</span>`).join('')}</div>`:''}
-    <div class="src">${pr.src==='live'?'Cours en direct':pr.src==='manual'?'Prix manuel':'Pas de cours'} · ${esc(pr.f)}</div>`}
+    <div class="src">${pr.src==='live'?'Cours en direct':pr.src==='manual'?'Prix manuel':'Pas de cours'} · ${esc(pr.f)}${(()=>{try{const l=[...syms(parse(pr.f))].map(x=>Q[x]?.src?esc(x.split(':').pop())+' via '+esc(Q[x].src):'').filter(Boolean);return l.length?'<br>Sources : '+l.join(' · '):''}catch(e){return ''}})()}</div>`}
   $('dtop').innerHTML=h;
   {const all=ordersOf(sym,'all'),ws=[...new Set(all.flatMap(t=>t.side==='xfer'?[t.from,t.to]:[t.w]))].filter(w=>S.wallets[w]);if(dW!=='all'&&!ws.includes(dW))dW='all';const os=ordersOf(sym,dW);
   $('dord').innerHTML=`<h2 style="font-size:18px;margin:20px 0 8px">Historique des transactions</h2>${ws.length>1?`<div class="dwc">${['all',...ws].map(w=>`<button class="chip${w===dW?' on':''}" data-a="dw" data-w="${esc(w)}">${w==='all'?'Tous':esc(wName(w))}</button>`).join('')}</div>`:''}`+(os.length?`<div class="lst">${os.map(t=>histRow(t,sym)).join('')}</div>`:'<p class="nm">Aucune transaction ici.</p>')}}
