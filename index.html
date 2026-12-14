@@ -54,7 +54,7 @@ button{cursor:pointer}
 .wrap{max-width:900px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 header{background:radial-gradient(120% 140% at 0% 0%,#1a1206 0%,var(--bg2) 55%);color:var(--ink);padding:calc(16px + env(safe-area-inset-top)) 0 22px;border-bottom:1px solid var(--line)}
 header .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-header h1{font-size:15px;margin:0;font-weight:600;color:var(--mute);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}.dot.ok{background:var(--up);box-shadow:0 0 0 3px rgba(22,199,132,.15)}.dot.ko{background:#f5b335;box-shadow:0 0 0 3px rgba(245,179,53,.15)}
+header h1{font-size:15px;margin:0;font-weight:600;color:var(--mute);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.dot{display:inline-block;flex:none;width:7px;height:7px;min-width:7px;border-radius:50%;margin-right:6px;vertical-align:1px}.dot.ok{background:var(--up);box-shadow:0 0 0 3px rgba(22,199,132,.15)}.dot.ko{background:#f5b335;box-shadow:0 0 0 3px rgba(245,179,53,.15)}
 .sync{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--mute);min-height:36px;padding:0 10px}
 .big{font-size:clamp(40px,11vw,64px);font-weight:700;line-height:1.05;margin:18px 0 4px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .big small{font-size:.42em;font-weight:500;color:var(--or)}
@@ -467,6 +467,8 @@ const num=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinite(v)?
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const normSym=s=>String(s||'').trim().toUpperCase().replace(/[^A-Z0-9._-]/g,'');
 const STABLE={USDC:'BINANCE:USDCUSDT/BINANCE:BTCUSDT',USDT:'1/BINANCE:BTCUSDT',FDUSD:'BINANCE:FDUSDUSDT/BINANCE:BTCUSDT',DAI:'1/BINANCE:BTCUSDT',EURC:'BINANCE:EURUSDT/BINANCE:BTCUSDT',EURI:'BINANCE:EURUSDT/BINANCE:BTCUSDT',EUR:'BINANCE:EURUSDT/BINANCE:BTCUSDT',USD:'1/BINANCE:BTCUSDT'};
+// Stablecoins et devises : pas de prix moyen ni de plus-value, juste la quantité et l'équivalent en BTC
+const isFiat=sym=>!!STABLE[sym]||S.assets[sym]?.cat==='Stablecoin';
 const tvDefault=(sym,cat)=>{
   if(STABLE[sym])return STABLE[sym];
   if(cat==='Action tokenisée')return `OKX:${sym}USDT/BINANCE:BTCUSDT`;
@@ -641,7 +643,7 @@ function render(){
   const srt={value:(a,b)=>b.value-a.value,ch:(a,b)=>(b.chPct??-9)-(a.chPct??-9),pl:(a,b)=>b.unrealPct-a.unrealPct,name:(a,b)=>a.sym.localeCompare(b.sym)}[CFG.sort]||((a,b)=>b.value-a.value);
   const rows=[...open].sort(srt);
   const bu=Q['BINANCE:BTCUSDT'];const btcRow=R.cash>1e-12?`<button class="r2" data-a="det" data-s="BTC">${logo('BTC')}<span><b>Bitcoin</b><small class="amt">${esc(fmtB(R.cash))} BTC</small></span><span class="r2v"><b class="amt">${esc(fmtC(R.cash))}</b><small class="${bu?.o?cls(bu.v-bu.o):''}">${bu?.o?esc(pct((bu.v-bu.o)/bu.o))+' en $':''}</small></span></button>`:'';
-  h+=(btcRow||rows.length)?`<div class="lst">${btcRow}${rows.map(p=>{const a=S.assets[p.sym]||{};return `<button class="r2" data-a="det" data-s="${esc(p.sym)}">${logo(p.sym)}<span><b>${esc(a.name||p.sym)}</b><small class="amt">${esc(fmtQ(p.qty))} ${esc(p.sym)}${p.src!=='live'?' · '+(p.src==='manual'?'prix manuel':'sans cours'):''}</small></span><span class="r2v"><b class="amt">${esc(fmtC(p.value))}</b><small class="${CFG.sort==='pl'?cls(p.unreal):cls(p.chPct)}">${CFG.sort==='pl'?esc(pct(p.unrealPct))+' total':p.chPct!=null?esc(pct(p.chPct)):'—'}</small></span></button>`}).join('')}</div>`:`<div class="empty">Aucune position${v!=='all'?' dans ce portefeuille':''}.<br>Touche « + Nouvel ordre » : choisis BTC comme actif pour ajouter des BTC, ou un autre actif pour l’acheter.</div>`;
+  h+=(btcRow||rows.length)?`<div class="lst">${btcRow}${rows.map(p=>{const a=S.assets[p.sym]||{};return `<button class="r2" data-a="det" data-s="${esc(p.sym)}">${logo(p.sym)}<span><b>${esc(a.name||p.sym)}</b><small class="amt">${esc(fmtQ(p.qty))} ${esc(p.sym)}${p.src!=='live'?' · '+(p.src==='manual'?'prix manuel':'sans cours'):''}</small></span><span class="r2v"><b class="amt">${esc(fmtC(p.value))}</b><small class="${isFiat(p.sym)?'nm':CFG.sort==='pl'?cls(p.unreal):cls(p.chPct)}">${isFiat(p.sym)?(btcUsd()?'≈ '+esc(fmtU(p.value*btcUsd())):''):CFG.sort==='pl'?esc(pct(p.unrealPct))+' total':p.chPct!=null?esc(pct(p.chPct)):'—'}</small></span></button>`}).join('')}</div>`:`<div class="empty">Aucune position${v!=='all'?' dans ce portefeuille':''}.<br>Touche « + Nouvel ordre » : choisis BTC comme actif pour ajouter des BTC, ou un autre actif pour l’acheter.</div>`;
   $('v-list').innerHTML=h;
   renderHome(R);renderWatch();if($('ddlg').open)detailTop();
 
@@ -670,8 +672,8 @@ function render(){
 
 // ---------- accueil ----------
 function movers(){
-  const R=view('all');const it=Object.values(R.P).filter(p=>p.qty>0&&p.chPct!=null).map(p=>({s:p.sym,c:p.chPct}));
-  for(const w of Object.keys(S.watch||{}))if(!it.some(x=>x.s===w)){const L=livePx(formulaOf(w));if(L.v&&L.o)it.push({s:w,c:(L.v-L.o)/L.o})}
+  const R=view('all');const it=Object.values(R.P).filter(p=>p.qty>0&&p.chPct!=null&&!isFiat(p.sym)).map(p=>({s:p.sym,c:p.chPct}));
+  for(const w of Object.keys(S.watch||{}))if(!isFiat(w)&&!it.some(x=>x.s===w)){const L=livePx(formulaOf(w));if(L.v&&L.o)it.push({s:w,c:(L.v-L.o)/L.o})}
   const bu=Q['BINANCE:BTCUSDT'];if(bu?.o)it.push({s:'BTC',c:(bu.v-bu.o)/bu.o,usd:1});
   if(!it.length)return '<p class="nm">Les variations apparaissent dès que les cours sont chargés.</p>';
   const row=x=>`<button class="r2" data-a="det" data-s="${esc(x.s)}">${logo(x.s)}<span><b>${esc(S.assets[x.s]?.name||x.s)}</b><small>${x.usd?'en $':'en BTC'}</small></span><span class="r2v"><b class="${cls(x.c)}">${esc(pct(x.c))}</b></span></button>`;
@@ -698,10 +700,10 @@ function detailTop(){
     <div class="dpx">${bu?esc(fmtU(bu.v)):'—'}</div><div class="${cls(c)}" style="font-weight:600">${c!=null?esc(pct(c))+' sur 24 h':''}</div>
     <div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtB(R.cash))} BTC</b></div><div><span>Valeur</span><b class="amt">${bu?esc(fmtU(bu.v*R.cash)):'—'}</b></div><div><span>Prix moyen en $</span><b class="amt">${esc(fmtU(avg))}</b></div><div><span>Plus-value</span><b class="amt ${bu&&avg?cls(bu.v-avg):''}">${bu&&avg?esc(pct((bu.v-avg)/avg))+' · '+esc((bu.v-avg>=0?'+':'−')+fmtU(Math.abs((bu.v-avg)*R.cash))):'—'}</b></div></div>
     <div class="acts"><button class="btn pri" data-a="addbtc">Ajouter</button><button class="btn" data-a="wdbtc">Retirer</button><button class="btn" data-a="gainbtc">Gain / perte</button><button class="btn" data-a="xfer" data-s="BTC">Transférer</button></div>`}
-  else{const pr=pxOf(sym,p?.avg||0);const c=pr.o?(pr.px-pr.o)/pr.o:null;const bu=btcUsd();const held=p&&p.qty>0;
+  else{const pr=pxOf(sym,p?.avg||0);const c=pr.o?(pr.px-pr.o)/pr.o:null;const bu=btcUsd();const held=p&&p.qty>0,fi=isFiat(sym);
     h=`<div class="dh">${logo(sym)}<div><h2>${esc(a.name||sym)}</h2><div class="nm">${esc(sym)}${a.cat?' · '+esc(a.cat):''}</div></div></div>
-    <div class="dpx">${pr.px?esc(fmtPx(pr.px))+' <small style="font-size:.5em;color:var(--or)">BTC</small>':'—'}</div><div style="font-weight:600"><span class="${cls(c)}">${c!=null?esc(pct(c))+' sur 24 h':''}</span>${bu&&pr.px?' <span class="nm">≈ '+esc(fmtU(pr.px*bu))+'</span>':''}</div>
-    ${held?`<div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtQ(p.qty))}</b></div><div><span>Valeur</span><b class="amt">${esc(fmtC(p.value))}</b></div><div><span>Prix moyen</span><b>${esc(fmtPx(p.avg))} BTC</b></div><div><span>Plus-value latente</span><b class="amt ${cls(p.unreal)}">${esc(fmtC(p.unreal,1))} (${esc(pct(p.unrealPct))})</b></div><div><span>Coût total</span><b class="amt">${esc(fmtB(p.cost))} BTC</b></div><div><span>Réalisé</span><b class="amt ${cls(p.realized)}">${esc(fmtB(p.realized))} BTC</b></div></div>
+    ${fi&&held?`<div class="dpx">${esc(fmtB(p.value))} <small style="font-size:.5em;color:var(--or)">BTC</small></div><div class="nm" style="font-weight:600">${bu?'≈ '+esc(fmtU(p.value*bu))+' · ':''}1 ${esc(sym)} = ${pr.px?esc(fmtPx(pr.px)):'—'} BTC</div>`:`<div class="dpx">${pr.px?esc(fmtPx(pr.px))+' <small style="font-size:.5em;color:var(--or)">BTC</small>':'—'}</div><div style="font-weight:600"><span class="${cls(c)}">${c!=null&&!fi?esc(pct(c))+' sur 24 h':''}</span>${bu&&pr.px?' <span class="nm">≈ '+esc(fmtU(pr.px*bu))+'</span>':''}</div>`}
+    ${held&&fi?`<div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtQ(p.qty))} ${esc(sym)}</b></div><div><span>Équivalent en BTC</span><b class="amt">${esc(fmtB(p.value))} BTC</b></div></div><div class="wl">${p.in.map(([w,q])=>`<span>${esc(wName(w))} : ${esc(fmtQ(q))}</span>`).join('')}</div>`:held?`<div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtQ(p.qty))}</b></div><div><span>Valeur</span><b class="amt">${esc(fmtC(p.value))}</b></div><div><span>Prix moyen</span><b>${esc(fmtPx(p.avg))} BTC</b></div><div><span>Plus-value latente</span><b class="amt ${cls(p.unreal)}">${esc(fmtC(p.unreal,1))} (${esc(pct(p.unrealPct))})</b></div><div><span>Coût total</span><b class="amt">${esc(fmtB(p.cost))} BTC</b></div><div><span>Réalisé</span><b class="amt ${cls(p.realized)}">${esc(fmtB(p.realized))} BTC</b></div></div>
     <div class="wl">${p.in.map(([w,q])=>`<span>${esc(wName(w))} : ${esc(fmtQ(q))}</span>`).join('')}</div>`:''}
     <div class="src">${pr.src==='live'?'Cours en direct':pr.src==='manual'?'Prix manuel':'Pas de cours'} · ${esc(pr.f)}</div>
     <div class="acts"><button class="btn pri" data-a="buy" data-s="${esc(sym)}">Acheter</button>${held?`<button class="btn" data-a="sell" data-s="${esc(sym)}">Vendre</button><button class="btn" data-a="xfer" data-s="${esc(sym)}">Transférer</button>`:''}<button class="btn" data-a="alertfor" data-s="${esc(sym)}">Alerte</button><button class="btn" data-a="${S.watch?.[sym]?'unwatch':'watchit'}" data-s="${esc(sym)}">${S.watch?.[sym]?'Ne plus suivre':'Suivre'}</button><button class="btn" data-a="asset" data-s="${esc(sym)}">Réglages</button></div>`}
@@ -836,7 +838,7 @@ $('fsym').addEventListener('change',fillAsset);$('fcat').addEventListener('chang
 $('ftv').addEventListener('input',()=>preview('ftv','fpx',fDef));
 function hint(){
   const q=num($('fqty').value),b=num($('fbtc').value),s=normSym($('fsym').value),w=$('fw').value;const L=ledger(editId);
-  let m='';if(q>0&&b>0)m=`Prix : ${fmtPx(b/q)} BTC par ${s||'unité'}`;
+  let m='';if(q>0&&b>0)m=isFiat(s)?`${fmtQ(q)} ${s} ≈ ${fmtB(b)} BTC`:`Prix : ${fmtPx(b/q)} BTC par ${s||'unité'}`;
   if(side==='buy'&&!$('fded').checked&&!(s==='BTC'))m+=(m?' · ':'')+'Tes BTC ne seront pas touchés';
   else if(side==='buy')m+=(m?' · ':'')+`Disponible dans ${wName(w)} : ${fmtB(L.cash[w])} BTC`;
   else if(side==='sell')m+=(m?' · ':'')+`Détenu dans ${wName(w)} : ${fmtQ(L.PW[w]?.[s]?.qty||0)} ${s}`;
