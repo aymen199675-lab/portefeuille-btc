@@ -285,7 +285,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.14.2030</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.14.2100</span></p></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
       <h2>Synchronisation téléphone et ordinateur</h2>
@@ -553,7 +553,7 @@ function route(s){
 // ---------- prix en direct ----------
 const Q={};
 let bnAll=null,lastRun=0,running=false,lastErr='';
-let bnSet=null,bnOpen={d:'',m:{}};
+let bnSet=null,bnOpen={d:'',m:{}},okRef={d:'',m:{}};
 async function fetchBinance(keys){
   if(!bnSet){const r=await fetch('https://api.binance.com/api/v3/ticker/price');if(!r.ok)throw new Error('Binance '+r.status);bnSet=new Set((await r.json()).map(x=>x.symbol))}
   const ks=[...new Set(keys)].filter(k=>bnSet.has(k));bnAll={};if(!ks.length)return;
@@ -586,7 +586,11 @@ async function refresh(extra=[],auto=false){
   const errs=[];
   // OKX (actions tokenisées, etc.) avec repli sur l'action sous-jacente via Twelve Data
   const okx=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='okx');const okMiss=[];
-  if(!auto||t0-okAt>=5e3){okAt=t0;for(const [s,r] of okx){try{const j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();const v=parseFloat(j?.data?.[0]?.last),o=parseFloat(j?.data?.[0]?.sodUtc0||j?.data?.[0]?.open24h);if(v>0)Q[s]={v,o:o>0?o:v,at:Date.now(),src:'OKX'};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}}
+  if(!auto||t0-okAt>=5e3){okAt=t0;for(const [s,r] of okx){try{const j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();const v=parseFloat(j?.data?.[0]?.last);
+    // référence du jour = clôture de la bougie daily d'hier (UTC), comme la variation affichée par TradingView
+    const day=new Date().toISOString().slice(0,10);if(okRef.d!==day)okRef={d:day,m:{}};
+    if(!(r.k in okRef.m)){okRef.m[r.k]=null;try{const c=await (await fetch('https://www.okx.com/api/v5/market/candles?bar=1Dutc&limit=2&instId='+encodeURIComponent(r.k))).json();const y=c?.data?.find(x=>+x[0]<Date.UTC(...day.split('-').map((n,i)=>i===1?n-1:+n)));if(y)okRef.m[r.k]=parseFloat(y[4])}catch(e){}}
+    const o=okRef.m[r.k]||parseFloat(j?.data?.[0]?.sodUtc0||j?.data?.[0]?.open24h);if(v>0)Q[s]={v,o:o>0?o:v,at:Date.now(),src:'OKX'};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}}
   const td=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='td').concat(okMiss.filter(([,r])=>r.alt).map(([s,r])=>[s,{src:'td',k:r.alt}]));
   {const bk=[...need].map(s=>route(s)).filter(r=>r.src==='bn').map(r=>r.k);if(bk.length){try{await fetchBinance(bk);const now=Date.now();for(const s of need){const r=route(s);if(r.src==='bn'&&bnAll[r.k])Q[s]={...bnAll[r.k],at:now,src:'Binance'}}}catch(e){errs.push('Binance injoignable')}}}
   // Twelve Data gratuit : 800 requêtes/jour, on espace donc ces cours-là automatiquement
