@@ -1083,6 +1083,9 @@ function drawLine(){
   else{const days={'7d':7,'1m':31,'1y':366,'all':1e6}[CFG.per]||31;const td=today();
     pts=Object.entries(S.hist||{}).filter(([d])=>d!==td).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u})).filter(p=>p.t>=now-days*864e5).sort((a,b)=>a.t-b.t)}
   if(R.total>0)pts.push({t:now,v:R.total,u:btcUsd()});
+  // La courbe démarre au 1er jour où le portefeuille était saisi : on ignore les points vides et la mise en place (valeurs qui montent depuis 0)
+  {const t0=Object.values(S.trades||{}).reduce((m,t)=>t.date&&t.date<m?t.date:m,'9999');const tt=new Date(t0+'T00:00').getTime();pts=pts.filter(p=>p.v>0&&!(p.t<tt));
+   while(pts.length>2&&pts[0].v<pts[1].v*0.6)pts.shift()}
   const cv=p=>{const k=RATE();if(k.s==='BTC')return p.v;const u=p.u||btcUsd()||0;return k.s==='USD'?p.v*u:p.v*u/(Q['BINANCE:EURUSDT']?.v||1)};
   const show=(i)=>{const p=pts[i];const v=cv(p),v0=cv(pts[0]);$('chv').textContent=fmtCur(v);const d=v-v0;$('chc').innerHTML=pts.length>1?`<span class="${cls(d)}">${esc(fmtCur(d,1))} (${esc(pct(v0?d/v0:0))})</span>`:'';
     $('chd').textContent=i===pts.length-1?{'1d':'Sur 24 h','7d':'Sur 7 jours','1m':'Sur 1 mois','1y':'Sur 1 an','all':'Depuis le début'}[CFG.per]:new Date(p.t).toLocaleString('fr-FR',CFG.per==='1d'?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'})};
