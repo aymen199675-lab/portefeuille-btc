@@ -199,6 +199,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
 .msh{display:flex;flex-direction:column;padding:8px 12px 12px}.mgrab{width:38px;height:4px;border-radius:2px;background:#2c333d;margin:2px auto 10px}.mt{font-size:13px;color:var(--mute);text-align:center;margin:0 0 6px;font-weight:600}
 .mi{background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;text-align:left;padding:15px 8px;cursor:pointer}.mi:active{background:var(--card2)}.mi:first-of-type{border-top:0}.mi.mc{margin-top:8px;border:1px solid var(--line);border-radius:12px;text-align:center;font-weight:600;background:var(--card)}
 #sub button{padding-left:10px;padding-right:10px}.subbar #sort{min-width:0;flex:1 1 90px}.subbar{gap:8px}
+.dwc{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.dwc::-webkit-scrollbar{display:none}.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}.hic{background:#1d232b!important;font-size:16px}.hic.up{color:var(--up)}.hic.down{color:var(--down)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
@@ -235,7 +236,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
   </section>
   <section id="v-pos" hidden>
     <div class="wbar" id="wbar" aria-label="Portefeuilles"></div>
-    <div class="subbar"><div class="seg2" id="sub"><button data-a="sub" data-k="list">Positions</button><button data-a="sub" data-k="jour">Journal</button><button data-a="sub" data-k="watch">Suivi</button></div>
+    <div class="subbar"><div class="seg2" id="sub"><button data-a="sub" data-k="list">Positions</button><button data-a="sub" data-k="watch">Suivi</button></div>
       <select id="sort" aria-label="Trier"><option value="value">Valeur</option><option value="ch">Variation 24 h</option><option value="pl">Plus-value</option><option value="name">Nom</option></select><span id="pq"></span></div>
     <div id="v-list"></div>
     <div id="v-jour" hidden></div>
@@ -698,9 +699,20 @@ $('wadd').onclick=()=>{const x=normSym($('wsym').value);if(!x)return toast('Tape
 
 // ---------- détail d'un actif ----------
 let dSym=null;
-function ordersOf(sym){return [...ledger().list].reverse().filter(t=>t.sym===sym)}
+let dW='all';
+function ordersOf(sym,w){return [...ledger().list].reverse().filter(t=>(t.sym===sym||(sym==='BTC'&&(t.side==='buy'||t.side==='sell')))&&(w==='all'||t.w===w||t.from===w||t.to===w))}
+function histRow(t,sym){
+  const tx=t.side==='xfer',own=t.sym===sym;let lab=tx?'Transfert':t.side==='gain'?'Gain':t.side==='loss'?'Perte':t.side==='wd'?'Retrait':t.side==='buy'?'Achat':t.side==='dep'?'Ajout':'Vente';
+  if(tx&&dW!=='all')lab=t.to===dW?'Transfert reçu':'Transfert envoyé';
+  const where=tx?esc(wName(t.from))+' → '+esc(wName(t.to)):esc(wName(t.w));
+  let main,sub='';
+  if(sym==='BTC'&&!own){main=(t.side==='buy'?'−':'+')+esc(fmtB(t.btc))+' BTC';lab+=' '+t.sym;sub=esc(fmtQ(t.qty))+' '+esc(t.sym)}
+  else{const sg=tx?(dW==='all'?'':t.to===dW?'+':'−'):(['buy','dep','gain'].includes(t.side)?'+':'−');main=sg+esc(fmtQ(t.qty))+' '+esc(t.sym);
+    if(!tx&&sym!=='BTC')sub=esc(fmtB(t.btc))+' BTC'+(isFiat(sym)?'':' · '+esc(fmtPx(t.btc/t.qty))+' / u');else if(sym==='BTC'&&t.usd>0)sub='à '+esc(fmtU(t.usd))}
+  const col=main.startsWith('+')?'up':main.startsWith('−')?'down':'';
+  return `<button class="r2" data-a="${tx?'editx':'edit'}" data-id="${esc(t.id)}"><i class="lg0 hic ${col}">${tx?'⇄':col==='up'?'↓':'↑'}</i><span><b>${esc(lab)}</b><small>${esc(new Date(t.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}))} · ${where}</small></span><span class="r2v"><b class="amt ${col}">${main}</b><small>${sub}</small></span></button>`}
 function detailTop(){
-  const sym=dSym;const R=view('all');const p=R.P[sym];const a=S.assets[sym]||{};let h='';
+  const sym=dSym;const R=view(dW!=='all'&&S.wallets[dW]?dW:'all');const p=R.P[sym];const a=S.assets[sym]||{};let h='';
   if(sym==='BTC'){const bu=Q['BINANCE:BTCUSDT'];const c=bu?.o?(bu.v-bu.o)/bu.o:null;const avg=R.usdAvg;
     h=`<div class="dh">${logo('BTC')}<div style="flex:1"><h2>Bitcoin</h2><div class="nm">BTC · devise de ton portefeuille</div></div>${more('dbtc','Bitcoin',[['addbtc','Ajouter des BTC'],['wdbtc','Retirer des BTC'],['gainbtc','Gain / perte de trading'],['xfer','Transférer','BTC']])}</div>
     <div class="dpx">${bu?esc(fmtU(bu.v)):'—'}</div><div class="${cls(c)}" style="font-weight:600">${c!=null?esc(pct(c))+' sur 24 h':''}</div>
@@ -712,10 +724,10 @@ function detailTop(){
     <div class="wl">${p.in.map(([w,q])=>`<span>${esc(wName(w))} : ${esc(fmtQ(q))}</span>`).join('')}</div>`:''}
     <div class="src">${pr.src==='live'?'Cours en direct':pr.src==='manual'?'Prix manuel':'Pas de cours'} · ${esc(pr.f)}</div>`}
   $('dtop').innerHTML=h;
-  const os=ordersOf(sym);
-  $('dord').innerHTML=`<h2 style="font-size:18px;margin:18px 0 6px">Ordres</h2>`+(os.length?`<div class="lst">${os.map(t=>{const lab=t.side==='xfer'?'Transfert':t.side==='gain'?'Gain':t.side==='loss'?'Perte':t.side==='wd'?'Retrait':t.side==='buy'?'Achat':t.side==='dep'?'Ajout':'Vente';return `<button class="r2" data-a="${t.side==='xfer'?'editx':'edit'}" data-id="${esc(t.id)}"><i class="lg0" style="background:#1d232b;color:var(--mute);font-size:11px">${esc(lab.slice(0,3))}</i><span><b>${esc(lab)} · ${esc(fmtQ(t.qty))} ${esc(t.sym)}</b><small>${esc(new Date(t.date+'T12:00').toLocaleDateString('fr-FR'))} · ${t.side==='xfer'?esc(wName(t.from))+' → '+esc(wName(t.to)):esc(wName(t.w))}</small></span><span class="r2v"><b class="amt">${t.side==='xfer'||t.sym==='BTC'?'':esc(fmtB(t.btc))+' BTC'}</b><small>${t.sym!=='BTC'&&t.side!=='xfer'?(isFiat(t.sym)?'':esc(fmtPx(t.btc/t.qty))):t.usd>0?esc(fmtU(t.usd)):''}</small></span></button>`}).join('')}</div>`:'<p class="nm">Aucun ordre pour cet actif.</p>')}
+  {const all=ordersOf(sym,'all'),ws=[...new Set(all.flatMap(t=>t.side==='xfer'?[t.from,t.to]:[t.w]))].filter(w=>S.wallets[w]);if(dW!=='all'&&!ws.includes(dW))dW='all';const os=ordersOf(sym,dW);
+  $('dord').innerHTML=`<h2 style="font-size:18px;margin:20px 0 8px">Historique des transactions</h2>${ws.length>1?`<div class="dwc">${['all',...ws].map(w=>`<button class="chip${w===dW?' on':''}" data-a="dw" data-w="${esc(w)}">${w==='all'?'Tous':esc(wName(w))}</button>`).join('')}</div>`:''}`+(os.length?`<div class="lst">${os.map(t=>histRow(t,sym)).join('')}</div>`:'<p class="nm">Aucune transaction ici.</p>')}}
 async function openDetail(sym){
-  dSym=sym;detailTop();$('dtv').innerHTML='';$('ddlg').showModal();$('ddlg').scrollTop=0;
+  dSym=sym;dW=CFG.view&&CFG.view!=='all'&&S.wallets[CFG.view]?CFG.view:'all';detailTop();$('dtv').innerHTML='';$('ddlg').showModal();$('ddlg').scrollTop=0;
   try{await loadTv();new TradingView.widget({container_id:'dtv',symbol:sym==='BTC'?'BINANCE:BTCUSDT':formulaOf(sym),interval:'D',autosize:true,timezone:'Etc/UTC',theme:'dark',style:'3',locale:'fr',hide_top_toolbar:true,hide_legend:false,allow_symbol_change:false,backgroundColor:'#0e1013'})}
   catch(e){$('dtv').innerHTML='<p class="nm" style="padding:14px">Graphique TradingView indisponible.</p>'}}
 $('dclose').onclick=()=>{$('ddlg').close();$('dtv').innerHTML=''};
@@ -817,7 +829,7 @@ const TABS=['home','pos','ana','cot','set'];
 function show(t){CFG.tab=t;saveCfg();document.querySelector('header').classList.toggle('mini',t!=='home');document.querySelector('header').hidden=t==='cot'||t==='set';
   for(const k of TABS){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}
   $('add').hidden=!(t==='home'||t==='pos');if(t==='ana')requestAnimationFrame(()=>{$('mv2').innerHTML=movers();drawAna()});if(t==='home')requestAnimationFrame(drawLine);if(t==='cot')cotInit();if(t==='set')drawBk();if(t==='pos')subShow(CFG.sub)}
-function subShow(k){CFG.sub=k;saveCfg();for(const b of $('sub').children)b.setAttribute('aria-pressed',b.dataset.k===k);$('v-list').hidden=k!=='list';$('v-jour').hidden=k!=='jour';$('v-watch').hidden=k!=='watch';$('sort').hidden=k!=='list';$('wbar').hidden=k==='watch';$('pq').hidden=k==='watch'}
+function subShow(k){if(k==='jour')k='list';CFG.sub=k;saveCfg();for(const b of $('sub').children)b.setAttribute('aria-pressed',b.dataset.k===k);$('v-list').hidden=k!=='list';$('v-jour').hidden=k!=='jour';$('v-watch').hidden=k!=='watch';$('sort').hidden=k!=='list';$('wbar').hidden=k==='watch';$('pq').hidden=k==='watch'}
 for(const k of TABS)$('t-'+k).onclick=()=>{if(k==='pos'&&!$('v-pos').hidden){jsym=null;render()}show(k)};
 $('sort').value=CFG.sort;$('sort').onchange=()=>{CFG.sort=$('sort').value;saveCfg();render()};
 $('cur').onclick=()=>{CFG.cur={BTC:'USD',USD:'EUR',EUR:'BTC'}[CFG.cur]||'BTC';saveCfg();render();if($('ddlg').open)detailTop();toast('Affichage en '+{BTC:'BTC',USD:'dollars',EUR:'euros'}[CFG.cur])};
@@ -996,7 +1008,8 @@ document.addEventListener('click',e=>{
   else if(a==='adel'){delete S.alerts[b.dataset.id];save();drawAna()}
   else if(a==='arearm'){const x=S.alerts[b.dataset.id];x.hit=false;x.seen=false;x.on=true;save();refresh();drawAna()}
   else if(a==='bkres'){const l=bkList();const k=l[+b.dataset.i];if(k)confirmBox('Restaurer cette copie ?',`Copie du ${new Date(k.at).toLocaleString('fr-FR')}. Tes données actuelles seront remplacées (une copie en est gardée).`,()=>{snapshot('avant restauration');S=JSON.parse(k.s);S.hist??={};S.alerts??={};save();toast('Copie restaurée')},'Restaurer','Annuler')}
-  else if(a==='hist'){jsym=s;render();show('pos');subShow('jour');scrollTo(0,0)}
+  else if(a==='hist')openDetail(s);
+  else if(a==='dw'){dW=b.dataset.w;detailTop()}
   else if(a==='det')openDetail(s);
   else if(a==='cot'){$('cota').value=b.dataset.k;CFG.cot=b.dataset.k;saveCfg();cotRender();scrollTo({top:0,behavior:'smooth'})}
   else if(a==='cotre'){b.textContent='Actualisation…';cotRefresh(true).then(cotRender)}
@@ -1132,7 +1145,7 @@ const TUT=[
  ['1. Ajouter tes BTC','<ol><li>Touche le bouton noir <b>+ Nouvel ordre</b> en bas à droite.</li><li>Laisse <b>Acheter</b> et tape <b>BTC</b> comme actif.</li><li>Indique la quantité de BTC et ton <b>prix d’achat en $</b> (prérempli avec le cours actuel), puis touche <b>Acheter</b>.</li></ol><p>Pour retirer des BTC, fais pareil avec <b>Vendre</b>. Ces ajouts et retraits servent de base pour calculer ta performance.</p>'],
  ['2. Ajouter les actifs que tu as déjà','<ol><li>Touche le bouton noir <b>+ Nouvel ordre</b> en bas à droite.</li><li>Choisis <b>Ajout</b> en haut.</li><li>Choisis le portefeuille, tape l’actif (ETH, AAPL, XAU…) et choisis le marché.</li><li>Indique la <b>quantité</b> et sa <b>valeur d’entrée en BTC</b>. Laisse ce champ vide pour prendre le cours actuel.</li><li>Touche <b>Ajouter</b>.</li></ol><p>Recommence pour chaque actif. Pour ajouter des <b>BTC</b> à tout moment, utilise <b>+ Nouvel ordre</b> avec BTC comme actif, ou le bouton <b>Ajouter des BTC</b>.</p>'],
  ['3. Acheter ou vendre','<ol><li><b>+ Nouvel ordre</b>, puis <b>Acheter</b> ou <b>Vendre</b>.</li><li>Actif, quantité, puis le <b>montant total en BTC</b> payé ou reçu.</li><li>Touche <b>Acheter</b> ou <b>Vendre</b>.</li></ol><p>L’appli calcule seule le <b>prix moyen</b> en BTC et le gain ou la perte. Raccourci : sur une position, les boutons <b>Acheter</b> et <b>Vendre</b> préremplissent l’actif.</p>'],
- ['4. Modifier ou supprimer un ordre','<ol><li>Va dans <b>Portefeuille</b>, puis <b>Journal</b>. Tu peux aussi toucher un actif pour voir ses ordres.</li><li>Touche l’ordre à corriger (ou son bouton <b>Modifier</b>).</li><li>Change ce que tu veux (quantité, montant, date, portefeuille…) puis <b>Enregistrer</b>.</li><li>Pour l’effacer : bouton rouge <b>Supprimer</b>.</li></ol><p>Depuis une position, le bouton <b>Ordres</b> affiche seulement les ordres de cet actif.</p>'],
+ ['4. Modifier ou supprimer un ordre','<ol><li>Dans <b>Portefeuille</b>, choisis le portefeuille puis touche l’actif : son <b>historique des transactions</b> s’affiche en bas de sa fiche.</li><li>Touche l’ordre à corriger (ou son bouton <b>Modifier</b>).</li><li>Change ce que tu veux (quantité, montant, date, portefeuille…) puis <b>Enregistrer</b>.</li><li>Pour l’effacer : bouton rouge <b>Supprimer</b>.</li></ol><p>Depuis une position, le bouton <b>Ordres</b> affiche seulement les ordres de cet actif.</p>'],
  ['5. Plusieurs portefeuilles','<ul><li>Sous les onglets, les boutons <b>Tous</b>, <b>Principal</b>… changent de portefeuille.</li><li><b>+ Portefeuille</b> en crée un (Binance, Coinbase…).</li><li>Dans un portefeuille, <b>Renommer ou supprimer</b>.</li><li><b>Transférer des BTC</b> ou le bouton <b>Transférer</b> d’un actif le déplace d’un portefeuille à l’autre.</li></ul>'],
  ['6. Prix en direct et TradingView','<ul><li>Les cryptos se mettent à jour toutes seules.</li><li>Pour les actions et les métaux : crée une clé gratuite sur twelvedata.com et colle-la dans <b>Réglages</b>.</li><li>Sur une position, <b>Réglages</b> te permet de coller la formule de ton ticker TradingView, par exemple <code>NASDAQ:AAPL/BINANCE:BTCUSDT</code>.</li><li><b>Graphique</b> ouvre la courbe TradingView.</li></ul>'],
  ['Analyse, alertes et synchro','<ul><li>L’onglet <b>Analyse</b> montre la courbe de ta valeur en BTC, la répartition en camembert et tes <b>alertes de prix</b>.</li><li>Dans <b>Réglages</b>, « Synchronisation » relie ton téléphone et ton ordinateur grâce à ton compte GitHub.</li><li>Une <b>copie automatique</b> est faite chaque jour. Tu peux la restaurer depuis Réglages.</li></ul>'],
