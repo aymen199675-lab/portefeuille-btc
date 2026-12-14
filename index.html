@@ -1140,13 +1140,13 @@ function drawLine(){
   {const t0=Object.values(S.trades||{}).reduce((m,t)=>t.date&&t.date<m?t.date:m,'9999');const tt=new Date(t0+'T00:00').getTime();pts=pts.filter(p=>p.v>0&&!(p.t<tt));
    while(pts.length>2&&pts[0].v<pts[1].v*0.6)pts.shift()}
   // « Tout » : la courbe part du capital apporté (point de départ = BTC apportés au début)
-  if(CFG.per==='all'&&pts.length){const t0=Object.values(S.trades||{}).reduce((m,t)=>t.date&&t.date<m?t.date:m,'9999');let ts=new Date(t0+'T00:00').getTime();if(!(ts<pts[0].t))ts=pts[0].t-12*36e5;const b0=pts[0].b??base();if(b0>0)pts.unshift({t:ts,v:b0,b:b0,u:pts[0].u})}
+  if(CFG.per==='all'&&pts.length){const t0=Object.values(S.trades||{}).reduce((m,t)=>t.date&&t.date<m?t.date:m,'9999');let ts=new Date(t0+'T00:00').getTime();if(!(ts<pts[0].t))ts=pts[0].t-12*36e5;const b0=+base().toFixed(8);if(b0>0)pts.unshift({t:ts,v:b0,b:b0,u:pts[0].u,cap:1})}
   const cv=p=>{const k=RATE();if(k.s==='BTC')return p.v;const u=p.u||btcUsd()||0;return k.s==='USD'?p.v*u:p.v*u/(Q['BINANCE:EURUSDT']?.v||1)};
   // Gain = hausse de valeur moins les BTC ajoutés entre-temps (comme le chiffre du haut)
   const bOf=p=>p.b??base();
   const show=(i)=>{const p=pts[i];const v=cv(p);$('chv').textContent=fmtCur(v);const k=p.v?v/p.v:1;let g,rel;
     if(CFG.per==='all'){g=p.v-bOf(p);rel=bOf(p)?g/bOf(p):0}else{const p0=pts[0],db=bOf(p)-bOf(p0);g=p.v-p0.v-db;rel=(p0.v+db)?g/(p0.v+db):0}
-    const d=g*k;$('chc').innerHTML=pts.length>1&&i===0&&CFG.per!=='all'?'<span class="nm">Point de départ de la période</span>':pts.length>1||CFG.per==='all'?`<span class="${cls(d)}">${esc(fmtCur(d,1))} (${esc(pct(rel))})</span>${CFG.per==='all'?' <span class="nm">depuis le début</span>':''}`:'';
+    const d=g*k;$('chc').innerHTML=pts.length>1&&i===0?(p.cap?'<span class="nm">Capital de départ</span>':CFG.per!=='all'?'<span class="nm">Point de départ de la période</span>':''):pts.length>1||CFG.per==='all'?`<span class="${cls(d)}">${esc(fmtCur(d,1))} (${esc(pct(rel))})</span>${CFG.per==='all'?' <span class="nm">depuis le début</span>':''}`:'';
     $('chd').textContent=i===pts.length-1?{'1d':'Sur 24 h','7d':'Sur 7 jours','1m':'Sur 1 mois','1y':'Sur 1 an','all':'Depuis le début'}[CFG.per]:new Date(p.t).toLocaleString('fr-FR',CFG.per==='1d'?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'})};
   if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="ax">${CFG.per==='1d'?'La courbe 24 h se remplit au fil de la journée':'La courbe se remplit jour après jour'}</text>`;if(pts.length)show(0);else{$('chv').textContent='—';$('chc').textContent=''}return}
   const vs=pts.map(cv);const vmin=Math.min(...vs),vmax=Math.max(...vs);let lo=vmin,hi=vmax;const mid=(lo+hi)/2;const pad=Math.max((hi-lo)*.15,Math.abs(mid)*.004)||1;lo-=pad;hi+=pad;
