@@ -284,7 +284,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.1</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.2</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -805,8 +805,10 @@ const cdec=s=>s.replace('.',',');
 function cfv(v,sign){const a=Math.abs(v),s=v<0?'−':(sign&&v>0?'+':'');let t;if(a>=1e6)t=cdec((a/1e6).toFixed(2))+' M';else if(a>=1e4)t=cdec((a/1e3).toFixed(1))+' k';else t=Math.round(a).toLocaleString('fr-FR');return s+t}
 function cpc(p){if(!isFinite(p))return '—';const a=Math.abs(p);return (p>0?'+':p<0?'−':'')+cdec(String(a>=10?Math.round(a):Math.round(a*10)/10))+' %'}
 function ctag(p){return p<=10?['Extrême bas','w']:p>=90?['Extrême haut','w']:p<=25?['Bas','']:p>=75?['Élevé','']:['Neutre','']}
-const cdate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
-const cdm=d=>d.slice(8,10)+'/'+d.slice(5,7);
+const cdate=d=>new Date(cSat(d)+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const cSat=d=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+((6-x.getUTCDay()+7)%7));return x.toISOString().slice(0,10)};
+const cdm2=d=>new Date(d+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short'});
+const cdm=d0=>{const d=cSat(d0);return d.slice(8,10)+'/'+d.slice(5,7)};
 function cotRead(d){const i=d.N.length-1,pl=d.PL[i],ps=d.PS[i],dn=d.N[i]-d.N[i-1];
   let s=d.N[i]>=0?'Position nette acheteuse':'Position nette vendeuse';s+=dn>0?', en hausse cette semaine.':dn<0?', en baisse cette semaine.':', stable.';
   if(pl<=10)s+=' Longs au plus bas sur un an.';else if(pl>=90)s+=' Longs au plus haut sur un an.';
@@ -824,7 +826,7 @@ async function cotRender(){
   const gauge=(l,p,col)=>{const [t,w]=ctag(p);return `<div class="cg"><div class="cgh"><span>${l}<span class="ptag ${w}">${t}</span></span><b>${p} %</b></div><div class="pt"><div class="z" style="left:0;width:10%;border-radius:5px 0 0 5px"></div><div class="z" style="left:90%;width:10%;border-radius:0 5px 5px 0"></div><div class="mk" style="left:${p}%;background:${col}"></div></div></div>`};
   const live=cotData.src==='live',last=d.D[i];
   const over=COT_A.map(([kk,nm])=>{const x=cotData.A[kk];if(!x||x.N.length<2)return '';const j=x.N.length-1,dn=x.N[j]-x.N[j-1],[t,w]=ctag(x.PL[j]);return `<button class="cov${kk===k?' on':''}" data-a="cot" data-k="${kk}"><span class="cn">${esc(nm)}</span><span class="cv">${cfv(x.N[j],true)}</span><span class="${cls(dn)||'nm'} cd">${dn>0?'▲':dn<0?'▼':'•'} ${cfv(Math.abs(dn))}</span><span class="ptag ${w}">${x.PL[j]} %</span></button>`}).join('');
-  b.innerHTML=`<div class="cothd"><div><div class="eb">${k==='OR'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport du</div><div class="cdt">${cdate(last)}</div></div></div>
+  b.innerHTML=`<div class="cothd"><div><div class="eb">${k==='OR'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport du samedi</div><div class="cdt">${cdate(last)}</div><div class="eb">positions au ${cdm2(last)}</div></div></div>
   <div class="ckg">${tile('w','Position nette',cfv(N0,true),np,'Sem. préc. : '+cfv(N1,true)+' · variation '+cfv(N0-N1,true))}${tile('','Longs',cfv(d.L[i]),d.L[i-1]?dl/d.L[i-1]*100:0,cfv(dl,true)+' contrats')}${tile('','Shorts',cfv(d.S[i]),d.S[i-1]?dsv/d.S[i-1]*100:0,cfv(dsv,true)+' contrats')}</div>
   <p class="cread">${cotRead(d)}</p>
   <div class="card cch"><h3>Position nette</h3><p class="nm">Longs − shorts, en contrats, ${d.N.length} semaines</p><div class="cbox"><canvas id="cc1"></canvas></div></div>
