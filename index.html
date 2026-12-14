@@ -60,7 +60,7 @@ header h1{font-size:15px;margin:0;font-weight:600;color:var(--mute);letter-spaci
 .big small{font-size:.42em;font-weight:500;color:var(--or)}
 .perf{font-size:16px;font-weight:500;color:var(--mute)}
 .pm{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--mute)}.pm b{color:var(--ink);font-family:"Space Grotesk",sans-serif;font-size:17px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;gap:10px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .kpis div{font-size:13px;color:var(--mute)}.kpis b{color:var(--ink)}
 .kpis b{display:block;margin-top:2px;font-size:17px;font-family:"Space Grotesk",sans-serif;overflow-wrap:anywhere}
 .alloc{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:16px;background:var(--line)}
@@ -210,7 +210,8 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
   <div class="pm" id="pm"></div>
   <div class="kpis">
     <div>BTC disponibles<b class="amt" id="cash">—</b></div>
-    <div>Investi en positions<b class="amt" id="inv">—</b></div>
+    <div>Investi<b class="amt" id="inv">—</b></div>
+    <div>Cash <small>(stables, devises)</small><b class="amt" id="fcash">—</b></div>
     <div>Gains réalisés<b class="amt" id="real">—</b></div>
   </div>
   <div class="alloc" id="alloc"></div>
@@ -608,11 +609,11 @@ function view(v){
   for(const w of ws){cash+=L.cash[w]||0;usd+=L.usd[w]||0;realized+=L.realized[w]||0;
     for(const p of Object.values(L.PW[w]||{})){const g=P[p.sym]??={sym:p.sym,qty:0,cost:0,realized:0,bought:0,n:0,in:[]};
       g.qty+=p.qty;g.cost+=p.cost;g.realized+=p.realized;g.bought+=p.bought;g.n+=p.n;if(p.qty>0)g.in.push([w,p.qty])}}
-  let inv=0,val=0,ch=0;
+  let inv=0,val=0,ch=0,fcost=0,fval=0;
   for(const p of Object.values(P)){p.avg=p.qty>0?p.cost/p.qty:0;Object.assign(p,pxOf(p.sym,p.avg));
-    p.value=p.qty*p.px;p.unreal=p.value-p.cost;p.unrealPct=p.cost>0?p.unreal/p.cost:0;inv+=p.cost;val+=p.value;
+    p.value=p.qty*p.px;p.unreal=p.value-p.cost;p.unrealPct=p.cost>0?p.unreal/p.cost:0;inv+=p.cost;val+=p.value;if(p.qty>0&&isFiat(p.sym)){fcost+=p.cost;fval+=p.value}
     p.chPct=p.o?(p.px-p.o)/p.o:null;p.ch=p.o?p.qty*(p.px-p.o):0;ch+=p.ch}
-  return {L,cash,inv,val,total:cash+val,realized,P,ch,usdAvg:cash>1e-12?usd/cash:0}}
+  return {L,cash,inv,val,fcost,fval,total:cash+val,realized,P,ch,usdAvg:cash>1e-12?usd/cash:0}}
 const base=()=>{const L=ledger();return Object.values(L.dep).reduce((a,b)=>a+b,0)};
 function walletValue(w){const R=view(w);return R.total}
 
@@ -624,11 +625,11 @@ function render(){
   {const nv=+R.total.toFixed(8),pv=window.__pt;{const k=RATE();const t=fmtC(R.total);$('total').innerHTML=k.s==='BTC'?esc(fmtB(R.total))+' <small>BTC</small>':esc(t.replace(/\s?[$€]|\s?\$US/g,''))+` <small>${k.s==='USD'?'$':'€'}</small>`;$('cur').textContent=k.s==='BTC'?'₿ BTC':k.s==='USD'?'$ USD':'€ EUR';{const c=ch24(R.total,R.ch);$('d24').innerHTML=R.ch||k.s!=='BTC'?`<span class="amt ${cls(c.d)}">${esc(fmtCur(c.d,1))} (${esc(pct(c.p))})</span> <span class="nm">sur 24 h</span>`:''}}if(pv!=null&&pv!==nv&&v===window.__pv){const el=$('total');el.classList.remove('flash-u','flash-d');void el.offsetWidth;el.classList.add(nv>pv?'flash-u':'flash-d')}window.__pt=nv;window.__pv=v}
   if(!Object.keys(S.trades).length)$('perf').textContent='Ajoute tes BTC avec « + Nouvel ordre » pour commencer';
   else if(v==='all'&&base()>0){const b=base(),g=R.total-b;$('perf').textContent=`${g>=0?'+':''}${fmtB(g,6)} BTC · ${pct(g/b)} pour ${fmtB(b)} BTC apportés`}
-  else{const u=R.val-R.inv;$('perf').textContent=`Latent sur positions : ${u>=0?'+':''}${fmtB(u)} BTC${R.inv>0?' · '+pct(u/R.inv):''}`}
+  else{const iv=R.inv-R.fcost,u=R.val-R.fval-iv;$('perf').textContent=`Latent sur positions : ${u>=0?'+':''}${fmtB(u)} BTC${iv>0?' · '+pct(u/iv):''}`}
   {const inv=S.settings.invEur;const all=view('all').total;const fx=Q['BINANCE:EURUSDT']?.v,bu=btcUsd();const invU=fx?inv*fx:null;const avg=invU&&all>0?invU/all:null;
    $('pm').hidden=!(inv>0);if(inv>0)$('pm').innerHTML=`<span>Prix moyen d’achat : <b class="amt">${avg?esc(fmtU(avg)):'—'}</b> par BTC</span>${bu&&avg?`<span class="${cls(bu-avg)}">${esc(pct((bu-avg)/avg))} vs cours ${esc(fmtU(bu))}</span>`:''}`}
   $('cash').textContent=fmtC(R.cash);
-  $('inv').textContent=fmtC(R.inv);
+  $('inv').textContent=fmtC(R.inv-R.fcost);$('fcash').textContent=fmtC(R.fval);
   $('real').textContent=fmtC(R.realized,1);
   const open=Object.values(R.P).filter(p=>p.qty>0).sort((a,b)=>b.value-a.value);
   const parts=[{l:'BTC',v:Math.max(R.cash,0)},...open.map(p=>({l:p.sym,v:p.value}))].filter(x=>x.v>0);
