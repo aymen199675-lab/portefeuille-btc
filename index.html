@@ -45,7 +45,7 @@ dialog.det .in{padding:16px 18px 22px}.dbar{display:flex;justify-content:flex-en
 .cc{position:relative;height:210px}
 .pt{position:relative;height:10px;border-radius:5px;background:var(--card2);margin:6px 0 4px}.pt .z{position:absolute;top:0;height:10px;background:#2c333d}.pt .mk{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;margin-left:-9px;border:3px solid var(--bg)}
 .ptag{font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px;background:var(--card2);color:var(--mute)}.ptag.w{background:rgba(242,166,0,.16);color:#f5b335}
-header.mini .kpis,header.mini .alloc,header.mini .legend,header.mini .pm{display:none}header.mini{padding-bottom:14px}header.mini .big{font-size:clamp(30px,8vw,44px);margin-top:10px}
+header.mini .kpis,header.mini .pie,header.mini .pm{display:none}header.mini{padding-bottom:14px}header.mini .big{font-size:clamp(30px,8vw,44px);margin-top:10px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big,.sym{font-family:"Space Grotesk",Inter,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -200,6 +200,8 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
 .mi{background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;text-align:left;padding:15px 8px;cursor:pointer}.mi:active{background:var(--card2)}.mi:first-of-type{border-top:0}.mi.mc{margin-top:8px;border:1px solid var(--line);border-radius:12px;text-align:center;font-weight:600;background:var(--card)}
 #sub button{padding-left:10px;padding-right:10px}.subbar #sort{min-width:0;flex:1 1 90px}.subbar{gap:8px}
 .dwc{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.dwc::-webkit-scrollbar{display:none}.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}.hic{background:#1d232b!important;font-size:16px}.hic.up{color:var(--up)}.hic.down{color:var(--down)}
+.pie{display:flex;align-items:center;gap:18px;margin-top:16px}#alloc{flex:none;width:118px;height:118px}#alloc svg{width:100%;height:100%;display:block}#alloc circle{transition:stroke-dasharray .4s}.pc1{fill:var(--ink);font:700 17px "Space Grotesk",sans-serif}.pc2{fill:var(--mute);font:500 9px Inter,sans-serif}
+.pie .legend{flex:1;display:flex;flex-direction:column;gap:5px;margin:0;font-size:14px;min-width:0}.pie .legend span{display:flex;align-items:center}.pie .legend em{font-style:normal;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pie .legend b{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
@@ -214,8 +216,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
     <div>Cash <small>(stables, devises)</small><b class="amt" id="fcash">—</b></div>
     <div>Gains réalisés<b class="amt" id="real">—</b></div>
   </div>
-  <div class="alloc" id="alloc"></div>
-  <div class="legend" id="legend"></div>
+  <div class="pie"><div id="alloc"></div><div class="legend" id="legend"></div></div>
 </div></header>
 <nav><div class="wrap" role="tablist">
   <button role="tab" id="t-home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Accueil</span></button>
@@ -634,8 +635,9 @@ function render(){
   const open=Object.values(R.P).filter(p=>p.qty>0).sort((a,b)=>b.value-a.value);
   const parts=[{l:'BTC',v:Math.max(R.cash,0)},...open.map(p=>({l:p.sym,v:p.value}))].filter(x=>x.v>0);
   const tot=parts.reduce((s,x)=>s+x.v,0)||1;
-  $('alloc').innerHTML=parts.map((x,i)=>`<i style="width:${x.v/tot*100}%;background:${COLORS[i%COLORS.length]}"></i>`).join('');
-  $('legend').innerHTML=parts.map((x,i)=>`<span style="--c:${COLORS[i%COLORS.length]}">${esc(x.l)} ${esc((x.v/tot*100).toLocaleString('fr-FR',{maximumFractionDigits:1}))} %</span>`).join('');
+  if(parts.length>7){const rest=parts.splice(6);parts.push({l:'Autres',v:rest.reduce((a,x)=>a+x.v,0)})}
+  {let acc=0;const C=2*Math.PI*40;$('alloc').innerHTML=`<svg viewBox="0 0 100 100" aria-label="Répartition du portefeuille">${parts.length?parts.map((x,i)=>{const f=x.v/tot,seg=`<circle cx="50" cy="50" r="40" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="18" stroke-dasharray="${Math.max(f*C-(parts.length>1?1.2:0),0.01)} ${C}" stroke-dashoffset="${-acc*C}" transform="rotate(-90 50 50)"/>`;acc+=f;return seg}).join(''):'<circle cx="50" cy="50" r="40" fill="none" stroke="#1f242b" stroke-width="18"/>'}<text x="50" y="47" text-anchor="middle" class="pc1">${parts.length}</text><text x="50" y="61" text-anchor="middle" class="pc2">actif${parts.length>1?'s':''}</text></svg>`}
+  $('legend').innerHTML=parts.map((x,i)=>`<span style="--c:${COLORS[i%COLORS.length]}"><em>${esc(x.l)}</em><b>${esc((x.v/tot*100).toLocaleString('fr-FR',{maximumFractionDigits:1}))} %</b></span>`).join('');
   $('syms').innerHTML=Object.keys(S.assets).map(s=>`<option value="${esc(s)}">`).join('');
 
   // barre des portefeuilles
