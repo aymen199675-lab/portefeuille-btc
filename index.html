@@ -237,17 +237,17 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     <div class="set chart">
       <div class="chh"><div><div class="nm" id="chd">Valeur du portefeuille</div><b class="chv amt" id="chv">—</b><div id="chc" class="amt"></div></div></div>
       <svg id="lc" role="img" aria-label="Courbe de la valeur du portefeuille"></svg>
-      <div class="seg2 per" id="per"><button data-a="per" data-p="1d">24 h</button><button data-a="per" data-p="7d">7 j</button><button data-a="per" data-p="1m">1 m</button><button data-a="per" data-p="1y">1 an</button><button data-a="per" data-p="all">Tout</button></div>
+      <div class="seg2 per" id="per"><button data-a="per" data-p="1d">Jour</button><button data-a="per" data-p="7d">Semaine</button><button data-a="per" data-p="1m">Mois</button><button data-a="per" data-p="1y">Année</button><button data-a="per" data-p="all">Tout</button></div>
     </div>
     <button class="bnew" id="bnew" data-a="gobil" hidden></button>
-    <div class="set"><h2>Plus fortes variations sur 24 h</h2><div id="mv1"></div></div>
+    <div class="set"><h2>Plus fortes variations du jour</h2><div id="mv1"></div></div>
     <div class="set"><h2>Mes portefeuilles</h2><div id="hw"></div></div>
     <div class="set"><div class="sh"><h2>Liste de suivi</h2><button class="lnk" data-a="gowatch">Gérer</button></div><div id="hwatch"></div></div>
   </section>
   <section id="v-pos" hidden>
     <div class="wbar" id="wbar" aria-label="Portefeuilles"></div>
     <div class="subbar"><div class="seg2" id="sub"><button data-a="sub" data-k="list">Positions</button><button data-a="sub" data-k="watch">Suivi</button></div>
-      <select id="sort" aria-label="Trier"><option value="value">Valeur</option><option value="ch">Variation 24 h</option><option value="pl">Plus-value</option><option value="name">Nom</option></select><span id="pq"></span></div>
+      <select id="sort" aria-label="Trier"><option value="value">Valeur</option><option value="ch">Variation du jour</option><option value="pl">Plus-value</option><option value="name">Nom</option></select><span id="pq"></span></div>
     <div id="v-list"></div>
     <div id="v-jour" hidden></div>
     <div id="v-watch" hidden>
@@ -264,7 +264,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
   </section>
   <section id="v-ana" hidden>
     <div class="set"><div class="sh"><h2>Bilans</h2><div class="seg2" id="bilseg"><button data-a="bil" data-k="w">Hebdo</button><button data-a="bil" data-k="m">Mensuel</button></div></div><p class="nm" id="bilsub"></p><div id="bil"></div></div>
-    <div class="set"><h2>Plus fortes variations sur 24 h</h2><div id="mv2"></div></div>
+    <div class="set"><h2>Plus fortes variations du jour</h2><div id="mv2"></div></div>
     <div class="set">
       <h2>Répartition</h2>
       <div class="seg2" id="pmode"><button data-a="pie" data-m="asset">Par actif</button><button data-a="pie" data-m="cat">Par marché</button><button data-a="pie" data-m="wallet">Par portefeuille</button></div>
@@ -285,7 +285,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.14.1930</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.14.2020</span></p></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
       <h2>Synchronisation téléphone et ordinateur</h2>
@@ -553,12 +553,15 @@ function route(s){
 // ---------- prix en direct ----------
 const Q={};
 let bnAll=null,lastRun=0,running=false,lastErr='';
-let bnSet=null;
+let bnSet=null,bnOpen={d:'',m:{}};
 async function fetchBinance(keys){
   if(!bnSet){const r=await fetch('https://api.binance.com/api/v3/ticker/price');if(!r.ok)throw new Error('Binance '+r.status);bnSet=new Set((await r.json()).map(x=>x.symbol))}
   const ks=[...new Set(keys)].filter(k=>bnSet.has(k));bnAll={};if(!ks.length)return;
-  for(let i=0;i<ks.length;i+=90){const r=await fetch('https://api.binance.com/api/v3/ticker/24hr?type=MINI&symbols='+encodeURIComponent(JSON.stringify(ks.slice(i,i+90))));if(!r.ok)throw new Error('Binance '+r.status);
-    for(const x of await r.json())bnAll[x.symbol]={v:parseFloat(x.lastPrice),o:parseFloat(x.openPrice)}}}
+  // ouverture de la bougie daily (0 h UTC), chargée une fois par jour
+  const day=new Date().toISOString().slice(0,10);if(bnOpen.d!==day)bnOpen={d:day,m:{}};const miss=ks.filter(k=>!(k in bnOpen.m));
+  for(let i=0;i<miss.length;i+=100){try{const r=await fetch('https://api.binance.com/api/v3/ticker/tradingDay?type=MINI&symbols='+encodeURIComponent(JSON.stringify(miss.slice(i,i+100))));if(r.ok)for(const x of await r.json())bnOpen.m[x.symbol]=parseFloat(x.openPrice)}catch(e){}}
+  for(let i=0;i<ks.length;i+=100){const r=await fetch('https://api.binance.com/api/v3/ticker/price?symbols='+encodeURIComponent(JSON.stringify(ks.slice(i,i+100))));if(!r.ok)throw new Error('Binance '+r.status);
+    for(const x of await r.json()){const v=parseFloat(x.price);bnAll[x.symbol]={v,o:bnOpen.m[x.symbol]||v}}}}
 async function fetchTD(list){
   if(!list.length)return {};
   if(!CFG.tdkey)throw new Error('ajoute ta clé gratuite dans Réglages');
@@ -583,7 +586,7 @@ async function refresh(extra=[],auto=false){
   const errs=[];
   // OKX (actions tokenisées, etc.) avec repli sur l'action sous-jacente via Twelve Data
   const okx=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='okx');const okMiss=[];
-  if(!auto||t0-okAt>=5e3){okAt=t0;for(const [s,r] of okx){try{const j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();const v=parseFloat(j?.data?.[0]?.last),o=parseFloat(j?.data?.[0]?.open24h);if(v>0)Q[s]={v,o:o>0?o:v,at:Date.now()};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}}
+  if(!auto||t0-okAt>=5e3){okAt=t0;for(const [s,r] of okx){try{const j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();const v=parseFloat(j?.data?.[0]?.last),o=parseFloat(j?.data?.[0]?.sodUtc0||j?.data?.[0]?.open24h);if(v>0)Q[s]={v,o:o>0?o:v,at:Date.now()};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}}
   const td=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='td').concat(okMiss.filter(([,r])=>r.alt).map(([s,r])=>[s,{src:'td',k:r.alt}]));
   {const bk=[...need].map(s=>route(s)).filter(r=>r.src==='bn').map(r=>r.k);if(bk.length){try{await fetchBinance(bk);const now=Date.now();for(const s of need){const r=route(s);if(r.src==='bn'&&bnAll[r.k])Q[s]={...bnAll[r.k],at:now}}}catch(e){errs.push('Binance injoignable')}}}
   // Twelve Data gratuit : 800 requêtes/jour, on espace donc ces cours-là automatiquement
@@ -645,7 +648,7 @@ let jsym=null;
 function render(){
   const v=CFG.view;const R=view(v);const started=true;
   $('htitle').textContent=v==='all'?'Tous mes portefeuilles':wName(v);
-  {const nv=+R.total.toFixed(8),pv=window.__pt;{const k=RATE();const t=fmtC(R.total);$('total').innerHTML=k.s==='BTC'?esc(fmtB(R.total))+' <small>BTC</small>':esc(t.replace(/\s?[$€]|\s?\$US/g,''))+` <small>${k.s==='USD'?'$':'€'}</small>`;$('cur').textContent=k.s==='BTC'?'₿ BTC':k.s==='USD'?'$ USD':'€ EUR';{const c=ch24(R.total,R.ch);$('d24').innerHTML=R.ch||k.s!=='BTC'?`<span class="amt ${cls(c.d)}">${esc(fmtCur(c.d,1))} (${esc(pct(c.p))})</span> <span class="nm">sur 24 h</span>`:''}}if(pv!=null&&pv!==nv&&v===window.__pv){const el=$('total');el.classList.remove('flash-u','flash-d');void el.offsetWidth;el.classList.add(nv>pv?'flash-u':'flash-d')}window.__pt=nv;window.__pv=v}
+  {const nv=+R.total.toFixed(8),pv=window.__pt;{const k=RATE();const t=fmtC(R.total);$('total').innerHTML=k.s==='BTC'?esc(fmtB(R.total))+' <small>BTC</small>':esc(t.replace(/\s?[$€]|\s?\$US/g,''))+` <small>${k.s==='USD'?'$':'€'}</small>`;$('cur').textContent=k.s==='BTC'?'₿ BTC':k.s==='USD'?'$ USD':'€ EUR';{const c=ch24(R.total,R.ch);$('d24').innerHTML=R.ch||k.s!=='BTC'?`<span class="amt ${cls(c.d)}">${esc(fmtCur(c.d,1))} (${esc(pct(c.p))})</span> <span class="nm">aujourd’hui</span>`:''}}if(pv!=null&&pv!==nv&&v===window.__pv){const el=$('total');el.classList.remove('flash-u','flash-d');void el.offsetWidth;el.classList.add(nv>pv?'flash-u':'flash-d')}window.__pt=nv;window.__pv=v}
   if(!Object.keys(S.trades).length)$('perf').textContent='Ajoute tes BTC avec « + Nouvel ordre » pour commencer';
   else if(v==='all'&&base()>0){const b=base(),g=R.total-b;$('perf').textContent=`${g>=0?'+':''}${fmtB(g,6)} BTC · ${pct(g/b)} pour ${fmtB(b)} BTC apportés`}
   else{const iv=R.inv-R.fcost,u=R.val-R.fval-iv;$('perf').textContent=`Latent sur positions : ${u>=0?'+':''}${fmtB(u)} BTC${iv>0?' · '+pct(u/iv):''}`}
@@ -741,11 +744,11 @@ function detailTop(){
   const sym=dSym;const R=view(dW!=='all'&&S.wallets[dW]?dW:'all');const p=R.P[sym];const a=S.assets[sym]||{};let h='';
   if(sym==='BTC'){const bu=Q['BINANCE:BTCUSDT'];const c=bu?.o?(bu.v-bu.o)/bu.o:null;const avg=R.usdAvg;
     h=`<div class="dh">${logo('BTC')}<div style="flex:1"><h2>Bitcoin</h2><div class="nm">BTC · devise de ton portefeuille</div></div>${more('dbtc','Bitcoin',[['addbtc','Ajouter des BTC'],['wdbtc','Retirer des BTC'],['gainbtc','Gain / perte de trading'],['xfer','Transférer','BTC']])}</div>
-    <div class="dpx">${bu?esc(fmtU(bu.v)):'—'}</div><div class="${cls(c)}" style="font-weight:600">${c!=null?esc(pct(c))+' sur 24 h':''}</div>
+    <div class="dpx">${bu?esc(fmtU(bu.v)):'—'}</div><div class="${cls(c)}" style="font-weight:600">${c!=null?esc(pct(c))+' aujourd’hui':''}</div>
     <div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtB(R.cash))} BTC</b></div><div><span>Valeur</span><b class="amt">${bu?esc(fmtU(bu.v*R.cash)):'—'}</b></div><div><span>Prix moyen en $</span><b class="amt">${esc(fmtU(avg))}</b></div><div><span>Plus-value</span><b class="amt ${bu&&avg?cls(bu.v-avg):''}">${bu&&avg?esc(pct((bu.v-avg)/avg))+' · '+esc((bu.v-avg>=0?'+':'−')+fmtU(Math.abs((bu.v-avg)*R.cash))):'—'}</b></div></div>`}
   else{const pr=pxOf(sym,p?.avg||0);const c=pr.o?(pr.px-pr.o)/pr.o:null;const bu=btcUsd();const held=p&&p.qty>0,fi=isFiat(sym);
     h=`<div class="dh">${logo(sym)}<div style="flex:1;min-width:0"><h2>${esc(a.name||sym)}</h2><div class="nm">${esc(sym)}${a.cat?' · '+esc(a.cat):''}</div></div>${more('dass',esc(a.name||sym),[['buy','Acheter',sym],...(held?[['sell','Vendre',sym],['xfer','Transférer',sym]]:[]),['alertfor','Créer une alerte',sym],[S.watch?.[sym]?'unwatch':'watchit',S.watch?.[sym]?'Ne plus suivre':'Suivre',sym],['asset','Réglages de l’actif',sym]])}</div>
-    ${fi&&held?`<div class="dpx">${esc(fmtB(p.value))} <small style="font-size:.5em;color:var(--or)">BTC</small></div>`:`<div class="dpx">${pr.px?esc(fmtPx(pr.px))+' <small style="font-size:.5em;color:var(--or)">BTC</small>':'—'}</div><div style="font-weight:600"><span class="${cls(c)}">${c!=null&&!fi?esc(pct(c))+' sur 24 h':''}</span>${bu&&pr.px?' <span class="nm">≈ '+esc(fmtU(pr.px*bu))+'</span>':''}</div>`}
+    ${fi&&held?`<div class="dpx">${esc(fmtB(p.value))} <small style="font-size:.5em;color:var(--or)">BTC</small></div>`:`<div class="dpx">${pr.px?esc(fmtPx(pr.px))+' <small style="font-size:.5em;color:var(--or)">BTC</small>':'—'}</div><div style="font-weight:600"><span class="${cls(c)}">${c!=null&&!fi?esc(pct(c))+' aujourd’hui':''}</span>${bu&&pr.px?' <span class="nm">≈ '+esc(fmtU(pr.px*bu))+'</span>':''}</div>`}
     ${held&&fi?`<div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtQ(p.qty))} ${esc(sym)}</b></div><div><span>Équivalent en BTC</span><b class="amt">${esc(fmtB(p.value))} BTC</b></div></div><div class="wl">${p.in.map(([w,q])=>`<span>${esc(wName(w))} : ${esc(fmtQ(q))}</span>`).join('')}</div>`:held?`<div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtQ(p.qty))}</b></div><div><span>Valeur</span><b class="amt">${esc(fmtC(p.value))}</b></div><div><span>Prix moyen</span><b>${esc(fmtPx(p.avg))} BTC</b></div><div><span>Plus-value latente</span><b class="amt ${cls(p.unreal)}">${esc(fmtC(p.unreal,1))} (${esc(pct(p.unrealPct))})</b></div><div><span>Coût total</span><b class="amt">${esc(fmtB(p.cost))} BTC</b></div><div><span>Réalisé</span><b class="amt ${cls(p.realized)}">${esc(fmtB(p.realized))} BTC</b></div></div>
     <div class="wl">${p.in.map(([w,q])=>`<span>${esc(wName(w))} : ${esc(fmtQ(q))}</span>`).join('')}</div>`:''}
     <div class="src">${pr.src==='live'?'Cours en direct':pr.src==='manual'?'Prix manuel':'Pas de cours'} · ${esc(pr.f)}</div>`}
@@ -1135,18 +1138,21 @@ $('notif').onclick=async()=>{if(!('Notification' in window))return toast('Notifi
 
 // ---------- graphiques ----------
 function startTs(){const v=S.settings?.start;if(!v)return 0;const m=v.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);return m?pTs(+m[1],+m[2]-1,+m[3],+m[4])+(+m[5])*6e4:0}
+// Bougies comme sur TradingView (UTC) : jour depuis 0 h, semaine depuis lundi 0 h, mois depuis le 1er, année depuis le 1er janvier
+function candleStart(per){const d=new Date(),Y=d.getUTCFullYear(),M=d.getUTCMonth(),D=d.getUTCDate(),w=(d.getUTCDay()+6)%7;return per==='1d'?Date.UTC(Y,M,D):per==='7d'?Date.UTC(Y,M,D-w):per==='1m'?Date.UTC(Y,M,1):per==='1y'?Date.UTC(Y,0,1):0}
 function drawLine(){
   const svg=$('lc');if(!svg)return;const W=svg.clientWidth||600,H=220,P={l:8,r:8,t:14,b:22};
   for(const b of $('per').children)b.setAttribute('aria-pressed',b.dataset.p===CFG.per);
   const R=view('all');const now=Date.now();let pts;
-  if(CFG.per==='1d')pts=intra().filter(p=>p.t>=now-864e5);
-  else{const days={'7d':7,'1m':31,'1y':366,'all':1e6}[CFG.per]||31;const td=today();
-    pts=Object.entries(S.hist||{}).filter(([d])=>d!==td).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u,b:x.b})).filter(p=>p.t>=now-days*864e5).sort((a,b)=>a.t-b.t);
+  const cs=candleStart(CFG.per);
+  if(CFG.per==='1d')pts=intra().filter(p=>p.t>=cs);
+  else{const td=today();
+    pts=Object.entries(S.hist||{}).filter(([d])=>d!==td).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u,b:x.b})).filter(p=>p.t>=cs).sort((a,b)=>a.t-b.t);
     // points toutes les 5 min des 3 derniers jours : la courbe est plus détaillée
-    const it=intra().filter(p=>p.t>=now-days*864e5);if(it.length){const c=it[0].t-6*36e5;pts=pts.filter(p=>p.t<c).concat(it)}}
+    const it=intra().filter(p=>p.t>=cs);if(it.length){const c=it[0].t-6*36e5;pts=pts.filter(p=>p.t<c).concat(it)}}
   if(R.total>0)pts.push({t:now,v:R.total,u:btcUsd(),b:base()});
   // Point de départ fixe (Réglages > Début du suivi) : la courbe démarre là, à la valeur exacte du capital apporté
-  const st=startTs(),pStart=now-({'1d':1,'7d':7,'1m':31,'1y':366,'all':1e6}[CFG.per]||31)*864e5;
+  const st=startTs(),pStart=cs;
   if(st){pts=pts.filter(p=>p.v>0&&p.t>st);if(pStart<=st&&st<now){const b0=+base().toFixed(8);if(b0>0)pts.unshift({t:st,v:b0,b:b0,u:pts[0]?.u||btcUsd(),cap:1})}}
   else{pts=pts.filter(p=>p.v>0);while(pts.length>2&&pts[0].v<pts[1].v*0.6)pts.shift()}
   const cv=p=>{const k=RATE();if(k.s==='BTC')return p.v;const u=p.u||btcUsd()||0;return k.s==='USD'?p.v*u:p.v*u/(Q['BINANCE:EURUSDT']?.v||1)};
@@ -1155,8 +1161,8 @@ function drawLine(){
   const show=(i)=>{const p=pts[i];const v=cv(p);$('chv').textContent=fmtCur(v);const k=p.v?v/p.v:1;let g,rel;
     if(CFG.per==='all'){g=p.v-bOf(p);rel=bOf(p)?g/bOf(p):0}else{const p0=pts[0],db=bOf(p)-bOf(p0);g=p.v-p0.v-db;rel=(p0.v+db)?g/(p0.v+db):0}
     const d=g*k;$('chc').innerHTML=pts.length>1&&i===0?(p.cap?'<span class="nm">Capital de départ</span>':CFG.per!=='all'?'<span class="nm">Point de départ de la période</span>':''):pts.length>1||CFG.per==='all'?`<span class="${cls(d)}">${esc(fmtCur(d,1))} (${esc(pct(rel))})</span>${CFG.per==='all'?' <span class="nm">depuis le début</span>':''}`:'';
-    $('chd').textContent=i===pts.length-1?{'1d':'Sur 24 h','7d':'Sur 7 jours','1m':'Sur 1 mois','1y':'Sur 1 an','all':'Depuis le début'}[CFG.per]:new Date(p.t).toLocaleString('fr-FR',CFG.per==='1d'?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'})};
-  if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="ax">${CFG.per==='1d'?'La courbe 24 h se remplit au fil de la journée':'La courbe se remplit jour après jour'}</text>`;if(pts.length)show(0);else{$('chv').textContent='—';$('chc').textContent=''}return}
+    $('chd').textContent=i===pts.length-1?{'1d':'Aujourd’hui','7d':'Cette semaine','1m':'Ce mois-ci','1y':'Cette année','all':'Depuis le début'}[CFG.per]:new Date(p.t).toLocaleString('fr-FR',CFG.per==='1d'?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'})};
+  if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="ax">${CFG.per==='1d'?'La courbe du jour se remplit au fil de la journée':'La courbe se remplit jour après jour'}</text>`;if(pts.length)show(0);else{$('chv').textContent='—';$('chc').textContent=''}return}
   const vs=pts.map(cv);const vmin=Math.min(...vs),vmax=Math.max(...vs);let lo=vmin,hi=vmax;const mid=(lo+hi)/2;const pad=Math.max((hi-lo)*.15,Math.abs(mid)*.004)||1;lo-=pad;hi+=pad;
   const t0=pts[0].t,t1=pts.at(-1).t;const x=t=>P.l+(t-t0)/((t1-t0)||1)*(W-P.l-P.r),y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
   const up=vs.at(-1)>=vs[0],col=up?'#16c784':'#ea3943';
