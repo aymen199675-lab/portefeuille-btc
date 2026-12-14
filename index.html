@@ -202,6 +202,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
 .dwc{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.dwc::-webkit-scrollbar{display:none}.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}.hic{background:#1d232b!important;font-size:16px}.hic.up{color:var(--up)}.hic.down{color:var(--down)}
 .pie{display:flex;align-items:center;gap:18px;margin-top:16px}#alloc{flex:none;width:118px;height:118px}#alloc svg{width:100%;height:100%;display:block}#alloc circle{transition:stroke-dasharray .4s}.pc1{fill:var(--ink);font:700 17px "Space Grotesk",sans-serif}.pc2{fill:var(--mute);font:500 9px Inter,sans-serif}
 .pie .legend{flex:1;display:flex;flex-direction:column;gap:5px;margin:0;font-size:14px;min-width:0}.pie .legend span{display:flex;align-items:center}.pie .legend em{font-style:normal;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pie .legend b{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.kpis .kg{display:block;font-size:13px;font-weight:600;margin-top:2px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
@@ -212,8 +213,9 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
   <div class="pm" id="pm"></div>
   <div class="kpis">
     <div>BTC disponibles<b class="amt" id="cash">—</b></div>
-    <div>Investi<b class="amt" id="inv">—</b></div>
     <div>Cash <small>(stables, devises)</small><b class="amt" id="fcash">—</b></div>
+    <div>Investi<b class="amt" id="inv">—</b></div>
+    <div>Valeur actuelle<b class="amt" id="ival">—</b><span class="amt kg" id="igain"></span></div>
     <div>Gains réalisés<b class="amt" id="real">—</b></div>
   </div>
   <div class="pie"><div id="alloc"></div><div class="legend" id="legend"></div></div>
@@ -630,7 +632,7 @@ function render(){
   {const inv=S.settings.invEur;const all=view('all').total;const fx=Q['BINANCE:EURUSDT']?.v,bu=btcUsd();const invU=fx?inv*fx:null;const avg=invU&&all>0?invU/all:null;
    $('pm').hidden=!(inv>0);if(inv>0)$('pm').innerHTML=`<span>Prix moyen d’achat : <b class="amt">${avg?esc(fmtU(avg)):'—'}</b> par BTC</span>${bu&&avg?`<span class="${cls(bu-avg)}">${esc(pct((bu-avg)/avg))} vs cours ${esc(fmtU(bu))}</span>`:''}`}
   $('cash').textContent=fmtC(R.cash);
-  $('inv').textContent=fmtC(R.inv-R.fcost);$('fcash').textContent=fmtC(R.fval);
+  {const iv=R.inv-R.fcost,vv=R.val-R.fval,g=vv-iv;$('inv').textContent=fmtC(iv);$('ival').textContent=fmtC(vv);$('igain').className='amt kg '+cls(g);$('igain').textContent=iv>0?`${pct(g/iv)} · ${fmtC(g,1)}`:''}$('fcash').textContent=fmtC(R.fval);
   $('real').textContent=fmtC(R.realized,1);
   const open=Object.values(R.P).filter(p=>p.qty>0).sort((a,b)=>b.value-a.value);
   const parts=[{l:'BTC',v:Math.max(R.cash,0)},...open.map(p=>({l:p.sym,v:p.value}))].filter(x=>x.v>0);
