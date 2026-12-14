@@ -600,7 +600,8 @@ function ledger(skipId){
     else if(t.sym==='BTC'){p.n--;if(t.side==='wd'){usd[t.w]-=t.qty*au(t.w);cash[t.w]-=t.qty;dep[t.w]-=t.qty;fix(t.w)}else{usd[t.w]+=t.qty*(t.usd>0?t.usd:au(t.w));cash[t.w]+=t.qty;dep[t.w]+=t.qty}}
     else if(t.side==='dep'){p.qty+=t.qty;p.cost+=t.btc;p.bought+=t.btc;dep[t.w]+=t.btc}
     else if(t.side==='buy'){usd[t.w]-=t.btc*au(t.w);cash[t.w]-=t.btc;fix(t.w);p.qty+=t.qty;p.cost+=t.btc;p.bought+=t.btc}
-    else{const avg=p.qty>0?p.cost/p.qty:0;const q=Math.min(t.qty,p.qty);const c=avg*q;const r=t.btc-c;p.qty-=q;p.cost-=c;p.realized+=r;p.bought+=0;realized[t.w]+=r;usd[t.w]+=t.btc*au(t.w);cash[t.w]+=t.btc;t._pl=r;if(p.qty<1e-12){p.qty=0;p.cost=0}}}
+    else{// Vente : on récupère d'abord le capital investi, le gain ne commence qu'une fois tout le capital revenu
+      const q=Math.min(t.qty,p.qty);let c=Math.min(t.btc,p.cost);p.qty-=q;p.cost-=c;if(p.qty<1e-12){c+=p.cost;p.qty=0;p.cost=0}const r=t.btc-c;p.realized+=r;realized[t.w]+=r;usd[t.w]+=t.btc*au(t.w);cash[t.w]+=t.btc;t._pl=r}}
   return {cash,PW,realized,dep,usd,list}}
 function pxOf(sym,avg){
   const a=S.assets[sym]||{};const f=formulaOf(sym);const L=livePx(f);
