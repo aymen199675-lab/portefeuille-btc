@@ -1140,7 +1140,8 @@ function drawLine(){
   {const t0=Object.values(S.trades||{}).reduce((m,t)=>t.date&&t.date<m?t.date:m,'9999');const tt=new Date(t0+'T00:00').getTime();pts=pts.filter(p=>p.v>0&&!(p.t<tt));
    while(pts.length>2&&pts[0].v<pts[1].v*0.6)pts.shift()}
   // Si la période commence avant le portefeuille : la courbe part du capital apporté
-  {const t0=Object.values(S.trades||{}).reduce((m,t)=>t.date&&t.date<m?t.date:m,'9999');let ts=new Date(t0+'T00:00').getTime();const pStart=now-({'1d':1,'7d':7,'1m':31,'1y':366,'all':1e6}[CFG.per]||31)*864e5;if(pts.length&&pStart<=ts){if(!(ts<pts[0].t))ts=pts[0].t-12*36e5;const b0=+base().toFixed(8);if(b0>0)pts.unshift({t:ts,v:b0,b:b0,u:pts[0].u,cap:1})}}
+  {const t0=Object.values(S.trades||{}).reduce((m,t)=>t.date&&t.date<m?t.date:m,'9999');let ts=new Date(t0+'T00:00').getTime();const pStart=now-({'1d':1,'7d':7,'1m':31,'1y':366,'all':1e6}[CFG.per]||31)*864e5;// pas de relevé au début de la période (portefeuille plus récent) : départ au capital
+   if(pts.length&&pts[0].t>pStart+(CFG.per==='1d'?36e5:864e5)){ts=Math.max(pStart,Math.min(ts,pts[0].t-(CFG.per==='1d'?6e5:6*36e5)));const b0=+base().toFixed(8);if(b0>0)pts.unshift({t:ts,v:b0,b:b0,u:pts[0].u,cap:1})}}
   const cv=p=>{const k=RATE();if(k.s==='BTC')return p.v;const u=p.u||btcUsd()||0;return k.s==='USD'?p.v*u:p.v*u/(Q['BINANCE:EURUSDT']?.v||1)};
   // Gain = hausse de valeur moins les BTC ajoutés entre-temps (comme le chiffre du haut)
   const bOf=p=>p.b??base();
