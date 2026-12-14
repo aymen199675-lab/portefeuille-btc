@@ -74,6 +74,7 @@ nav{position:sticky;top:0;z-index:5;background:rgba(7,8,10,.92);backdrop-filter:
 nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav button{flex:none;background:none;border:0;padding:14px 12px;min-height:48px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--or)}
+#t-cot{position:relative}#t-cot.nw::after{content:"";position:absolute;top:7px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 2px var(--bg)}
 .wbar{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
 .wbar button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap}
 .wbar button[aria-pressed=true]{background:var(--or);color:var(--orInk);border-color:var(--or)}
@@ -240,6 +241,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
       <div class="seg2 per" id="per"><button data-a="per" data-p="1d">Jour</button><button data-a="per" data-p="7d">Semaine</button><button data-a="per" data-p="1m">Mois</button><button data-a="per" data-p="1y">Année</button><button data-a="per" data-p="all">Tout</button></div>
     </div>
     <button class="bnew" id="bnew" data-a="gobil" hidden></button>
+    <button class="bnew" id="cnew" data-a="gocot" hidden></button>
     <div class="set"><h2>Plus fortes variations du jour</h2><div id="mv1"></div></div>
     <div class="set"><h2>Mes portefeuilles</h2><div id="hw"></div></div>
   </section>
@@ -284,7 +286,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.2</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.3</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -715,6 +717,7 @@ function movers(){
   return `<div class="mv"><div><h3>Hausses</h3>${up.map(row).join('')||'<p class="nm">Aucune</p>'}</div><div><h3>Baisses</h3>${dn.map(row).join('')||'<p class="nm">Aucune</p>'}</div></div>`}
 function renderHome(R){
   {const k=CFG.bilNew,r=k?bilRows(k).find(x=>!x.now):null;$('bnew').hidden=!r;if(r)$('bnew').innerHTML=`<span class="bdot"></span><span><b>Nouveau bilan ${k==='w'?'de la semaine':'du mois'}</b><small>${esc(r.lab)} · <span class="${cls(r.g)}">${r.g>=0?'+':''}${esc(fmtB(r.g,6))} BTC (${esc(pct(r.rel))})</span></small></span><span class="nm">Voir ›</span>`}
+  cotBadge();
   $('mv1').innerHTML=movers();if(!$('v-ana').hidden)$('mv2').innerHTML=movers();
   $('hw').innerHTML=wList().map(w=>{const x=view(w.id);const c=ch24(x.total,x.ch);return `<button class="r2" data-a="gow" data-w="${esc(w.id)}"><i class="lg0" style="background:#1d232b;color:var(--or)">${esc(w.name.slice(0,2).toUpperCase())}</i><span><b>${esc(w.name)}</b><small class="amt">${esc(fmtB(x.total,4))} BTC</small></span><span class="r2v"><b class="amt">${esc(fmtC(x.total))}</b><small class="${cls(c.d)}">${x.ch||RATE().s!=='BTC'?esc(pct(c.p)):''}</small></span></button>`}).join('');
   if(!$('v-home').hidden)drawLine()}
@@ -813,11 +816,21 @@ function cotRead(d){const i=d.N.length-1,pl=d.PL[i],ps=d.PS[i],dn=d.N[i]-d.N[i-1
   let s=d.N[i]>=0?'Position nette acheteuse':'Position nette vendeuse';s+=dn>0?', en hausse cette semaine.':dn<0?', en baisse cette semaine.':', stable.';
   if(pl<=10)s+=' Longs au plus bas sur un an.';else if(pl>=90)s+=' Longs au plus haut sur un an.';
   if(ps<=10)s+=' Shorts au plus bas sur un an.';else if(ps>=90)s+=' Shorts au plus haut sur un an.';return s}
+function cotLast(d){return (d?.A?.BTC?.D||[]).at(-1)||''}
+function cotSeenSet(d){if(d&&d>(CFG.cotSeen||'')){CFG.cotSeen=d}if(CFG.cotNew&&CFG.cotNew<=CFG.cotSeen)CFG.cotNew='';saveCfg();cotBadge()}
+function cotFound(d){if(!d)return;if(!CFG.cotSeen){CFG.cotSeen=d;saveCfg();return}
+  if(d>CFG.cotSeen&&d!==CFG.cotNew){CFG.cotNew=d;saveCfg();cotBadge();notify('Rapport COT','nouveau rapport du samedi '+cdate(d)+' disponible')}}
+function cotBadge(){try{cotBadge0()}catch(e){}}
+function cotBadge0(){const d=CFG.cotNew,on=!!d&&$('v-cot').hidden;$('t-cot').classList.toggle('nw',on);$('cnew').hidden=!on;
+  if(on)$('cnew').innerHTML=`<span class="bdot"></span><span><b>Nouveau rapport COT</b><small>Rapport du samedi ${esc(cdate(d))} · positions au ${esc(cdm2(d))}</small></span><span class="nm">Voir ›</span>`}
+async function cotCheck(){try{if(document.hidden)return;const q=new URLSearchParams({'$select':'report_date_as_yyyy_mm_dd','$where':"cftc_contract_market_code='133741'",'$order':'report_date_as_yyyy_mm_dd DESC','$limit':'1'});
+  const r=await fetch(`https://publicreporting.cftc.gov/resource/gpe5-46if.json?${q}`);if(!r.ok)return;const j=await r.json();cotFound(String(j?.[0]?.report_date_as_yyyy_mm_dd||'').slice(0,10))}catch(e){}}
+setTimeout(cotCheck,8000);setInterval(cotCheck,2*36e5);
 async function cotInit(){
   const sel=$('cota');
   if(!sel.options.length){for(const a of COT_A){const o=document.createElement('option');o.value=a[0];o.textContent=a[1];sel.appendChild(o)}sel.value=CFG.cot||'BTC';sel.onchange=()=>{CFG.cot=sel.value;saveCfg();cotRender()}}
-  if(cotData)cotRender();
-  cotBusy??=cotRefresh().finally(()=>{cotBusy=null});await cotBusy;cotRender()}
+  const nw=CFG.cotNew;if(cotData)cotRender();
+  cotBusy??=cotRefresh(nw&&cotLast(cotLoadCache())<nw).finally(()=>{cotBusy=null});await cotBusy;cotRender();cotSeenSet(cotLast(cotData)>=nw?cotLast(cotData):nw)}
 async function cotRender(){
   const b=$('cotb'),k=$('cota').value||'BTC',a=COT_A.find(x=>x[0]===k),d=cotData?.A?.[k];
   if(!d||d.N.length<2){b.innerHTML='<p class="nm">Données COT indisponibles pour cet actif pour le moment.</p>';return}
@@ -1048,6 +1061,7 @@ document.addEventListener('click',e=>{
   else if(a==='bkres'){const l=bkList();const k=l[+b.dataset.i];if(k)confirmBox('Restaurer cette copie ?',`Copie du ${new Date(k.at).toLocaleString('fr-FR')}. Tes données actuelles seront remplacées (une copie en est gardée).`,()=>{snapshot('avant restauration');S=JSON.parse(k.s);S.hist??={};S.alerts??={};save();toast('Copie restaurée')},'Restaurer','Annuler')}
   else if(a==='hist')openDetail(s);
   else if(a==='dw'){dW=b.dataset.w;detailTop()}
+  else if(a==='gocot'){show('cot')}
   else if(a==='gobil'){CFG.bil=CFG.bilNew||'w';CFG.bilNew='';saveCfg();show('ana')}
   else if(a==='bil'){CFG.bil=b.dataset.k;saveCfg();drawBil()}
   else if(a==='det')openDetail(s);
