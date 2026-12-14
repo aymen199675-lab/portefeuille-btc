@@ -304,7 +304,7 @@ tr[data-a]{cursor:pointer}
       <label for="tdkey">Clé API Twelve Data</label>
       <input id="tdkey" autocomplete="off" spellcheck="false" placeholder="ex. 3f9c…">
       <label for="every">Actualisation automatique</label>
-      <select id="every"><option value="30">Toutes les 30 secondes</option><option value="60">Toutes les minutes</option><option value="300">Toutes les 5 minutes</option><option value="0">Manuelle</option></select>
+      <select id="every"><option value="1">Chaque seconde (temps réel)</option><option value="5">Toutes les 5 secondes</option><option value="30">Toutes les 30 secondes</option><option value="60">Toutes les minutes</option><option value="300">Toutes les 5 minutes</option><option value="0">Manuelle</option></select>
       <div class="fbtn"><button class="btn pri" id="saveKey">Enregistrer</button></div>
     </div>
     <div class="set">
@@ -424,7 +424,7 @@ $('fcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 // ---------- stockage local ----------
 const LS='pfbtc_v1',LSC='pfbtc_cfg';
 let S={settings:{startBtc:null,startWallet:'main'},wallets:{main:{id:'main',name:'Principal',ord:0}},trades:{},assets:{},hist:{},alerts:{},watch:{},_at:0};
-let CFG={tdkey:'',every:60,view:'all',pie:'asset',ghtok:'',gist:'',cur:'BTC',priv:false,per:'1m',sub:'list',sort:'value',tab:'home',cot:'BTC'};
+let CFG={tdkey:'',every:1,view:'all',pie:'asset',ghtok:'',gist:'',cur:'BTC',priv:false,per:'1m',sub:'list',sort:'value',tab:'home',cot:'BTC'};
 function normalize(){
   if(!S.wallets||!Object.keys(S.wallets).length)S.wallets={main:{id:'main',name:'Principal',ord:0}};
   const first=wList()[0].id;
@@ -436,6 +436,7 @@ function normalize(){
   S.settings.startBtc=null}
 try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.settings={...S.settings,...(v.settings||{})};S.trades=v.trades||{};S.assets=v.assets||{};if(v.wallets)S.wallets=v.wallets;S.hist=v.hist||{};S.alerts=v.alerts||{};S.watch=v.watch||{};S._at=v._at||0}}catch(e){}
 try{Object.assign(CFG,JSON.parse(localStorage.getItem(LSC)||'{}'))}catch(e){}
+if(!CFG.rt){if(CFG.every===60||CFG.every===30)CFG.every=1;CFG.rt=1}
 const saveCfg=()=>{try{localStorage.setItem(LSC,JSON.stringify(CFG))}catch(e){}};
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const BK='pfbtc_bk';
@@ -541,26 +542,29 @@ async function fetchTD(list){
   return out}
 const formulaOf=sym=>{const a=S.assets[sym]||S.watch?.[sym]||{};return a.tv||tvDefault(sym,a.cat)};
 function formulasInUse(){const L=ledger();const set=new Set(['BINANCE:BTCUSDT','BINANCE:EURUSDT']);for(const w of Object.keys(S.watch||{}))set.add(formulaOf(w));for(const a of Object.values(S.alerts||{}))if(a.on&&!a.hit)set.add(formulaOf(a.sym));for(const w in L.PW)for(const s in L.PW[w])if(L.PW[w][s].qty>0)set.add(formulaOf(s));return [...set]}
-async function refresh(extra=[]){
-  if(running)return;running=true;$('sync').innerHTML='<span class="spin"></span>';
+let okAt=0,tdAt=0,histAt=0,ptrDown=false,rPend=false;
+addEventListener('pointerdown',()=>{ptrDown=true},true);addEventListener('pointerup',()=>{ptrDown=false;if(rPend){rPend=false;setTimeout(render,250)}},true);addEventListener('pointercancel',()=>{ptrDown=false},true);
+async function refresh(extra=[],auto=false){
+  if(running)return;running=true;if(!auto)$('sync').innerHTML='<span class="spin"></span>';const t0=Date.now();
   const forms=[...formulasInUse(),...extra];
   const need=new Set();for(const f of forms){try{for(const s of syms(parse(f)))need.add(s)}catch(e){}}
   const errs=[];
   // OKX (actions tokenisées, etc.) avec repli sur l'action sous-jacente via Twelve Data
   const okx=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='okx');const okMiss=[];
-  for(const [s,r] of okx){try{const j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();const v=parseFloat(j?.data?.[0]?.last),o=parseFloat(j?.data?.[0]?.open24h);if(v>0)Q[s]={v,o:o>0?o:v,at:Date.now()};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}
+  if(!auto||t0-okAt>=5e3){okAt=t0;for(const [s,r] of okx){try{const j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();const v=parseFloat(j?.data?.[0]?.last),o=parseFloat(j?.data?.[0]?.open24h);if(v>0)Q[s]={v,o:o>0?o:v,at:Date.now()};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}}
   const td=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='td').concat(okMiss.filter(([,r])=>r.alt).map(([s,r])=>[s,{src:'td',k:r.alt}]));
   {const bk=[...need].map(s=>route(s)).filter(r=>r.src==='bn').map(r=>r.k);if(bk.length){try{await fetchBinance(bk);const now=Date.now();for(const s of need){const r=route(s);if(r.src==='bn'&&bnAll[r.k])Q[s]={...bnAll[r.k],at:now}}}catch(e){errs.push('Binance injoignable')}}}
-  if(td.length){try{const m=await fetchTD([...new Set(td.map(x=>x[1].k))]);const now=Date.now();for(const [s,r] of td)if(m[r.k])Q[s]={...m[r.k],at:now}}catch(e){errs.push('Twelve Data : '+e.message)}}
+  // Twelve Data gratuit : 800 requêtes/jour, on espace donc ces cours-là automatiquement
+  if(td.length&&(!auto||t0>=tdAt)){tdAt=t0+Math.max(60e3,new Set(td.map(x=>x[1].k)).size*86400e3/700);try{const m=await fetchTD([...new Set(td.map(x=>x[1].k))]);const now=Date.now();for(const [s,r] of td)if(m[r.k])Q[s]={...m[r.k],at:now}}catch(e){errs.push('Twelve Data : '+e.message)}}
   lastErr=errs.join(' · ');lastRun=Date.now();running=false;
-  if(!errs.length||Object.keys(Q).length){recordHist();checkAlerts()}
-  {const hm=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});$('sync').innerHTML=`<i class="dot ${lastErr?'ko':'ok'}"></i>${hm}`;$('sync').title=lastErr?'Certains prix n’ont pas pu être mis à jour ('+lastErr+'). Touche pour réessayer.':'Prix à jour à '+hm+'. Touche pour actualiser.'}
-  render()}
+  if(!errs.length||Object.keys(Q).length){if(!auto||t0-histAt>=30e3){histAt=t0;recordHist()}checkAlerts()}
+  {const hm=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:CFG.every<60?'2-digit':undefined});$('sync').innerHTML=`<i class="dot ${lastErr?'ko':'ok'}"></i>${hm}`;$('sync').title=lastErr?'Certains prix n’ont pas pu être mis à jour ('+lastErr+'). Touche pour réessayer.':'Prix à jour à '+hm+'. Touche pour actualiser.'}
+  if(auto&&ptrDown)rPend=true;else render()}
 function livePx(formula){
   try{const e=parse(formula);let at=Infinity;const v=evalE(e,s=>{const q=Q[s];if(!q)return null;at=Math.min(at,q.at);return q.v});
     if(!isFinite(v)||v<=0)throw new Error('Résultat invalide');let o=null;try{o=evalE(e,s=>Q[s].o??Q[s].v)}catch(x){}return {v,o:o>0?o:null,at:isFinite(at)?at:Date.now()}}
   catch(e){return {err:e.message}}}
-let timer;function schedule(){clearInterval(timer);if(CFG.every>0)timer=setInterval(()=>{if(!document.hidden)refresh()},CFG.every*1000)}
+let timer;function schedule(){clearInterval(timer);if(CFG.every>0)timer=setInterval(()=>{if(!document.hidden)refresh([],true)},CFG.every*1000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG.every>0&&Date.now()-lastRun>CFG.every*1000)refresh()});
 
 // ---------- registre par portefeuille (prix moyen pondéré) ----------
