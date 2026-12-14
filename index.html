@@ -193,6 +193,12 @@ tr[data-a]{cursor:pointer}
 .csrc{font-size:12px;margin:14px 2px 24px;line-height:1.5}.lnk{background:none;border:0;color:var(--or);font:inherit;padding:0;cursor:pointer;text-decoration:underline}
 
 .pgh{padding:calc(env(safe-area-inset-top,0px) + 18px) 2px 4px}.pgh h2{font-family:"Space Grotesk",sans-serif;font-size:28px;margin:0 0 4px;letter-spacing:-.01em}.pgh .nm{margin:0}
+.mbtn{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.mbtn svg{width:20px;height:20px;fill:currentColor}.mbtn:active{background:var(--card2)}
+#pq{display:inline-flex}.subbar{align-items:center}
+dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-radius:20px 20px 0 0;border-bottom:0;padding:0 0 env(safe-area-inset-bottom,0px)}dialog.msheet[open]{animation:mup .22s ease-out}@keyframes mup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.msh{display:flex;flex-direction:column;padding:8px 12px 12px}.mgrab{width:38px;height:4px;border-radius:2px;background:#2c333d;margin:2px auto 10px}.mt{font-size:13px;color:var(--mute);text-align:center;margin:0 0 6px;font-weight:600}
+.mi{background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;text-align:left;padding:15px 8px;cursor:pointer}.mi:active{background:var(--card2)}.mi:first-of-type{border-top:0}.mi.mc{margin-top:8px;border:1px solid var(--line);border-radius:12px;text-align:center;font-weight:600;background:var(--card)}
+#sub button{padding-left:10px;padding-right:10px}.subbar #sort{min-width:0;flex:1 1 90px}.subbar{gap:8px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
@@ -229,9 +235,8 @@ tr[data-a]{cursor:pointer}
   </section>
   <section id="v-pos" hidden>
     <div class="wbar" id="wbar" aria-label="Portefeuilles"></div>
-    <div id="pq"></div>
     <div class="subbar"><div class="seg2" id="sub"><button data-a="sub" data-k="list">Positions</button><button data-a="sub" data-k="jour">Journal</button><button data-a="sub" data-k="watch">Suivi</button></div>
-      <select id="sort" aria-label="Trier"><option value="value">Valeur</option><option value="ch">Variation 24 h</option><option value="pl">Plus-value</option><option value="name">Nom</option></select></div>
+      <select id="sort" aria-label="Trier"><option value="value">Valeur</option><option value="ch">Variation 24 h</option><option value="pl">Plus-value</option><option value="name">Nom</option></select><span id="pq"></span></div>
     <div id="v-list"></div>
     <div id="v-jour" hidden></div>
     <div id="v-watch" hidden>
@@ -398,6 +403,7 @@ tr[data-a]{cursor:pointer}
 
 <dialog id="tdlg" class="tut"><form id="tfrm" novalidate><div id="tbody"></div><div class="dots" id="tdots"></div><div class="fbtn"><button type="button" class="btn sp" id="tskip">Fermer</button><button type="button" class="btn" id="tprev">Précédent</button><button class="btn pri" id="tnext">Suivant</button></div></form></dialog>
 
+<dialog id="msheet" class="msheet" aria-label="Actions"></dialog>
 <dialog id="ddlg" class="det"><div class="in">
   <div class="dbar"><button class="btn" id="dclose">Fermer</button></div>
   <div id="dtop"></div>
@@ -636,7 +642,7 @@ function render(){
     ws.map(w=>`<button data-a="view" data-w="${esc(w.id)}" aria-pressed="${v===w.id}">${esc(w.name)}<small>${started?esc(fmtB(walletValue(w.id),4)):''}</small></button>`).join('')+
     `<button class="addw" data-a="newwallet">+ Portefeuille</button>`;
 
-  $('pq').innerHTML=`<div class="acts quick"><button class="btn pri" data-a="addbtc">Ajouter des BTC</button><button class="btn" data-a="addst">Ajouter des USDC / EURC</button><button class="btn" data-a="xfer" data-s="BTC">Transférer des BTC</button>${v!=='all'?`<button class="btn" data-a="editwallet" data-w="${esc(v)}">Renommer ou supprimer</button>`:''}</div>`;
+  $('pq').innerHTML=more('pf',v==='all'?'Actions':esc(wName(v)),[['addbtc','Ajouter des BTC'],['addst','Ajouter des stablecoins ou devises'],['xfer','Transférer des BTC','BTC'],['buy','Acheter un actif',''],...(v!=='all'?[['editwallet','Renommer ou supprimer ce portefeuille','',`data-w="${esc(v)}"`]]:[])]);
   let h='';
   for(const a of Object.values(S.alerts||{}).filter(a=>a.hit&&!a.seen))h+=`<div class="hit"><span>🔔 <b>${esc(a.sym)}</b> ${a.op==='>'?'a dépassé':'est passé sous'} ${esc(fmtPx(a.px))} BTC</span><button class="btn" data-a="aseen" data-id="${esc(a.id)}">OK</button></div>`;
   if(lastErr&&open.length)h+=`<div class="set"><p class="err">${esc(lastErr)}</p></div>`;
@@ -696,17 +702,15 @@ function ordersOf(sym){return [...ledger().list].reverse().filter(t=>t.sym===sym
 function detailTop(){
   const sym=dSym;const R=view('all');const p=R.P[sym];const a=S.assets[sym]||{};let h='';
   if(sym==='BTC'){const bu=Q['BINANCE:BTCUSDT'];const c=bu?.o?(bu.v-bu.o)/bu.o:null;const avg=R.usdAvg;
-    h=`<div class="dh">${logo('BTC')}<div><h2>Bitcoin</h2><div class="nm">BTC · devise de ton portefeuille</div></div></div>
+    h=`<div class="dh">${logo('BTC')}<div style="flex:1"><h2>Bitcoin</h2><div class="nm">BTC · devise de ton portefeuille</div></div>${more('dbtc','Bitcoin',[['addbtc','Ajouter des BTC'],['wdbtc','Retirer des BTC'],['gainbtc','Gain / perte de trading'],['xfer','Transférer','BTC']])}</div>
     <div class="dpx">${bu?esc(fmtU(bu.v)):'—'}</div><div class="${cls(c)}" style="font-weight:600">${c!=null?esc(pct(c))+' sur 24 h':''}</div>
-    <div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtB(R.cash))} BTC</b></div><div><span>Valeur</span><b class="amt">${bu?esc(fmtU(bu.v*R.cash)):'—'}</b></div><div><span>Prix moyen en $</span><b class="amt">${esc(fmtU(avg))}</b></div><div><span>Plus-value</span><b class="amt ${bu&&avg?cls(bu.v-avg):''}">${bu&&avg?esc(pct((bu.v-avg)/avg))+' · '+esc((bu.v-avg>=0?'+':'−')+fmtU(Math.abs((bu.v-avg)*R.cash))):'—'}</b></div></div>
-    <div class="acts"><button class="btn pri" data-a="addbtc">Ajouter</button><button class="btn" data-a="wdbtc">Retirer</button><button class="btn" data-a="gainbtc">Gain / perte</button><button class="btn" data-a="xfer" data-s="BTC">Transférer</button></div>`}
+    <div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtB(R.cash))} BTC</b></div><div><span>Valeur</span><b class="amt">${bu?esc(fmtU(bu.v*R.cash)):'—'}</b></div><div><span>Prix moyen en $</span><b class="amt">${esc(fmtU(avg))}</b></div><div><span>Plus-value</span><b class="amt ${bu&&avg?cls(bu.v-avg):''}">${bu&&avg?esc(pct((bu.v-avg)/avg))+' · '+esc((bu.v-avg>=0?'+':'−')+fmtU(Math.abs((bu.v-avg)*R.cash))):'—'}</b></div></div>`}
   else{const pr=pxOf(sym,p?.avg||0);const c=pr.o?(pr.px-pr.o)/pr.o:null;const bu=btcUsd();const held=p&&p.qty>0,fi=isFiat(sym);
-    h=`<div class="dh">${logo(sym)}<div><h2>${esc(a.name||sym)}</h2><div class="nm">${esc(sym)}${a.cat?' · '+esc(a.cat):''}</div></div></div>
+    h=`<div class="dh">${logo(sym)}<div style="flex:1;min-width:0"><h2>${esc(a.name||sym)}</h2><div class="nm">${esc(sym)}${a.cat?' · '+esc(a.cat):''}</div></div>${more('dass',esc(a.name||sym),[['buy','Acheter',sym],...(held?[['sell','Vendre',sym],['xfer','Transférer',sym]]:[]),['alertfor','Créer une alerte',sym],[S.watch?.[sym]?'unwatch':'watchit',S.watch?.[sym]?'Ne plus suivre':'Suivre',sym],['asset','Réglages de l’actif',sym]])}</div>
     ${fi&&held?`<div class="dpx">${esc(fmtB(p.value))} <small style="font-size:.5em;color:var(--or)">BTC</small></div>`:`<div class="dpx">${pr.px?esc(fmtPx(pr.px))+' <small style="font-size:.5em;color:var(--or)">BTC</small>':'—'}</div><div style="font-weight:600"><span class="${cls(c)}">${c!=null&&!fi?esc(pct(c))+' sur 24 h':''}</span>${bu&&pr.px?' <span class="nm">≈ '+esc(fmtU(pr.px*bu))+'</span>':''}</div>`}
     ${held&&fi?`<div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtQ(p.qty))} ${esc(sym)}</b></div><div><span>Équivalent en BTC</span><b class="amt">${esc(fmtB(p.value))} BTC</b></div></div><div class="wl">${p.in.map(([w,q])=>`<span>${esc(wName(w))} : ${esc(fmtQ(q))}</span>`).join('')}</div>`:held?`<div class="grid"><div><span>Quantité</span><b class="amt">${esc(fmtQ(p.qty))}</b></div><div><span>Valeur</span><b class="amt">${esc(fmtC(p.value))}</b></div><div><span>Prix moyen</span><b>${esc(fmtPx(p.avg))} BTC</b></div><div><span>Plus-value latente</span><b class="amt ${cls(p.unreal)}">${esc(fmtC(p.unreal,1))} (${esc(pct(p.unrealPct))})</b></div><div><span>Coût total</span><b class="amt">${esc(fmtB(p.cost))} BTC</b></div><div><span>Réalisé</span><b class="amt ${cls(p.realized)}">${esc(fmtB(p.realized))} BTC</b></div></div>
     <div class="wl">${p.in.map(([w,q])=>`<span>${esc(wName(w))} : ${esc(fmtQ(q))}</span>`).join('')}</div>`:''}
-    <div class="src">${pr.src==='live'?'Cours en direct':pr.src==='manual'?'Prix manuel':'Pas de cours'} · ${esc(pr.f)}</div>
-    <div class="acts"><button class="btn pri" data-a="buy" data-s="${esc(sym)}">Acheter</button>${held?`<button class="btn" data-a="sell" data-s="${esc(sym)}">Vendre</button><button class="btn" data-a="xfer" data-s="${esc(sym)}">Transférer</button>`:''}<button class="btn" data-a="alertfor" data-s="${esc(sym)}">Alerte</button><button class="btn" data-a="${S.watch?.[sym]?'unwatch':'watchit'}" data-s="${esc(sym)}">${S.watch?.[sym]?'Ne plus suivre':'Suivre'}</button><button class="btn" data-a="asset" data-s="${esc(sym)}">Réglages</button></div>`}
+    <div class="src">${pr.src==='live'?'Cours en direct':pr.src==='manual'?'Prix manuel':'Pas de cours'} · ${esc(pr.f)}</div>`}
   $('dtop').innerHTML=h;
   const os=ordersOf(sym);
   $('dord').innerHTML=`<h2 style="font-size:18px;margin:18px 0 6px">Ordres</h2>`+(os.length?`<div class="lst">${os.map(t=>{const lab=t.side==='xfer'?'Transfert':t.side==='gain'?'Gain':t.side==='loss'?'Perte':t.side==='wd'?'Retrait':t.side==='buy'?'Achat':t.side==='dep'?'Ajout':'Vente';return `<button class="r2" data-a="${t.side==='xfer'?'editx':'edit'}" data-id="${esc(t.id)}"><i class="lg0" style="background:#1d232b;color:var(--mute);font-size:11px">${esc(lab.slice(0,3))}</i><span><b>${esc(lab)} · ${esc(fmtQ(t.qty))} ${esc(t.sym)}</b><small>${esc(new Date(t.date+'T12:00').toLocaleDateString('fr-FR'))} · ${t.side==='xfer'?esc(wName(t.from))+' → '+esc(wName(t.to)):esc(wName(t.w))}</small></span><span class="r2v"><b class="amt">${t.side==='xfer'||t.sym==='BTC'?'':esc(fmtB(t.btc))+' BTC'}</b><small>${t.sym!=='BTC'&&t.side!=='xfer'?(isFiat(t.sym)?'':esc(fmtPx(t.btc/t.qty))):t.usd>0?esc(fmtU(t.usd)):''}</small></span></button>`}).join('')}</div>`:'<p class="nm">Aucun ordre pour cet actif.</p>')}
@@ -803,6 +807,11 @@ async function cotRender(){
   mk('cc1',{type:'line',plugins:[zero],data:{labels,datasets:[net]},options:{...base,plugins:{legend:{display:false},tooltip:tip(c=>'Net : '+cfv(c.parsed.y,true),false)},scales:(o=>(o.y.beginAtZero=true,o))(scl(null,null,ax))}});
   mk('cc2',{type:'line',data:{labels,datasets:[ds('Longs',d.L,B),ds('Shorts',d.S,O,[3,3])]},options:{...base,plugins:{legend:{display:false},tooltip:tip(c=>c.dataset.label+' : '+cfv(c.parsed.y),true)},scales:scl(0,null,ax)}});
   mk('cc0',{type:'line',plugins:[bands],data:{labels,datasets:[ds('Longs',d.PL,B),ds('Shorts',d.PS,O,[3,3])]},options:{...base,plugins:{legend:{display:false},tooltip:tip(c=>c.dataset.label+' : '+c.parsed.y+' %',true)},scales:scl(0,100,v=>v+' %')}})}
+// ---------- menu d'actions (⋯) ----------
+const MORE={};
+function more(k,title,items){MORE[k]={title,items};return `<button class="mbtn" data-a="more" data-m="${k}" aria-label="Plus d’actions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`}
+function openMore(k){const m=MORE[k];if(!m)return;$('msheet').innerHTML=`<div class="msh"><div class="mgrab"></div><div class="mt">${m.title}</div>${m.items.map(([a,l,sy,ex])=>`<button class="mi" data-a="${a}"${sy!=null?` data-s="${esc(sy)}"`:''} ${ex||''}>${esc(l)}</button>`).join('')}<button class="mi mc" data-a="mclose">Annuler</button></div>`;$('msheet').showModal()}
+$('msheet').addEventListener('click',e=>{if(e.target===$('msheet'))$('msheet').close()});
 // ---------- onglets ----------
 const TABS=['home','pos','ana','cot','set'];
 function show(t){CFG.tab=t;saveCfg();document.querySelector('header').classList.toggle('mini',t!=='home');document.querySelector('header').hidden=t==='cot'||t==='set';
@@ -971,6 +980,8 @@ $('gclose').onclick=()=>{$('gdlg').close();$('tvc').innerHTML=''};
 // ---------- clics ----------
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,s=b.dataset.s;
+  if(a==='more'){openMore(b.dataset.m);return}
+  if(b.closest('#msheet')){$('msheet').close();if(a==='mclose')return}
   if(a==='buy'||a==='sell')openForm({sym:s,side:a});
   else if(a==='edit')openForm({id:b.dataset.id});
   else if(a==='editx')openX({id:b.dataset.id});
