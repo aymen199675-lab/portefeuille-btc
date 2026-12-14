@@ -203,6 +203,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
 .msh{display:flex;flex-direction:column;padding:8px 12px 12px}.mgrab{width:38px;height:4px;border-radius:2px;background:#2c333d;margin:2px auto 10px}.mt{font-size:13px;color:var(--mute);text-align:center;margin:0 0 6px;font-weight:600}
 .mi{background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;text-align:left;padding:15px 8px;cursor:pointer}.mi:active{background:var(--card2)}.mi:first-of-type{border-top:0}.mi.mc{margin-top:8px;border:1px solid var(--line);border-radius:12px;text-align:center;font-weight:600;background:var(--card)}
 #sub button{padding-left:10px;padding-right:10px}.subbar #sort{min-width:0;flex:1 1 90px}.subbar{gap:8px}
+.dho{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 8px;flex-wrap:wrap}.dho h2{font-size:18px;margin:0}.dho span{display:flex;gap:6px}.dho .btn{min-height:36px;padding:4px 12px;font-size:14px}
 .dwc{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.dwc::-webkit-scrollbar{display:none}.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}.hic{background:#1d232b!important;font-size:16px}.hic.up{color:var(--up)}.hic.down{color:var(--down)}
 .pie{display:flex;align-items:center;gap:18px;margin-top:16px}#alloc{flex:none;width:118px;height:118px}#alloc svg{width:100%;height:100%;display:block}#alloc circle{transition:stroke-dasharray .4s}.pc1{fill:var(--ink);font:700 17px "Space Grotesk",sans-serif}.pc2{fill:var(--mute);font:500 9px Inter,sans-serif}
 .pie .legend{flex:1;display:flex;flex-direction:column;gap:5px;margin:0;font-size:14px;min-width:0}.pie .legend span{display:flex;align-items:center}.pie .legend em{font-style:normal;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pie .legend b{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -286,7 +287,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.4</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.5</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -755,7 +756,7 @@ function detailTop(){
     <div class="src">${pr.src==='live'?'Cours en direct':pr.src==='manual'?'Prix manuel':'Pas de cours'} · ${esc(pr.f)}${(()=>{try{const l=[...syms(parse(pr.f))].map(x=>Q[x]?.src?esc(x.split(':').pop())+' via '+esc(Q[x].src):'').filter(Boolean);return l.length?'<br>Sources : '+l.join(' · '):''}catch(e){return ''}})()}</div>`}
   $('dtop').innerHTML=h;
   {const all=ordersOf(sym,'all'),ws=[...new Set(all.flatMap(t=>t.side==='xfer'?[t.from,t.to]:[t.w]))].filter(w=>S.wallets[w]);if(dW!=='all'&&!ws.includes(dW))dW='all';const os=ordersOf(sym,dW);
-  $('dord').innerHTML=`<h2 style="font-size:18px;margin:20px 0 8px">Historique des transactions</h2>${ws.length>1?`<div class="dwc">${['all',...ws].map(w=>`<button class="chip${w===dW?' on':''}" data-a="dw" data-w="${esc(w)}">${w==='all'?'Tous':esc(wName(w))}</button>`).join('')}</div>`:''}`+(os.length?`<div class="lst">${os.map(t=>histRow(t,sym)).join('')}</div>`:'<p class="nm">Aucune transaction ici.</p>')}}
+  $('dord').innerHTML=`<div class="dho"><h2>Historique des transactions</h2><span>${sym==='BTC'?`<button class="btn pri" data-a="dadd" data-s="BTC" data-k="buy">+ Ajouter</button>`:isFiat(sym)?`<button class="btn pri" data-a="dadd" data-s="${esc(sym)}" data-k="dep">+ Ajouter</button>`:`<button class="btn pri" data-a="dadd" data-s="${esc(sym)}" data-k="buy">+ Achat</button>${view('all').P[sym]?.qty>0?`<button class="btn" data-a="dadd" data-s="${esc(sym)}" data-k="sell">− Vente</button>`:''}`}</span></div>${ws.length>1?`<div class="dwc">${['all',...ws].map(w=>`<button class="chip${w===dW?' on':''}" data-a="dw" data-w="${esc(w)}">${w==='all'?'Tous':esc(wName(w))}</button>`).join('')}</div>`:''}`+(os.length?`<div class="lst">${os.map(t=>histRow(t,sym)).join('')}</div>`:'<p class="nm">Aucune transaction ici.</p>')}}
 // 10 décimales sur l'échelle de prix (cours en BTC souvent très petits)
 const TV10={overrides:{'mainSeriesProperties.minTick':'10000000000,1,false'}};
 async function openDetail(sym){
@@ -918,7 +919,7 @@ $('fqty').addEventListener('change',()=>{if($('fbtc').value)return;const L=liveP
 function openForm(o={}){
   editId=o.id||null;const t=editId?S.trades[editId]:null;
   $('fh').textContent=t?(t.side==='dep'?'Modifier l’ajout':'Modifier l’ordre'):'Nouvel ordre';
-  let w=t?t.w:(CFG.view!=='all'?CFG.view:S.settings.startWallet);
+  let w=t?t.w:(o.w&&o.w!=='all'?o.w:CFG.view!=='all'?CFG.view:S.settings.startWallet);
   if(!t&&o.side==='sell'&&o.sym&&CFG.view==='all'){const L=ledger();const best=wList().map(x=>[x.id,L.PW[x.id]?.[o.sym]?.qty||0]).sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>0)w=best[0]}
   $('fw').innerHTML=wOpts(w);
   $('fsym').value=t?t.sym:(o.sym||'');$('fname').value='';$('fcat').value='Crypto';$('ftv').value='';$('fpx').textContent='';
@@ -1046,6 +1047,7 @@ document.addEventListener('click',e=>{
   if(a==='more'){openMore(b.dataset.m);return}
   if(b.closest('#msheet')){$('msheet').close();if(a==='mclose')return}
   if(a==='buy'||a==='sell')openForm({sym:s,side:a});
+  else if(a==='dadd'){openForm({sym:s,side:b.dataset.k,w:dW});if(b.dataset.k==='dep'&&isFiat(s)){$('fcat').value='Stablecoin';fillAsset()}}
   else if(a==='edit')openForm({id:b.dataset.id});
   else if(a==='editx')openX({id:b.dataset.id});
   else if(a==='xfer')openX({sym:s});
