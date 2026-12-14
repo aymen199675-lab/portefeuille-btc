@@ -286,7 +286,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.3</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.4</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -1165,6 +1165,8 @@ function drawLine(){
     // points toutes les 5 min des 3 derniers jours : la courbe est plus détaillée
     const it=intra().filter(p=>p.t>=cs);if(it.length){const c=it[0].t-6*36e5;pts=pts.filter(p=>p.t<c).concat(it)}}
   if(R.total>0)pts.push({t:now,v:R.total,u:btcUsd(),b:base()});
+  // Période qui commence aujourd'hui (jour, ou lundi / 1er du mois) : départ = valeur à l'ouverture de la bougie du jour, exactement comme la variation affichée en haut
+  {const ds=candleStart('1d'),bu=Q['BINANCE:BTCUSDT'];if(cs>=ds&&R.total>0&&isFinite(R.ch)&&bu?.o&&ds<now){pts=pts.filter(p=>p.t>ds);pts.unshift({t:ds,v:R.total-R.ch,u:bu.o,b:base()})}}
   // Point de départ fixe (Réglages > Début du suivi) : la courbe démarre là, à la valeur exacte du capital apporté
   const st=startTs(),pStart=cs;
   if(st){pts=pts.filter(p=>p.v>0&&p.t>st);if(pStart<=st&&st<now){const b0=+base().toFixed(8);if(b0>0)pts.unshift({t:st,v:b0,b:b0,u:pts[0]?.u||btcUsd(),cap:1})}}
