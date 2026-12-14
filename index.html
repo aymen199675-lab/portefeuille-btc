@@ -729,9 +729,11 @@ function detailTop(){
   $('dtop').innerHTML=h;
   {const all=ordersOf(sym,'all'),ws=[...new Set(all.flatMap(t=>t.side==='xfer'?[t.from,t.to]:[t.w]))].filter(w=>S.wallets[w]);if(dW!=='all'&&!ws.includes(dW))dW='all';const os=ordersOf(sym,dW);
   $('dord').innerHTML=`<h2 style="font-size:18px;margin:20px 0 8px">Historique des transactions</h2>${ws.length>1?`<div class="dwc">${['all',...ws].map(w=>`<button class="chip${w===dW?' on':''}" data-a="dw" data-w="${esc(w)}">${w==='all'?'Tous':esc(wName(w))}</button>`).join('')}</div>`:''}`+(os.length?`<div class="lst">${os.map(t=>histRow(t,sym)).join('')}</div>`:'<p class="nm">Aucune transaction ici.</p>')}}
+// 10 décimales sur l'échelle de prix (cours en BTC souvent très petits)
+const TV10={overrides:{'mainSeriesProperties.minTick':'10000000000,1,false'}};
 async function openDetail(sym){
   dSym=sym;dW=CFG.view&&CFG.view!=='all'&&S.wallets[CFG.view]?CFG.view:'all';detailTop();$('dtv').innerHTML='';$('ddlg').showModal();$('ddlg').scrollTop=0;
-  try{await loadTv();new TradingView.widget({container_id:'dtv',symbol:sym==='BTC'?'BINANCE:BTCUSDT':formulaOf(sym),interval:'D',autosize:true,timezone:'Etc/UTC',theme:'dark',style:'3',locale:'fr',hide_top_toolbar:true,hide_legend:false,allow_symbol_change:false,backgroundColor:'#0e1013'})}
+  try{await loadTv();new TradingView.widget({container_id:'dtv',symbol:sym==='BTC'?'BINANCE:BTCUSDT':formulaOf(sym),interval:'D',autosize:true,timezone:'Etc/UTC',theme:'dark',style:'3',locale:'fr',hide_top_toolbar:true,hide_legend:false,allow_symbol_change:false,backgroundColor:'#0e1013',...(sym==='BTC'?{}:TV10)})}
   catch(e){$('dtv').innerHTML='<p class="nm" style="padding:14px">Graphique TradingView indisponible.</p>'}}
 $('dclose').onclick=()=>{$('ddlg').close();$('dtv').innerHTML=''};
 
@@ -988,7 +990,7 @@ function loadTv(){return tvLoad??=new Promise((ok,ko)=>{const s=document.createE
 async function chart(sym){
   const f=formulaOf(sym);
   $('gh').textContent=sym+' en BTC';$('gopen').href=tvUrl(f);$('tvc').innerHTML='';$('gdlg').showModal();
-  try{await loadTv();new TradingView.widget({container_id:'tvc',symbol:f,interval:'D',autosize:true,timezone:'Etc/UTC',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'fr',allow_symbol_change:true})}
+  try{await loadTv();new TradingView.widget({container_id:'tvc',symbol:f,interval:'D',autosize:true,timezone:'Etc/UTC',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'fr',allow_symbol_change:true,...(/BTCUSDT$/.test(f)&&!f.includes('/')?{}:TV10)})}
   catch(e){$('tvc').textContent='Impossible de charger le graphique TradingView. Utilise le bouton « Ouvrir TradingView ».'}}
 $('gclose').onclick=()=>{$('gdlg').close();$('tvc').innerHTML=''};
 
