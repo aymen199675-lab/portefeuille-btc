@@ -248,6 +248,11 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     <div class="subbar"><div class="seg2" id="sub"><button data-a="sub" data-k="list">Positions</button><button data-a="sub" data-k="watch">Suivi</button></div>
       <select id="sort" aria-label="Trier"><option value="value">Valeur</option><option value="ch">Variation du jour</option><option value="pl">Plus-value</option><option value="name">Nom</option></select><span id="pq"></span></div>
     <div id="v-list"></div>
+    <div class="set" id="pfpie">
+      <h2>Répartition</h2>
+      <div class="seg2" id="pmode"><button data-a="pie" data-m="asset">Par actif</button><button data-a="pie" data-m="cat">Par marché</button><button data-a="pie" data-m="wallet">Par portefeuille</button></div>
+      <div class="donut"><svg id="dn" viewBox="0 0 120 120" role="img" aria-label="Répartition du portefeuille"></svg><div class="lg" id="dlg2"></div></div>
+    </div>
     <div id="v-jour" hidden></div>
     <div id="v-watch" hidden>
       <div class="set"><h2>Ajouter à la liste de suivi</h2><p>Des actifs que tu surveilles sans les posséder.</p>
@@ -265,11 +270,6 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     <div class="set"><div class="sh"><h2>Bilans</h2><div class="seg2" id="bilseg"><button data-a="bil" data-k="w">Hebdo</button><button data-a="bil" data-k="m">Mensuel</button></div></div><p class="nm" id="bilsub"></p><div id="bil"></div></div>
     <div class="set"><h2>Plus fortes variations du jour</h2><div id="mv2"></div></div>
     <div class="set">
-      <h2>Répartition</h2>
-      <div class="seg2" id="pmode"><button data-a="pie" data-m="asset">Par actif</button><button data-a="pie" data-m="cat">Par marché</button><button data-a="pie" data-m="wallet">Par portefeuille</button></div>
-      <div class="donut"><svg id="dn" viewBox="0 0 120 120" role="img" aria-label="Répartition du portefeuille"></svg><div class="lg" id="dlg2"></div></div>
-    </div>
-    <div class="set">
       <h2>Alertes de prix</h2>
       <p>Choisis un actif et un prix en BTC. L’appli te prévient quand le cours le franchit.</p>
       <div class="row">
@@ -284,7 +284,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.0</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.1</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -679,7 +679,7 @@ function render(){
   const bu=Q['BINANCE:BTCUSDT'];const btcRow=R.cash>1e-12?`<button class="r2" data-a="det" data-s="BTC">${logo('BTC')}<span><b>Bitcoin</b><small class="amt">${esc(fmtB(R.cash))} BTC</small></span><span class="r2v"><b class="amt">${esc(fmtC(R.cash))}</b><small class="${bu?.o?cls(bu.v-bu.o):''}">${bu?.o?esc(pct((bu.v-bu.o)/bu.o))+' en $':''}</small></span></button>`:'';
   h+=(btcRow||rows.length)?`<div class="lst">${btcRow}${rows.map(p=>{const a=S.assets[p.sym]||{};return `<button class="r2" data-a="det" data-s="${esc(p.sym)}">${logo(p.sym)}<span><b>${esc(a.name||p.sym)}</b><small class="amt">${esc(fmtQ(p.qty))} ${esc(p.sym)}${p.src!=='live'?' · '+(p.src==='manual'?'prix manuel':'sans cours'):''}</small></span><span class="r2v"><b class="amt">${esc(fmtC(p.value))}</b><small class="${isFiat(p.sym)?'nm':CFG.sort==='pl'?cls(p.unreal):cls(p.chPct)}">${isFiat(p.sym)?'':CFG.sort==='pl'?esc(pct(p.unrealPct))+' total':p.chPct!=null?esc(pct(p.chPct)):'—'}</small></span></button>`}).join('')}</div>`:`<div class="empty">Aucune position${v!=='all'?' dans ce portefeuille':''}.<br>Touche « + Nouvel ordre » : choisis BTC comme actif pour ajouter des BTC, ou un autre actif pour l’acheter.</div>`;
   $('v-list').innerHTML=h;
-  renderHome(R);renderWatch();if($('ddlg').open)detailTop();
+  renderHome(R);renderWatch();drawDonut();if($('ddlg').open)detailTop();
 
   // journal
   const J=[...R.L.list].reverse().filter(t=>(v==='all'||t.w===v||t.from===v||t.to===v)&&(!jsym||t.sym===jsym));
@@ -858,7 +858,7 @@ const TABS=['home','pos','ana','cot','set'];
 function show(t){CFG.tab=t;saveCfg();document.querySelector('header').classList.toggle('mini',t!=='home');document.querySelector('header').hidden=t==='cot'||t==='set';
   for(const k of TABS){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}
   $('add').hidden=!(t==='home'||t==='pos');if(t==='ana')requestAnimationFrame(()=>{$('mv2').innerHTML=movers();drawAna();drawBil()});if(t==='home')requestAnimationFrame(drawLine);if(t==='cot')cotInit();if(t==='set')drawBk();if(t==='pos')subShow(CFG.sub)}
-function subShow(k){if(k==='jour')k='list';CFG.sub=k;saveCfg();for(const b of $('sub').children)b.setAttribute('aria-pressed',b.dataset.k===k);$('v-list').hidden=k!=='list';$('v-jour').hidden=k!=='jour';$('v-watch').hidden=k!=='watch';$('sort').hidden=k!=='list';$('wbar').hidden=k==='watch';$('pq').hidden=k==='watch'}
+function subShow(k){if(k==='jour')k='list';CFG.sub=k;saveCfg();for(const b of $('sub').children)b.setAttribute('aria-pressed',b.dataset.k===k);$('v-list').hidden=k!=='list';$('v-jour').hidden=k!=='jour';$('v-watch').hidden=k!=='watch';$('sort').hidden=k!=='list';$('wbar').hidden=k==='watch';$('pq').hidden=k==='watch';$('pfpie').hidden=k!=='list';drawDonut()}
 for(const k of TABS)$('t-'+k).onclick=()=>{if(k==='pos'&&!$('v-pos').hidden){jsym=null;render()}show(k)};
 $('sort').value=CFG.sort;$('sort').onchange=()=>{CFG.sort=$('sort').value;saveCfg();render()};
 $('cur').onclick=()=>{CFG.cur={BTC:'USD',USD:'EUR',EUR:'BTC'}[CFG.cur]||'BTC';saveCfg();render();if($('ddlg').open)detailTop();toast('Affichage en '+{BTC:'BTC',USD:'dollars',EUR:'euros'}[CFG.cur])};
@@ -1039,7 +1039,7 @@ document.addEventListener('click',e=>{
   else if(a==='addbtc')openForm({sym:'BTC',side:'buy'});
   else if(a==='gainbtc')openForm({sym:'BTC',side:'buy',gain:true});
   else if(a==='wdbtc')openForm({sym:'BTC',side:'sell'});
-  else if(a==='pie'){CFG.pie=b.dataset.m;saveCfg();drawAna()}
+  else if(a==='pie'){CFG.pie=b.dataset.m;saveCfg();drawDonut()}
   else if(a==='aseen'){S.alerts[b.dataset.id].seen=true;persist();render()}
   else if(a==='adel'){delete S.alerts[b.dataset.id];save();drawAna()}
   else if(a==='arearm'){const x=S.alerts[b.dataset.id];x.hit=false;x.seen=false;x.on=true;save();refresh();drawAna()}
@@ -1172,8 +1172,9 @@ function drawLine(){
   const lv=()=>{svg.querySelector('#cx')?.setAttribute('opacity',0);svg.querySelector('#cd')?.setAttribute('cx',x(t1));svg.querySelector('#cd')?.setAttribute('cy',y(vs.at(-1)));show(pts.length-1)};
   svg.onpointermove=mv;svg.onpointerdown=mv;svg.onpointerleave=lv;svg.onpointerup=e=>{if(e.pointerType!=='mouse')lv()};svg.ontouchmove=e=>{mv(e)};svg.style.touchAction='pan-y'}
 function drawDonut(){
-  const m=CFG.pie;for(const b of $('pmode').children)b.setAttribute('aria-pressed',b.dataset.m===m);
-  const R=view('all');const g={};
+  if($('v-pos').hidden||$('pfpie').hidden)return;
+  const one=CFG.view!=='all';const m=one&&CFG.pie==='wallet'?'asset':CFG.pie;for(const b of $('pmode').children){b.setAttribute('aria-pressed',b.dataset.m===m);if(b.dataset.m==='wallet')b.hidden=one}
+  const R=view(CFG.view);const g={};
   if(m==='wallet'){for(const w of wList())g[w.name]=walletValue(w.id)}
   else{if(R.cash>0)g[m==='cat'?'Bitcoin':'BTC']=R.cash;for(const p of Object.values(R.P))if(p.qty>0){const k=m==='cat'?(S.assets[p.sym]?.cat||'Autre'):p.sym;g[k]=(g[k]||0)+p.value}}
   const items=Object.entries(g).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);const tot=items.reduce((s,[,v])=>s+v,0);
@@ -1186,7 +1187,7 @@ function drawAlerts(){
   const l=Object.values(S.alerts||{}).sort((a,b)=>b.at-a.at);
   $('alist').innerHTML=l.map(a=>{const L=livePx(formulaOf(a.sym));return `<div class="alrt"><div><b>${esc(a.sym)}</b> ${a.op==='>'?'au-dessus de':'sous'} ${esc(fmtPx(a.px))} BTC<div class="nm">${a.hit?`<span class="ok">Déclenchée le ${esc(new Date(a.hitAt).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span>`:'En attente'}${L.v?' · cours '+esc(fmtPx(L.v)):''}</div></div><span>${a.hit?`<button class="btn" data-a="arearm" data-id="${esc(a.id)}">Réactiver</button> `:''}<button class="btn dan" data-a="adel" data-id="${esc(a.id)}">Supprimer</button></span></div>`}).join('');
   $('notif').textContent='Notification' in window&&Notification.permission==='granted'?'Notifications activées':'Activer les notifications'}
-function drawAna(){if($('v-ana').hidden)return;drawDonut();alertForm();drawAlerts()}
+function drawAna(){if($('v-ana').hidden)return;alertForm();drawAlerts()}
 const lro=new ResizeObserver(()=>{if(!$('v-home').hidden)drawLine()});lro.observe($('lc'));
 
 // ---------- sauvegardes ----------
