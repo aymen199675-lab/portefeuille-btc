@@ -45,7 +45,7 @@ dialog.det .in{padding:16px 18px 22px}.dbar{display:flex;justify-content:flex-en
 .cc{position:relative;height:210px}
 .pt{position:relative;height:10px;border-radius:5px;background:var(--card2);margin:6px 0 4px}.pt .z{position:absolute;top:0;height:10px;background:#2c333d}.pt .mk{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;margin-left:-9px;border:3px solid var(--bg)}
 .ptag{font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px;background:var(--card2);color:var(--mute)}.ptag.w{background:rgba(242,166,0,.16);color:#f5b335}
-header.mini .kpis,header.mini .pie,header.mini .pm{display:none}header.mini{padding-bottom:14px}header.mini .big{font-size:clamp(30px,8vw,44px);margin-top:10px}
+header.mini .kpis,header.mini .kdet,header.mini .pm{display:none}header.mini{padding-bottom:14px}header.mini .big{font-size:clamp(30px,8vw,44px);margin-top:10px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big,.sym{font-family:"Space Grotesk",Inter,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -59,10 +59,13 @@ header h1{font-size:15px;margin:0;font-weight:600;color:var(--mute);letter-spaci
 .big{font-size:clamp(40px,11vw,64px);font-weight:700;line-height:1.05;margin:18px 0 4px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .big small{font-size:.42em;font-weight:500;color:var(--or)}
 .perf{font-size:16px;font-weight:500;color:var(--mute)}
-.pm{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--mute)}.pm b{color:var(--ink);font-family:"Space Grotesk",sans-serif;font-size:17px}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;gap:10px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
-.kpis div{font-size:13px;color:var(--mute)}.kpis b{color:var(--ink)}
-.kpis b{display:block;margin-top:2px;font-size:17px;font-family:"Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.pm{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline;margin-top:6px;font-size:13px;color:var(--mute)}.pm b{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.kpis>*{font-size:12px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;text-align:start;min-width:0;font-family:inherit;line-height:1.35}
+#sync{min-width:36px;padding:0}#sync .dot{margin:0;width:9px;height:9px}
+.kpis button{cursor:pointer}.kpis button[aria-expanded=true]{border-color:var(--or)}
+.kpis b{display:block;margin-top:2px;font-size:15px;color:var(--ink);font-family:"Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.kdet{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--mute)}.kdet b{color:var(--ink);font-weight:600}.kdet b.up{color:var(--up)}.kdet b.down{color:var(--down)}
 .alloc{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:16px;background:var(--line)}
 .alloc i{display:block;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:8px;color:var(--mute)}
@@ -202,7 +205,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
 .dwc{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.dwc::-webkit-scrollbar{display:none}.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}.hic{background:#1d232b!important;font-size:16px}.hic.up{color:var(--up)}.hic.down{color:var(--down)}
 .pie{display:flex;align-items:center;gap:18px;margin-top:16px}#alloc{flex:none;width:118px;height:118px}#alloc svg{width:100%;height:100%;display:block}#alloc circle{transition:stroke-dasharray .4s}.pc1{fill:var(--ink);font:700 17px "Space Grotesk",sans-serif}.pc2{fill:var(--mute);font:500 9px Inter,sans-serif}
 .pie .legend{flex:1;display:flex;flex-direction:column;gap:5px;margin:0;font-size:14px;min-width:0}.pie .legend span{display:flex;align-items:center}.pie .legend em{font-style:normal;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pie .legend b{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
-.kpis .kg{display:block;font-size:13px;font-weight:600;margin-top:2px}
+.kpis .kg{display:block;font-size:12px;font-weight:600;margin-top:1px}
 #lc .ax{fill:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
 .sh .seg2{margin:0}.r2.bl{cursor:default;grid-template-columns:minmax(0,1fr) auto}.bl b{white-space:nowrap}
 #lock{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(120% 70% at 50% 0%,#1a1407 0%,var(--bg) 60%);display:flex;align-items:center;justify-content:center;padding:24px}#lock[hidden]{display:none}.lk{text-align:center;max-width:320px}.lk img{border-radius:18px}.lk h2{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:18px 0 6px}.lk .btn{margin-top:18px;display:inline-flex;gap:8px;align-items:center;padding:0 22px;min-height:50px;font-size:16px}.lk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
@@ -211,19 +214,16 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
-  <div class="top"><h1 id="htitle">Tous mes portefeuilles</h1><span class="tb"><button class="sync ic" id="eye" aria-label="Masquer les montants" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="sync" id="cur" aria-label="Devise d’affichage">BTC</button><button class="sync ic" id="help" aria-label="Aide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button><button class="sync" id="sync" aria-label="État des prix">—</button></span></div>
+  <div class="top"><h1 id="htitle">Tous mes portefeuilles</h1><span class="tb"><button class="sync ic" id="eye" aria-label="Masquer les montants" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="sync" id="cur" aria-label="Devise d’affichage">BTC</button><button class="sync" id="sync" aria-label="État des prix">—</button></span></div>
   <div class="big amt" id="total">— <small>BTC</small></div>
   <div class="d24" id="d24"></div>
-  <div class="perf" id="perf">Valeur totale</div>
   <div class="pm" id="pm"></div>
   <div class="kpis">
-    <div>BTC disponibles<b class="amt" id="cash">—</b></div>
-    <div>Cash <small>(stables, devises)</small><b class="amt" id="fcash">—</b></div>
-    <div>Investi<b class="amt" id="inv">—</b></div>
-    <div>Valeur actuelle<b class="amt" id="ival">—</b><span class="amt kg" id="igain"></span></div>
-    <div>Gains réalisés<b class="amt" id="real">—</b></div>
+    <div>BTC<b class="amt" id="cash">—</b></div>
+    <div>Cash<b class="amt" id="fcash">—</b></div>
+    <button id="kpos" aria-expanded="false">Positions ›<b class="amt" id="ival">—</b><span class="amt kg" id="igain"></span></button>
   </div>
-  <div class="pie"><div id="alloc"></div><div class="legend" id="legend"></div></div>
+  <div class="kdet" id="kdet" hidden><span>Investi <b class="amt" id="inv">—</b></span><span>Gain latent <b class="amt" id="ilat">—</b></span><span>Gains réalisés <b class="amt" id="real">—</b></span></div>
 </div></header>
 <nav><div class="wrap" role="tablist">
   <button role="tab" id="t-home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Accueil</span></button>
@@ -242,7 +242,6 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     <button class="bnew" id="bnew" data-a="gobil" hidden></button>
     <div class="set"><h2>Plus fortes variations du jour</h2><div id="mv1"></div></div>
     <div class="set"><h2>Mes portefeuilles</h2><div id="hw"></div></div>
-    <div class="set"><div class="sh"><h2>Liste de suivi</h2><button class="lnk" data-a="gowatch">Gérer</button></div><div id="hwatch"></div></div>
   </section>
   <section id="v-pos" hidden>
     <div class="wbar" id="wbar" aria-label="Portefeuilles"></div>
@@ -285,7 +284,8 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.14.2110</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.0</span></p></div>
+    <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
       <h2>Synchronisation téléphone et ordinateur</h2>
@@ -488,6 +488,7 @@ const btcUsd=()=>Q['BINANCE:BTCUSDT']?.v;
 const RATE=()=>{const bu=Q['BINANCE:BTCUSDT'],fx=Q['BINANCE:EURUSDT'];if(CFG.cur==='USD'&&bu)return {r:bu.v,o:bu.o||bu.v,s:'USD'};if(CFG.cur==='EUR'&&bu&&fx)return {r:bu.v/fx.v,o:(bu.o||bu.v)/(fx.o||fx.v),s:'EUR'};return {r:1,o:1,s:'BTC'}};
 const fmtCur=(v,sign)=>{const k=RATE();const sg=sign&&v>0?'+':'';if(k.s==='BTC')return sg+fmtB(v,Math.abs(v)>=1?4:6)+' BTC';return sg+v.toLocaleString('fr-FR',{style:'currency',currency:k.s,maximumFractionDigits:Math.abs(v)>=1000?0:2})};
 const fmtC=(b,sign)=>fmtCur(b*RATE().r,sign);
+const fmtC4=(b,sign)=>RATE().s==='BTC'?(sign&&b>0?'+':'')+fmtB(b,4)+' BTC':fmtC(b,sign);
 const ch24=(T,chB)=>{const k=RATE();const now=T*k.r,bef=(T-chB)*k.o;return {d:now-bef,p:bef>0?(now-bef)/bef:0}};
 const hueOf=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const logo=s=>s==='BTC'?'<i class="lg0" style="background:#f7931a;font-size:19px">₿</i>':`<i class="lg0" style="background:hsl(${hueOf(s)} 45% 38%)">${(t=>`<span style="font-size:${t.length>3?10:t.length>2?12:14}px">${esc(t)}</span>`)(s.replace(/^X(?=[A-Z]{3})/,'').slice(0,4))}</i>`;
@@ -599,7 +600,7 @@ async function refresh(extra=[],auto=false){
   if(td.length&&(!auto||t0>=tdAt)){tdAt=t0+Math.max(60e3,new Set(td.map(x=>x[1].k)).size*86400e3/700);try{const m=await fetchTD([...new Set(td.map(x=>x[1].k))]);const now=Date.now();for(const [s,r] of td)if(m[r.k])Q[s]={...m[r.k],at:now,src:'Twelve Data'+(r.k!==s.split(':').pop()?' ('+r.k+')':'')}}catch(e){errs.push('Twelve Data : '+e.message)}}
   lastErr=errs.join(' · ');lastRun=Date.now();running=false;
   if(!errs.length||Object.keys(Q).length){if(!auto||t0-histAt>=30e3){histAt=t0;recordHist()}checkAlerts()}
-  {const hm=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:CFG.every<60?'2-digit':undefined});$('sync').innerHTML=`<i class="dot ${lastErr?'ko':'ok'}"></i>${hm}`;$('sync').title=lastErr?'Certains prix n’ont pas pu être mis à jour ('+lastErr+'). Touche pour réessayer.':'Prix à jour à '+hm+'. Touche pour actualiser.'}
+  {const hm=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:CFG.every<60?'2-digit':undefined});$('sync').innerHTML=`<i class="dot ${lastErr?'ko':'ok'}"></i>`;$('sync').setAttribute('aria-label','Prix à jour à '+hm);$('sync').title=lastErr?'Certains prix n’ont pas pu être mis à jour ('+lastErr+'). Touche pour réessayer.':'Prix à jour à '+hm+'. Touche pour actualiser.'}
   if(auto&&ptrDown)rPend=true;else render()}
 function livePx(formula){
   try{const e=parse(formula);let at=Infinity;const v=evalE(e,s=>{const q=Q[s];if(!q)return null;at=Math.min(at,q.at);return q.v});
@@ -654,21 +655,13 @@ let jsym=null;
 function render(){
   const v=CFG.view;const R=view(v);const started=true;
   $('htitle').textContent=v==='all'?'Tous mes portefeuilles':wName(v);
-  {const nv=+R.total.toFixed(8),pv=window.__pt;{const k=RATE();const t=fmtC(R.total);$('total').innerHTML=k.s==='BTC'?esc(fmtB(R.total))+' <small>BTC</small>':esc(t.replace(/\s?[$€]|\s?\$US/g,''))+` <small>${k.s==='USD'?'$':'€'}</small>`;$('cur').textContent=k.s==='BTC'?'₿ BTC':k.s==='USD'?'$ USD':'€ EUR';{const c=ch24(R.total,R.ch);$('d24').innerHTML=R.ch||k.s!=='BTC'?`<span class="amt ${cls(c.d)}">${esc(fmtCur(c.d,1))} (${esc(pct(c.p))})</span> <span class="nm">aujourd’hui</span>`:''}}if(pv!=null&&pv!==nv&&v===window.__pv){const el=$('total');el.classList.remove('flash-u','flash-d');void el.offsetWidth;el.classList.add(nv>pv?'flash-u':'flash-d')}window.__pt=nv;window.__pv=v}
-  if(!Object.keys(S.trades).length)$('perf').textContent='Ajoute tes BTC avec « + Nouvel ordre » pour commencer';
-  else if(v==='all'&&base()>0){const b=base(),g=R.total-b;$('perf').textContent=`${g>=0?'+':''}${fmtB(g,6)} BTC · ${pct(g/b)} pour ${fmtB(b)} BTC apportés`}
-  else{const iv=R.inv-R.fcost,u=R.val-R.fval-iv;$('perf').textContent=`Latent sur positions : ${u>=0?'+':''}${fmtB(u)} BTC${iv>0?' · '+pct(u/iv):''}`}
+  {const nv=+R.total.toFixed(8),pv=window.__pt;{const k=RATE();const t=fmtC(R.total);$('total').innerHTML=k.s==='BTC'?esc(fmtB(R.total,4))+' <small>BTC</small>':esc(t.replace(/\s?[$€]|\s?\$US/g,''))+` <small>${k.s==='USD'?'$':'€'}</small>`;$('cur').textContent=k.s==='BTC'?'₿ BTC':k.s==='USD'?'$ USD':'€ EUR';{const c=ch24(R.total,R.ch);$('d24').innerHTML=R.ch||k.s!=='BTC'?`<span class="amt ${cls(c.d)}">${esc(RATE().s==='BTC'?fmtC4(c.d,1):fmtCur(c.d,1))} (${esc(pct(c.p))})</span> <span class="nm">aujourd’hui</span>`:''}}if(pv!=null&&pv!==nv&&v===window.__pv){const el=$('total');el.classList.remove('flash-u','flash-d');void el.offsetWidth;el.classList.add(nv>pv?'flash-u':'flash-d')}window.__pt=nv;window.__pv=v}
   {const inv=S.settings.invEur;const all=view('all').total;const fx=Q['BINANCE:EURUSDT']?.v,bu=btcUsd();const invU=fx?inv*fx:null;const avg=invU&&all>0?invU/all:null;
-   $('pm').hidden=!(inv>0);if(inv>0)$('pm').innerHTML=`<span>Prix moyen d’achat : <b class="amt">${avg?esc(fmtU(avg)):'—'}</b> par BTC</span>${bu&&avg?`<span class="${cls(bu-avg)}">${esc(pct((bu-avg)/avg))} vs cours ${esc(fmtU(bu))}</span>`:''}`}
-  $('cash').textContent=fmtC(R.cash);
-  {const iv=R.inv-R.fcost,vv=R.val-R.fval,g=vv-iv;$('inv').textContent=fmtC(iv);$('ival').textContent=fmtC(vv);$('igain').className='amt kg '+cls(g);$('igain').textContent=iv>0?`${pct(g/iv)} · ${fmtC(g,1)}`:''}$('fcash').textContent=fmtC(R.fval);
+   $('pm').hidden=!(inv>0);if(inv>0)$('pm').innerHTML=`<span>Prix moyen <b class="amt">${avg?esc(fmtU(avg)):'—'}</b></span>${bu&&avg?`<span>·</span><span class="${cls(bu-avg)}">${esc(pct((bu-avg)/avg))} vs cours</span>`:''}`}
+  $('cash').textContent=fmtC4(R.cash);
+  {const iv=R.inv-R.fcost,vv=R.val-R.fval,g=vv-iv;$('inv').textContent=fmtC(iv);$('ival').textContent=fmtC4(vv);$('igain').className='amt kg '+cls(g);$('igain').textContent=iv>0?pct(g/iv):'';$('ilat').className='amt '+cls(g);$('ilat').textContent=fmtC(g,1)}$('fcash').textContent=fmtC4(R.fval);
   $('real').textContent=fmtC(R.realized,1);
   const open=Object.values(R.P).filter(p=>p.qty>0).sort((a,b)=>b.value-a.value);
-  const parts=[{l:'BTC',v:Math.max(R.cash,0)},...open.map(p=>({l:p.sym,v:p.value}))].filter(x=>x.v>0);
-  const tot=parts.reduce((s,x)=>s+x.v,0)||1;
-  if(parts.length>7){const rest=parts.splice(6);parts.push({l:'Autres',v:rest.reduce((a,x)=>a+x.v,0)})}
-  {let acc=0;const C=2*Math.PI*40;$('alloc').innerHTML=`<svg viewBox="0 0 100 100" aria-label="Répartition du portefeuille">${parts.length?parts.map((x,i)=>{const f=x.v/tot,seg=`<circle cx="50" cy="50" r="40" fill="none" stroke="${COLORS[i%COLORS.length]}" stroke-width="18" stroke-dasharray="${Math.max(f*C-(parts.length>1?1.2:0),0.01)} ${C}" stroke-dashoffset="${-acc*C}" transform="rotate(-90 50 50)"/>`;acc+=f;return seg}).join(''):'<circle cx="50" cy="50" r="40" fill="none" stroke="#1f242b" stroke-width="18"/>'}<text x="50" y="47" text-anchor="middle" class="pc1">${parts.length}</text><text x="50" y="61" text-anchor="middle" class="pc2">actif${parts.length>1?'s':''}</text></svg>`}
-  $('legend').innerHTML=parts.map((x,i)=>`<span style="--c:${COLORS[i%COLORS.length]}"><em>${esc(x.l)}</em><b>${esc((x.v/tot*100).toLocaleString('fr-FR',{maximumFractionDigits:1}))} %</b></span>`).join('');
   $('syms').innerHTML=Object.keys(S.assets).map(s=>`<option value="${esc(s)}">`).join('');
 
   // barre des portefeuilles
@@ -724,7 +717,6 @@ function renderHome(R){
   {const k=CFG.bilNew,r=k?bilRows(k).find(x=>!x.now):null;$('bnew').hidden=!r;if(r)$('bnew').innerHTML=`<span class="bdot"></span><span><b>Nouveau bilan ${k==='w'?'de la semaine':'du mois'}</b><small>${esc(r.lab)} · <span class="${cls(r.g)}">${r.g>=0?'+':''}${esc(fmtB(r.g,6))} BTC (${esc(pct(r.rel))})</span></small></span><span class="nm">Voir ›</span>`}
   $('mv1').innerHTML=movers();if(!$('v-ana').hidden)$('mv2').innerHTML=movers();
   $('hw').innerHTML=wList().map(w=>{const x=view(w.id);const c=ch24(x.total,x.ch);return `<button class="r2" data-a="gow" data-w="${esc(w.id)}"><i class="lg0" style="background:#1d232b;color:var(--or)">${esc(w.name.slice(0,2).toUpperCase())}</i><span><b>${esc(w.name)}</b><small class="amt">${esc(fmtB(x.total,4))} BTC</small></span><span class="r2v"><b class="amt">${esc(fmtC(x.total))}</b><small class="${cls(c.d)}">${x.ch||RATE().s!=='BTC'?esc(pct(c.p)):''}</small></span></button>`}).join('');
-  const ws=Object.keys(S.watch||{});$('hwatch').innerHTML=ws.length?ws.slice(0,5).map(watchRow).join(''):'<p class="nm">Aucun actif suivi. Touche « Gérer » pour en ajouter.</p>';
   if(!$('v-home').hidden)drawLine()}
 function watchRow(sym){const L=livePx(formulaOf(sym));const c=L.v&&L.o?(L.v-L.o)/L.o:null;return `<button class="r2" data-a="det" data-s="${esc(sym)}">${logo(sym)}<span><b>${esc(S.assets[sym]?.name||sym)}</b><small>${esc(sym)}</small></span><span class="r2v"><b>${L.v?esc(fmtPx(L.v))+' BTC':'—'}</b><small class="${cls(c)}">${c!=null?esc(pct(c)):''}</small></span></button>`}
 function renderWatch(){const ws=Object.keys(S.watch||{});$('wl2').innerHTML=ws.length?`<div class="lst">${ws.map(watchRow).join('')}</div>`:'<p class="nm">Ta liste de suivi est vide.</p>'}
@@ -1244,7 +1236,7 @@ let ti=0;
 function tShow(){const [h,b]=TUT[ti];$('tbody').innerHTML=`<div class="n">Étape ${ti+1} sur ${TUT.length}</div><h2>${h}</h2>${b}`;$('tdots').innerHTML=TUT.map((_,i)=>`<i class="${i===ti?'on':''}"></i>`).join('');$('tprev').hidden=ti===0;$('tnext').textContent=ti===TUT.length-1?'C’est parti':'Suivant'}
 function tOpen(){ti=0;tShow();$('tdlg').showModal()}
 function tDone(){$('tdlg').close();try{localStorage.setItem('pfbtc_tuto','1')}catch(e){}}
-$('help').onclick=tOpen;$('tskip').onclick=tDone;
+$('help').onclick=tOpen;$('kpos').onclick=()=>{const d=$('kdet'),o=d.hidden;d.hidden=!o;$('kpos').setAttribute('aria-expanded',o)};$('tskip').onclick=tDone;
 $('tprev').onclick=()=>{if(ti>0){ti--;tShow()}};
 $('tfrm').addEventListener('submit',e=>{e.preventDefault();if(ti<TUT.length-1){ti++;tShow()}else tDone()});
 $('tdlg').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&ti<TUT.length-1){ti++;tShow()}if(e.key==='ArrowLeft'&&ti>0){ti--;tShow()}});
