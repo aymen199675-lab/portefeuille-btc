@@ -204,6 +204,10 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
 .pie .legend{flex:1;display:flex;flex-direction:column;gap:5px;margin:0;font-size:14px;min-width:0}.pie .legend span{display:flex;align-items:center}.pie .legend em{font-style:normal;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pie .legend b{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
 .kpis .kg{display:block;font-size:13px;font-weight:600;margin-top:2px}
 #lc .ax{fill:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
+.sh .seg2{margin:0}.r2.bl{cursor:default;grid-template-columns:minmax(0,1fr) auto}.bl b{white-space:nowrap}
+#lock{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(120% 70% at 50% 0%,#1a1407 0%,var(--bg) 60%);display:flex;align-items:center;justify-content:center;padding:24px}#lock[hidden]{display:none}.lk{text-align:center;max-width:320px}.lk img{border-radius:18px}.lk h2{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:18px 0 6px}.lk .btn{margin-top:18px;display:inline-flex;gap:8px;align-items:center;padding:0 22px;min-height:50px;font-size:16px}.lk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+body.locked>*:not(#lock):not(script){visibility:hidden}
+.bnew{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(90deg,rgba(247,147,26,.14),var(--card));border:1px solid rgba(247,147,26,.4);border-radius:14px;padding:14px;color:var(--ink);font:inherit;margin:12px 0;cursor:pointer}.bnew[hidden]{display:none}.bnew>span:nth-child(2){flex:1;display:flex;flex-direction:column}.bnew small{color:var(--mute);font-size:13px;margin-top:2px}.bdot{width:9px;height:9px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(247,147,26,.2);flex:none}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
@@ -235,6 +239,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
       <svg id="lc" role="img" aria-label="Courbe de la valeur du portefeuille"></svg>
       <div class="seg2 per" id="per"><button data-a="per" data-p="1d">24 h</button><button data-a="per" data-p="7d">7 j</button><button data-a="per" data-p="1m">1 m</button><button data-a="per" data-p="1y">1 an</button><button data-a="per" data-p="all">Tout</button></div>
     </div>
+    <button class="bnew" id="bnew" data-a="gobil" hidden></button>
     <div class="set"><h2>Plus fortes variations sur 24 h</h2><div id="mv1"></div></div>
     <div class="set"><h2>Mes portefeuilles</h2><div id="hw"></div></div>
     <div class="set"><div class="sh"><h2>Liste de suivi</h2><button class="lnk" data-a="gowatch">Gérer</button></div><div id="hwatch"></div></div>
@@ -258,6 +263,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
     <div id="cotb"><p class="nm">Chargement du rapport COT…</p></div>
   </section>
   <section id="v-ana" hidden>
+    <div class="set"><div class="sh"><h2>Bilans</h2><div class="seg2" id="bilseg"><button data-a="bil" data-k="w">Hebdo</button><button data-a="bil" data-k="m">Mensuel</button></div></div><p class="nm" id="bilsub"></p><div id="bil"></div></div>
     <div class="set"><h2>Plus fortes variations sur 24 h</h2><div id="mv2"></div></div>
     <div class="set">
       <h2>Répartition</h2>
@@ -280,6 +286,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
   </section>
   <section id="v-set" hidden>
     <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes.</p></div>
+    <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
       <h2>Synchronisation téléphone et ordinateur</h2>
       <p id="sstat">Non connectée. Tes données restent sur cet appareil.</p>
@@ -426,6 +433,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
 </div></dialog>
 <datalist id="syms"></datalist>
 <div id="toast" role="status"></div>
+<div id="lock" hidden><div class="lk"><img src="icon-192.png" alt="" width="72" height="72"><h2>Portefeuille verrouillé</h2><p class="nm">Utilise ton empreinte pour ouvrir l’appli.</p><button class="btn pri" id="unlock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v3m-4-5a4 4 0 0 1 8 0v4a8 8 0 0 1-1 4M5 11a7 7 0 0 1 14 0v2M8 13v1a10 10 0 0 0 1 4m3-4v1a12 12 0 0 1-1 5"/></svg>Déverrouiller</button><p class="err" id="lockerr"></p></div></div>
 <div id="ptr" aria-hidden="true">Relâcher pour actualiser</div>
 
 <script>
@@ -439,7 +447,7 @@ $('fcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 // ---------- stockage local ----------
 const LS='pfbtc_v1',LSC='pfbtc_cfg';
 let S={settings:{startBtc:null,startWallet:'main'},wallets:{main:{id:'main',name:'Principal',ord:0}},trades:{},assets:{},hist:{},alerts:{},watch:{},_at:0};
-let CFG={tdkey:'',every:1,view:'all',pie:'asset',ghtok:'',gist:'',cur:'BTC',priv:false,per:'1m',sub:'list',sort:'value',tab:'home',cot:'BTC'};
+let CFG={tdkey:'',every:1,view:'all',pie:'asset',ghtok:'',gist:'',cur:'BTC',priv:false,per:'1m',sub:'list',sort:'value',tab:'home',cot:'BTC',bil:'w'};
 function normalize(){
   if(!S.wallets||!Object.keys(S.wallets).length)S.wallets={main:{id:'main',name:'Principal',ord:0}};
   const first=wList()[0].id;
@@ -697,6 +705,7 @@ function movers(){
   const up=it.filter(x=>x.c>0).sort((a,b)=>b.c-a.c).slice(0,3),dn=it.filter(x=>x.c<0).sort((a,b)=>a.c-b.c).slice(0,3);
   return `<div class="mv"><div><h3>Hausses</h3>${up.map(row).join('')||'<p class="nm">Aucune</p>'}</div><div><h3>Baisses</h3>${dn.map(row).join('')||'<p class="nm">Aucune</p>'}</div></div>`}
 function renderHome(R){
+  {const k=CFG.bilNew,r=k?bilRows(k).find(x=>!x.now):null;$('bnew').hidden=!r;if(r)$('bnew').innerHTML=`<span class="bdot"></span><span><b>Nouveau bilan ${k==='w'?'de la semaine':'du mois'}</b><small>${esc(r.lab)} · <span class="${cls(r.g)}">${r.g>=0?'+':''}${esc(fmtB(r.g,6))} BTC (${esc(pct(r.rel))})</span></small></span><span class="nm">Voir ›</span>`}
   $('mv1').innerHTML=movers();if(!$('v-ana').hidden)$('mv2').innerHTML=movers();
   $('hw').innerHTML=wList().map(w=>{const x=view(w.id);const c=ch24(x.total,x.ch);return `<button class="r2" data-a="gow" data-w="${esc(w.id)}"><i class="lg0" style="background:#1d232b;color:var(--or)">${esc(w.name.slice(0,2).toUpperCase())}</i><span><b>${esc(w.name)}</b><small class="amt">${esc(fmtB(x.total,4))} BTC</small></span><span class="r2v"><b class="amt">${esc(fmtC(x.total))}</b><small class="${cls(c.d)}">${x.ch||RATE().s!=='BTC'?esc(pct(c.p)):''}</small></span></button>`}).join('');
   const ws=Object.keys(S.watch||{});$('hwatch').innerHTML=ws.length?ws.slice(0,5).map(watchRow).join(''):'<p class="nm">Aucun actif suivi. Touche « Gérer » pour en ajouter.</p>';
@@ -840,7 +849,7 @@ $('msheet').addEventListener('click',e=>{if(e.target===$('msheet'))$('msheet').c
 const TABS=['home','pos','ana','cot','set'];
 function show(t){CFG.tab=t;saveCfg();document.querySelector('header').classList.toggle('mini',t!=='home');document.querySelector('header').hidden=t==='cot'||t==='set';
   for(const k of TABS){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}
-  $('add').hidden=!(t==='home'||t==='pos');if(t==='ana')requestAnimationFrame(()=>{$('mv2').innerHTML=movers();drawAna()});if(t==='home')requestAnimationFrame(drawLine);if(t==='cot')cotInit();if(t==='set')drawBk();if(t==='pos')subShow(CFG.sub)}
+  $('add').hidden=!(t==='home'||t==='pos');if(t==='ana')requestAnimationFrame(()=>{$('mv2').innerHTML=movers();drawAna();drawBil()});if(t==='home')requestAnimationFrame(drawLine);if(t==='cot')cotInit();if(t==='set')drawBk();if(t==='pos')subShow(CFG.sub)}
 function subShow(k){if(k==='jour')k='list';CFG.sub=k;saveCfg();for(const b of $('sub').children)b.setAttribute('aria-pressed',b.dataset.k===k);$('v-list').hidden=k!=='list';$('v-jour').hidden=k!=='jour';$('v-watch').hidden=k!=='watch';$('sort').hidden=k!=='list';$('wbar').hidden=k==='watch';$('pq').hidden=k==='watch'}
 for(const k of TABS)$('t-'+k).onclick=()=>{if(k==='pos'&&!$('v-pos').hidden){jsym=null;render()}show(k)};
 $('sort').value=CFG.sort;$('sort').onchange=()=>{CFG.sort=$('sort').value;saveCfg();render()};
@@ -1029,6 +1038,8 @@ document.addEventListener('click',e=>{
   else if(a==='bkres'){const l=bkList();const k=l[+b.dataset.i];if(k)confirmBox('Restaurer cette copie ?',`Copie du ${new Date(k.at).toLocaleString('fr-FR')}. Tes données actuelles seront remplacées (une copie en est gardée).`,()=>{snapshot('avant restauration');S=JSON.parse(k.s);S.hist??={};S.alerts??={};save();toast('Copie restaurée')},'Restaurer','Annuler')}
   else if(a==='hist')openDetail(s);
   else if(a==='dw'){dW=b.dataset.w;detailTop()}
+  else if(a==='gobil'){CFG.bil=CFG.bilNew||'w';CFG.bilNew='';saveCfg();show('ana')}
+  else if(a==='bil'){CFG.bil=b.dataset.k;saveCfg();drawBil()}
   else if(a==='det')openDetail(s);
   else if(a==='cot'){$('cota').value=b.dataset.k;CFG.cot=b.dataset.k;saveCfg();cotRender();scrollTo({top:0,behavior:'smooth'})}
   else if(a==='cotre'){b.textContent='Actualisation…';cotRefresh(true).then(cotRender)}
@@ -1065,9 +1076,37 @@ $('imp').onclick=()=>{let v;try{v=JSON.parse($('bk').value)}catch(e){return toas
 function recordHist(){
   if(!Object.keys(S.trades).length)return;
   const R=view('all');if(!(R.total>0))return;
-  S.hist??={};S.hist[today()]={t:+R.total.toFixed(8),b:+base().toFixed(8),u:btcUsd()||undefined};persist();
+  S.hist??={};S.hist[today()]={t:+R.total.toFixed(8),b:+base().toFixed(8),u:btcUsd()||undefined};persist();try{ensureBilans()}catch(e){}
   try{const a=intra();if(!a.length||Date.now()-a.at(-1).t>3e5){a.push({t:Date.now(),v:+R.total.toFixed(8),u:btcUsd(),b:+base().toFixed(8)});localStorage.setItem('pfbtc_intra',JSON.stringify(a.filter(x=>x.t>Date.now()-3*864e5)))}}catch(e){}
   if(!$('v-home').hidden)drawLine();if(!$('v-ana').hidden)drawAna()}
+
+// ---------- bilans (hebdo : dimanche 14 h, mensuel : le 1er à 0 h, heure de Paris) ----------
+const PZ='Europe/Paris';
+const pParts=ts=>{const x=new Date(ts).toLocaleString('sv',{timeZone:PZ,hour12:false});const [d,h]=x.split(' ');const [Y,M,D]=d.split('-').map(Number);return {Y,M:M-1,D,h:+h.slice(0,2),key:d}};
+const pOff=ts=>{const q=pParts(ts),x=new Date(ts).toLocaleString('sv',{timeZone:PZ,hour12:false}).split(' ')[1].split(':').map(Number);return Date.UTC(q.Y,q.M,q.D,x[0],x[1],x[2])-Math.floor(ts/1000)*1000};
+const pTs=(Y,M,D,h)=>{const g=Date.UTC(Y,M,D,h);return g-pOff(g-pOff(g))};
+function weekBounds(n){const now=Date.now(),q=pParts(now),dow=new Date(Date.UTC(q.Y,q.M,q.D)).getUTCDay();let t=pTs(q.Y,q.M,q.D-dow,14);if(t>now)t=pTs(q.Y,q.M,q.D-dow-7,14);const out=[];for(let i=0;i<n;i++){const z=pParts(t);out.push(t);t=pTs(z.Y,z.M,z.D-7,14)}return out}
+function monthBounds(n){const q=pParts(Date.now());const out=[];for(let i=0;i<n;i++)out.push(pTs(q.Y,q.M-i,1,0));return out}
+function snapAt(ts,monthly){const now=Date.now();
+  if(now>=ts&&now-ts<15*6e4){const R=view('all');if(R.total>0)return {v:+R.total.toFixed(8),b:+base().toFixed(8),u:btcUsd()}}
+  let best=null,bd=45*6e4;for(const p of intra()){const d=Math.abs(p.t-ts);if(d<bd&&p.v>0){bd=d;best=p}}
+  if(best)return {v:best.v,b:best.b??base(),u:best.u};
+  const k=pParts(monthly?ts-1:ts).key,h=S.hist?.[k];if(h&&h.t>0)return {v:h.t,b:h.b,u:h.u,ax:1};return null}
+function ensureBilans(){if(!Object.keys(S.trades||{}).length)return;S.bil??={w:{},m:{}};S.bil.w??={};S.bil.m??={};let fresh=null;
+  for(const [k,list,mo] of [['w',weekBounds(26),0],['m',monthBounds(24),1]])for(const t of list){const key=String(t);if(S.bil[k][key])continue;const sn=snapAt(t,mo);if(sn){S.bil[k][key]={...sn,at:t};if(Date.now()-t<864e5)fresh=[k,t]}}
+  if(fresh){persist();CFG.bilNew=fresh[0];saveCfg();const L=bilRows(fresh[0]);const r=L.find(x=>x.t1===fresh[1]);if(r)notify(fresh[0]==='w'?'Bilan de la semaine':'Bilan du mois',`${r.lab} : ${r.g>=0?'+':''}${fmtB(r.g,6)} BTC (${pct(r.rel)})`)}}
+function bilRows(k){const m=S.bil?.[k]||{};const ks=Object.keys(m).map(Number).sort((a,b)=>a-b);const rows=[];
+  const R=view('all');const cur={v:R.total,b:base(),u:btcUsd(),at:Date.now()};
+  const pts=ks.map(t=>m[t]);if(pts.length&&R.total>0)pts.push({...cur,now:1});
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],z=pts[i],db=(z.b??0)-(a.b??0),g=z.v-a.v-db,rel=(a.v+db)?g/(a.v+db):0;
+    const lab=k==='m'?new Date(a.at+864e5).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:PZ}):`${new Date(a.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:PZ})} → ${new Date(z.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:PZ})}`;
+    rows.push({lab:lab.charAt(0).toUpperCase()+lab.slice(1),g,rel,v:z.v,u0:a.u,u1:z.u,now:!!z.now,ax:a.ax||z.ax,t1:z.at,db})}
+  return rows.reverse()}
+function drawBil(){const k=CFG.bil||'w';for(const b of $('bilseg').children)b.setAttribute('aria-pressed',b.dataset.k===k);
+  $('bilsub').textContent=k==='w'?'Arrêté chaque dimanche à 14 h (heure de Paris).':'Arrêté chaque 1er du mois à minuit (heure de Paris).';
+  const rows=bilRows(k);
+  $('bil').innerHTML=rows.length?`<div class="lst">${rows.slice(0,12).map(r=>`<div class="r2 bl"><span><b>${esc(r.lab)}</b><small class="amt">${r.now?'<span style="color:var(--or)">En cours</span> · ':''}${r.now?'Actuel':'Fin'} ${esc(fmtB(r.v,4))} BTC${r.u0&&r.u1?' · BTC '+esc(pct(r.u1/r.u0-1))+' en $':''}</small></span><span class="r2v"><b class="amt ${cls(r.g)}">${r.g>=0?'+':''}${esc(fmtB(r.g,6))} BTC</b><small class="${cls(r.g)}">${esc(pct(r.rel))}</small></span></div>`).join('')}</div>`:`<p class="nm">Le premier bilan ${k==='w'?'hebdomadaire sera arrêté dimanche à 14 h':'mensuel sera arrêté le 1er du mois prochain'}. Il faut que l’appli ait été ouverte au moins une fois autour de ce moment, ou dans la journée.</p>`}
+
 function intra(){try{return JSON.parse(localStorage.getItem('pfbtc_intra')||'[]')}catch(e){return []}}
 
 // ---------- alertes ----------
@@ -1148,7 +1187,7 @@ async function pull(){const id=await findGist();if(!id)return null;const g=await
 async function pushNow(){const body=JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:JSON.stringify(S)}}});const id=await findGist();if(id)await gh('/gists/'+id,{method:'PATCH',body});else{const g=await gh('/gists',{method:'POST',body});CFG.gist=g.id;saveCfg()}CFG.synced=Date.now();saveCfg()}
 const sstat=(m,err)=>{$('sstat').textContent=m;$('sstat').className=err?'err':'';$('sync').title=m};
 let pushT=null;function pushSoon(){if(!CFG.ghtok)return;clearTimeout(pushT);pushT=setTimeout(async()=>{try{await pushNow();sstat('Synchronisée à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}catch(e){sstat('Erreur de synchronisation : '+e.message,true)}},1500)}
-function adopt(r){snapshot('avant synchronisation');const h={...(S.hist||{}),...(r.hist||{})};S={...r};S.hist=h;S.alerts??={};S.watch??={};S.assets??={};S.trades??={};normalize();persist();render();drawAna()}
+function adopt(r){snapshot('avant synchronisation');const h={...(S.hist||{}),...(r.hist||{})},bl={w:{...(S.bil?.w||{}),...(r.bil?.w||{})},m:{...(S.bil?.m||{}),...(r.bil?.m||{})}};S={...r};S.hist=h;S.bil=bl;S.alerts??={};S.watch??={};S.assets??={};S.trades??={};normalize();persist();render();drawAna()}
 let syncing=false;
 async function syncNow(first){
   if(!CFG.ghtok||syncing)return;syncing=true;sstat('Synchronisation…');
@@ -1188,6 +1227,24 @@ $('tprev').onclick=()=>{if(ti>0){ti--;tShow()}};
 $('tfrm').addEventListener('submit',e=>{e.preventDefault();if(ti<TUT.length-1){ti++;tShow()}else tDone()});
 $('tdlg').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&ti<TUT.length-1){ti++;tShow()}if(e.key==='ArrowLeft'&&ti>0){ti--;tShow()}});
 
+
+// ---------- verrouillage par empreinte (WebAuthn, reste sur cet appareil) ----------
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const canLock=()=>!!(window.PublicKeyCredential&&navigator.credentials);
+function lockUi(){$('lockst').textContent=!canLock()?'Non disponible sur ce navigateur. Ouvre l’appli installée sur ton téléphone (Chrome ou Safari).':CFG.lock?'Activé : l’appli demande ton empreinte à l’ouverture et après 1 minute en arrière-plan.':'Protège l’appli avec l’empreinte (ou le visage) de ton téléphone. Tes données ne quittent pas l’appareil.';$('lockon').textContent=CFG.lock?'Désactiver':'Activer';$('lockon').className='btn'+(CFG.lock?'':' pri');$('lockon').disabled=!canLock()}
+async function bioCheck(){const r=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb64(CFG.lock)}],userVerification:'required',timeout:60000}});return !!r}
+$('lockon').onclick=async()=>{
+  if(CFG.lock){try{if(!await bioCheck())return}catch(e){return toast('Empreinte non reconnue')}CFG.lock='';saveCfg();lockUi();return toast('Verrouillage désactivé')}
+  try{if(window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable&&!await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())return toast('Aucune empreinte configurée sur cet appareil');
+    const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Portefeuille BTC'},user:{id:rnd(16),name:'portefeuille',displayName:'Portefeuille BTC'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
+    CFG.lock=b64(c.rawId);saveCfg();lockUi();toast('Verrouillage par empreinte activé')}catch(e){toast('Activation annulée')}};
+let lockBusy=false,hidAt=0;
+function lockNow(){if(!CFG.lock||!canLock())return;document.body.classList.add('locked');$('lock').hidden=false;$('lockerr').textContent=''}
+async function unlockNow(){if(lockBusy)return;lockBusy=true;try{if(await bioCheck()){document.body.classList.remove('locked');$('lock').hidden=true}}catch(e){$('lockerr').textContent='Empreinte non reconnue. Réessaie.'}lockBusy=false}
+$('unlock').onclick=unlockNow;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(CFG.lock&&hidAt&&Date.now()-hidAt>6e4){lockNow();unlockNow()}});
+lockUi();if(CFG.lock&&canLock()){lockNow();setTimeout(unlockNow,300)}
 render();show(TABS.includes(CFG.tab)?CFG.tab:'home');schedule();refresh();syncNow();
 for(const k of TABS)$('t-'+k).addEventListener('click',()=>{try{navigator.vibrate?.(6)}catch(e){}scrollTo({top:0,behavior:'smooth'})});
 // appli installable + hors ligne
