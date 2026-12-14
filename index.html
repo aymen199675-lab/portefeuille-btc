@@ -203,6 +203,7 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
 .pie{display:flex;align-items:center;gap:18px;margin-top:16px}#alloc{flex:none;width:118px;height:118px}#alloc svg{width:100%;height:100%;display:block}#alloc circle{transition:stroke-dasharray .4s}.pc1{fill:var(--ink);font:700 17px "Space Grotesk",sans-serif}.pc2{fill:var(--mute);font:500 9px Inter,sans-serif}
 .pie .legend{flex:1;display:flex;flex-direction:column;gap:5px;margin:0;font-size:14px;min-width:0}.pie .legend span{display:flex;align-items:center}.pie .legend em{font-style:normal;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pie .legend b{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
 .kpis .kg{display:block;font-size:13px;font-weight:600;margin-top:2px}
+#lc .ax{fill:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
@@ -1081,20 +1082,22 @@ function drawLine(){
   const R=view('all');const now=Date.now();let pts;
   if(CFG.per==='1d')pts=intra().filter(p=>p.t>=now-864e5);
   else{const days={'7d':7,'1m':31,'1y':366,'all':1e6}[CFG.per]||31;const td=today();
-    pts=Object.entries(S.hist||{}).filter(([d])=>d!==td).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u})).filter(p=>p.t>=now-days*864e5).sort((a,b)=>a.t-b.t)}
+    pts=Object.entries(S.hist||{}).filter(([d])=>d!==td).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u})).filter(p=>p.t>=now-days*864e5).sort((a,b)=>a.t-b.t);
+    // points toutes les 5 min des 3 derniers jours : la courbe est plus détaillée
+    const it=intra().filter(p=>p.t>=now-days*864e5);if(it.length){const c=it[0].t-6*36e5;pts=pts.filter(p=>p.t<c).concat(it)}}
   if(R.total>0)pts.push({t:now,v:R.total,u:btcUsd()});
   // La courbe démarre au 1er jour où le portefeuille était saisi : on ignore les points vides et la mise en place (valeurs qui montent depuis 0)
   {const t0=Object.values(S.trades||{}).reduce((m,t)=>t.date&&t.date<m?t.date:m,'9999');const tt=new Date(t0+'T00:00').getTime();pts=pts.filter(p=>p.v>0&&!(p.t<tt));
    while(pts.length>2&&pts[0].v<pts[1].v*0.6)pts.shift()}
   const cv=p=>{const k=RATE();if(k.s==='BTC')return p.v;const u=p.u||btcUsd()||0;return k.s==='USD'?p.v*u:p.v*u/(Q['BINANCE:EURUSDT']?.v||1)};
-  const show=(i)=>{const p=pts[i];const v=cv(p),v0=cv(pts[0]);$('chv').textContent=fmtCur(v);const d=v-v0;$('chc').innerHTML=pts.length>1?`<span class="${cls(d)}">${esc(fmtCur(d,1))} (${esc(pct(v0?d/v0:0))})</span>`:'';
+  const show=(i)=>{const p=pts[i];const v=cv(p),v0=cv(pts[0]);$('chv').textContent=fmtCur(v);const d=v-v0;$('chc').innerHTML=pts.length>1&&i===0?'<span class="nm">Point de départ de la période</span>':pts.length>1?`<span class="${cls(d)}">${esc(fmtCur(d,1))} (${esc(pct(v0?d/v0:0))})</span>`:'';
     $('chd').textContent=i===pts.length-1?{'1d':'Sur 24 h','7d':'Sur 7 jours','1m':'Sur 1 mois','1y':'Sur 1 an','all':'Depuis le début'}[CFG.per]:new Date(p.t).toLocaleString('fr-FR',CFG.per==='1d'?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'})};
   if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="ax">${CFG.per==='1d'?'La courbe 24 h se remplit au fil de la journée':'La courbe se remplit jour après jour'}</text>`;if(pts.length)show(0);else{$('chv').textContent='—';$('chc').textContent=''}return}
-  const vs=pts.map(cv);let lo=Math.min(...vs),hi=Math.max(...vs);const pad=(hi-lo)*.12||hi*.01||1;lo-=pad;hi+=pad;
+  const vs=pts.map(cv);const vmin=Math.min(...vs),vmax=Math.max(...vs);let lo=vmin,hi=vmax;const mid=(lo+hi)/2;const pad=Math.max((hi-lo)*.15,Math.abs(mid)*.004)||1;lo-=pad;hi+=pad;
   const t0=pts[0].t,t1=pts.at(-1).t;const x=t=>P.l+(t-t0)/((t1-t0)||1)*(W-P.l-P.r),y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
   const up=vs.at(-1)>=vs[0],col=up?'#16c784':'#ea3943';
   const line=pts.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+','+y(vs[i]).toFixed(1)).join('');
-  svg.innerHTML=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".25"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><line x1="${P.l}" x2="${W-P.r}" y1="${y(vs[0])}" y2="${y(vs[0])}" stroke="#2c333d" stroke-dasharray="3 4"/><path d="${line}L${x(t1)},${H-P.b}L${x(t0)},${H-P.b}Z" fill="url(#gf)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/><line id="cx" y1="${P.t}" y2="${H-P.b}" stroke="#8a919c" stroke-width="1" opacity="0"/><circle id="cd" r="5" fill="${col}" stroke="#07080a" stroke-width="2" cx="${x(t1)}" cy="${y(vs.at(-1))}"/>`;
+  svg.innerHTML=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".25"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><line x1="${P.l}" x2="${W-P.r}" y1="${y(vs[0])}" y2="${y(vs[0])}" stroke="#2c333d" stroke-dasharray="3 4"/><path d="${line}L${x(t1)},${H-P.b}L${x(t0)},${H-P.b}Z" fill="url(#gf)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/><text x="${W-P.r}" y="${y(vmax)-5}" text-anchor="end" class="ax">${esc(fmtCur(vmax))}</text>${vmax!==vmin?`<text x="${W-P.r}" y="${y(vmin)+13}" text-anchor="end" class="ax">${esc(fmtCur(vmin))}</text>`:''}<text x="${P.l}" y="${H-4}" class="ax">${esc(CFG.per==='1d'?new Date(t0).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):new Date(t0).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}</text><text x="${W-P.r}" y="${H-4}" text-anchor="end" class="ax">${CFG.per==='1d'?'maintenant':'aujourd’hui'}</text><line id="cx" y1="${P.t}" y2="${H-P.b}" stroke="#8a919c" stroke-width="1" opacity="0"/><circle id="cd" r="5" fill="${col}" stroke="#07080a" stroke-width="2" cx="${x(t1)}" cy="${y(vs.at(-1))}"/>`;
   show(pts.length-1);
   const mv=e=>{const r=svg.getBoundingClientRect();const px=(e.touches?e.touches[0].clientX:e.clientX)-r.left;let bi=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(x(p.t)-px);if(d<bd){bd=d;bi=i}});
     const cx=x(pts[bi].t);svg.querySelector('#cx').setAttribute('x1',cx);svg.querySelector('#cx').setAttribute('x2',cx);svg.querySelector('#cx').setAttribute('opacity',1);svg.querySelector('#cd').setAttribute('cx',cx);svg.querySelector('#cd').setAttribute('cy',y(vs[bi]));show(bi)};
