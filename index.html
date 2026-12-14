@@ -1066,7 +1066,7 @@ function recordHist(){
   if(!Object.keys(S.trades).length)return;
   const R=view('all');if(!(R.total>0))return;
   S.hist??={};S.hist[today()]={t:+R.total.toFixed(8),b:+base().toFixed(8),u:btcUsd()||undefined};persist();
-  try{const a=intra();if(!a.length||Date.now()-a.at(-1).t>3e5){a.push({t:Date.now(),v:+R.total.toFixed(8),u:btcUsd()});localStorage.setItem('pfbtc_intra',JSON.stringify(a.filter(x=>x.t>Date.now()-3*864e5)))}}catch(e){}
+  try{const a=intra();if(!a.length||Date.now()-a.at(-1).t>3e5){a.push({t:Date.now(),v:+R.total.toFixed(8),u:btcUsd(),b:+base().toFixed(8)});localStorage.setItem('pfbtc_intra',JSON.stringify(a.filter(x=>x.t>Date.now()-3*864e5)))}}catch(e){}
   if(!$('v-home').hidden)drawLine();if(!$('v-ana').hidden)drawAna()}
 function intra(){try{return JSON.parse(localStorage.getItem('pfbtc_intra')||'[]')}catch(e){return []}}
 
@@ -1093,15 +1093,19 @@ function drawLine(){
   const R=view('all');const now=Date.now();let pts;
   if(CFG.per==='1d')pts=intra().filter(p=>p.t>=now-864e5);
   else{const days={'7d':7,'1m':31,'1y':366,'all':1e6}[CFG.per]||31;const td=today();
-    pts=Object.entries(S.hist||{}).filter(([d])=>d!==td).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u})).filter(p=>p.t>=now-days*864e5).sort((a,b)=>a.t-b.t);
+    pts=Object.entries(S.hist||{}).filter(([d])=>d!==td).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u,b:x.b})).filter(p=>p.t>=now-days*864e5).sort((a,b)=>a.t-b.t);
     // points toutes les 5 min des 3 derniers jours : la courbe est plus détaillée
     const it=intra().filter(p=>p.t>=now-days*864e5);if(it.length){const c=it[0].t-6*36e5;pts=pts.filter(p=>p.t<c).concat(it)}}
-  if(R.total>0)pts.push({t:now,v:R.total,u:btcUsd()});
+  if(R.total>0)pts.push({t:now,v:R.total,u:btcUsd(),b:base()});
   // La courbe démarre au 1er jour où le portefeuille était saisi : on ignore les points vides et la mise en place (valeurs qui montent depuis 0)
   {const t0=Object.values(S.trades||{}).reduce((m,t)=>t.date&&t.date<m?t.date:m,'9999');const tt=new Date(t0+'T00:00').getTime();pts=pts.filter(p=>p.v>0&&!(p.t<tt));
    while(pts.length>2&&pts[0].v<pts[1].v*0.6)pts.shift()}
   const cv=p=>{const k=RATE();if(k.s==='BTC')return p.v;const u=p.u||btcUsd()||0;return k.s==='USD'?p.v*u:p.v*u/(Q['BINANCE:EURUSDT']?.v||1)};
-  const show=(i)=>{const p=pts[i];const v=cv(p),v0=cv(pts[0]);$('chv').textContent=fmtCur(v);const d=v-v0;$('chc').innerHTML=pts.length>1&&i===0?'<span class="nm">Point de départ de la période</span>':pts.length>1?`<span class="${cls(d)}">${esc(fmtCur(d,1))} (${esc(pct(v0?d/v0:0))})</span>`:'';
+  // Gain = hausse de valeur moins les BTC ajoutés entre-temps (comme le chiffre du haut)
+  const bOf=p=>p.b??base();
+  const show=(i)=>{const p=pts[i];const v=cv(p);$('chv').textContent=fmtCur(v);const k=p.v?v/p.v:1;let g,rel;
+    if(CFG.per==='all'){g=p.v-bOf(p);rel=bOf(p)?g/bOf(p):0}else{const p0=pts[0],db=bOf(p)-bOf(p0);g=p.v-p0.v-db;rel=(p0.v+db)?g/(p0.v+db):0}
+    const d=g*k;$('chc').innerHTML=pts.length>1&&i===0&&CFG.per!=='all'?'<span class="nm">Point de départ de la période</span>':pts.length>1||CFG.per==='all'?`<span class="${cls(d)}">${esc(fmtCur(d,1))} (${esc(pct(rel))})</span>${CFG.per==='all'?' <span class="nm">depuis le début</span>':''}`:'';
     $('chd').textContent=i===pts.length-1?{'1d':'Sur 24 h','7d':'Sur 7 jours','1m':'Sur 1 mois','1y':'Sur 1 an','all':'Depuis le début'}[CFG.per]:new Date(p.t).toLocaleString('fr-FR',CFG.per==='1d'?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'})};
   if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="ax">${CFG.per==='1d'?'La courbe 24 h se remplit au fil de la journée':'La courbe se remplit jour après jour'}</text>`;if(pts.length)show(0);else{$('chv').textContent='—';$('chc').textContent=''}return}
   const vs=pts.map(cv);const vmin=Math.min(...vs),vmax=Math.max(...vs);let lo=vmin,hi=vmax;const mid=(lo+hi)/2;const pad=Math.max((hi-lo)*.15,Math.abs(mid)*.004)||1;lo-=pad;hi+=pad;
