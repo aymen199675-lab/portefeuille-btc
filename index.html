@@ -287,7 +287,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.6</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.7</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -1173,8 +1173,8 @@ function drawLine(){
   const st=startTs(),pStart=cs;
   if(st){pts=pts.filter(p=>p.v>0&&p.t>st);if(pStart<=st&&st<now){const b0=+base().toFixed(8);if(b0>0)pts.unshift({t:st,v:b0,b:b0,u:pts[0]?.u||btcUsd(),cap:1})}}
   else{pts=pts.filter(p=>p.v>0);while(pts.length>2&&pts[0].v<pts[1].v*0.6)pts.shift()}
-  // Un point par intervalle (dernière valeur de chaque intervalle) : Jour 1 h, Semaine 8 h, Mois 1 jour, Année 1 semaine, Tout selon la durée
-  if(pts.length>2){const H1=36e5,span=pts.at(-1).t-pts[0].t;const step={'1d':H1,'7d':8*H1,'1m':24*H1,'1y':168*H1}[CFG.per]||(span<=92*24*H1?24*H1:span<=730*24*H1?168*H1:720*H1);
+  // Un point par intervalle (dernière valeur de chaque intervalle) : Jour 1 h, Semaine 8 h, Mois 1 jour, Année 1 semaine, Tout 1 semaine puis 1 mois après 2 ans
+  if(pts.length>2){const H1=36e5,span=pts.at(-1).t-pts[0].t;const step={'1d':H1,'7d':8*H1,'1m':24*H1,'1y':168*H1}[CFG.per]||(span<=730*24*H1?168*H1:720*H1);
     const o0=pts[0].t,first=pts[0],last=pts.at(-1),m=new Map();for(const p of pts.slice(1,-1))m.set(Math.floor((p.t-o0)/step),p);
     pts=[first,...[...m.values()].filter(p=>Math.floor((p.t-o0)/step)!==Math.floor((last.t-o0)/step)),last]}
   const cv=p=>{const k=RATE();if(k.s==='BTC')return p.v;const u=p.u||btcUsd()||0;return k.s==='USD'?p.v*u:p.v*u/(Q['BINANCE:EURUSDT']?.v||1)};
