@@ -1,0 +1,25 @@
+name: Copie de la liste des actifs suivis
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copie:
+    runs-on: ubuntu-latest
+    env:
+      GIST_ACTIFS: 96c7820a36e9652d6538a5c7cd540c73
+    steps:
+      - uses: actions/checkout@v4
+      - name: Récupérer la liste depuis le gist
+        run: |
+          curl -fsSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" "https://api.github.com/gists/$GIST_ACTIFS" -o g.json
+          jq -r '.files["actifs-suivis.json"].content' g.json | jq '{maj, actifs:[.actifs[]|{sym,cat,nom}]}' > data/actifs-suivis.json
+          rm g.json
+      - name: Enregistrer si la liste a changé
+        run: |
+          git add data/actifs-suivis.json
+          if git diff --cached --quiet; then echo "Liste inchangée"; exit 0; fi
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Liste des actifs suivis"
+          git push
