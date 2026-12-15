@@ -298,7 +298,8 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.19.1</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.20.0</span></p></div>
+    <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -494,7 +495,7 @@ const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const BK='pfbtc_bk';
 const bkList=()=>{try{return JSON.parse(localStorage.getItem(BK)||'[]')}catch(e){return []}};
 function snapshot(why){try{const l=bkList();const d=new Date().toLocaleDateString('sv');if(why==='jour'&&l[0]?.d===d&&l[0]?.why==='jour')l.shift();l.unshift({d,at:Date.now(),why,s:JSON.stringify(S)});localStorage.setItem(BK,JSON.stringify(l.slice(0,16)))}catch(e){}}
-const save=()=>{try{setTimeout(()=>backfill(true),1500)}catch(e){}try{navigator.vibrate?.(12)}catch(e){}normalize();S._at=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Impossible d’enregistrer sur cet appareil')}snapshot('jour');pushSoon();render()};
+const save=()=>{try{setTimeout(()=>backfill(true),1500);clearTimeout(window.__pa);window.__pa=setTimeout(()=>pushActifs(),4000)}catch(e){}try{navigator.vibrate?.(12)}catch(e){}normalize();S._at=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Impossible d’enregistrer sur cet appareil')}snapshot('jour');pushSoon();render()};
 const wList=()=>Object.values(S.wallets).sort((a,b)=>(a.ord??0)-(b.ord??0)||a.name.localeCompare(b.name));
 const wName=id=>S.wallets[id]?.name||'?';
 normalize();
@@ -847,9 +848,9 @@ async function infoRender(sym){const box=$('dinfo'),ab=$('dabout'),nw=$('dnews')
   if(cg){const m=cg.market_data,circ=m.circulating_supply,mx=m.max_supply||null,tot=m.total_supply||null,cap=m.market_cap?.usd,fdv=m.fully_diluted_valuation?.usd;
     kp.push(['Capitalisation',cap?fBig(cap)+' $':'—',cap&&bu?fBig(cap/bu)+' BTC':'']);
     if(cg.market_cap_rank)kp.push(['Rang',`n° ${cg.market_cap_rank}`,'parmi les cryptos']);
-    kp.push(['En circulation',fBig(circ),mx?`${(circ/mx*100).toLocaleString('fr-FR',{maximumFractionDigits:1})} % du maximum`:'']);
+    kp.push(['En circulation',fBig(circ),f?.type==='stable'?'':mx?`${(circ/mx*100).toLocaleString('fr-FR',{maximumFractionDigits:1})} % déjà dilué`:'pas d’offre maximale']);
     kp.push([mx?'Offre maximale':'Offre totale',mx?fBig(mx):tot?fBig(tot):'Illimitée',fdv?'valeur diluée '+fBig(fdv)+' $':'']);
-    const lim=mx||tot;if(lim&&circ&&!(f?.type==='stable'))kp.push(['Dilution potentielle',`+${((lim-circ)/circ*100).toLocaleString('fr-FR',{maximumFractionDigits:2})} %`,'si toute l’offre est émise'])}
+}
   else if(f?.type==='action'){const L=livePx(formulaOf(sym));const pu=L.v&&bu?L.v*bu:null;const cap=pu?pu*f.actions:null;
     kp.push(['Capitalisation',cap?fBig(cap)+' $':'—',cap&&bu?fBig(cap/bu)+' BTC':'']);kp.push(['Cours',pu?pu.toLocaleString('fr-FR',{style:'currency',currency:'USD'}):'—',f.ticker?'action '+f.ticker:'']);
     kp.push(['Nombre d’actions',fBig(f.actions),'au '+fDate(f.actionsDate)])}
@@ -860,7 +861,7 @@ async function infoRender(sym){const box=$('dinfo'),ab=$('dabout'),nw=$('dnews')
   const desc=f?.desc||(cg?[stripH(cg.description?.fr||cg.description?.en)].filter(Boolean):[]);
   if(desc.length)ab.innerHTML=`<h2 class="ih">C’est quoi ${esc((f?.nom||cg?.name||sym).replace(/\s*\(.*\)$/,''))} ?</h2><div class="iab">${desc.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${desc.length>1||desc[0].length>400?'<button class="lnk" data-a="iabm">Lire la suite</button>':''}`;
   const N=[...(f?.news||[])].sort((x,y)=>String(y.d).localeCompare(String(x.d)));
-  nw.innerHTML=`<h2 class="ih">Actualités</h2>`+(N.length?`<div class="inw">${N.map(n=>`<div><time>${esc(fDate(n.d))}</time><b>${esc(n.t)}</b>${n.s?`<p>${esc(n.s)}</p>`:''}${n.u?`<a href="${esc(n.u)}" target="_blank" rel="noopener">Source ›</a>`:''}</div>`).join('')}</div><p class="nm isrc">Sélection des actualités importantes depuis le 1er janvier 2026, mise à jour chaque jour. Dernière mise à jour : ${esc(fDate(F.maj||''))}.</p>`:'<p class="nm">Pas encore d’actualités suivies pour cet actif. Demande-moi de l’ajouter au suivi des actualités.</p>')}
+  nw.innerHTML=`<h2 class="ih">Actualités</h2>`+(N.length?`<div class="inw">${N.map(n=>`<div><time>${esc(fDate(n.d))}</time><b>${esc(n.t)}</b>${n.s?`<p>${esc(n.s)}</p>`:''}${n.u?`<a href="${esc(n.u)}" target="_blank" rel="noopener">Source ›</a>`:''}</div>`).join('')}</div><p class="nm isrc">Sélection des actualités importantes depuis le 1er janvier 2026, mise à jour chaque jour. Dernière mise à jour : ${esc(fDate(F.maj||''))}.</p>`:'<p class="nm">Les actualités de cet actif arrivent avec la prochaine mise à jour automatique (chaque matin). Les actifs de tes listes de suivi et de ton portefeuille sont ajoutés automatiquement.</p>')}
 const TVI=[['60','1H'],['240','4H'],['720','12H'],['D','1J'],['W','7J'],['2W','14J'],['M','1M'],['3M','3M'],['6M','6M'],['12M','1AN']];
 function tviBar(){const c=CFG.tvi||'D';$('tvi').innerHTML=TVI.map(([k,l])=>`<button data-a="tvi" data-k="${k}" aria-pressed="${k===c}">${l}</button>`).join('')}
 async function dChart(){const sym=dSym;$('dtv').innerHTML='';
@@ -1407,6 +1408,16 @@ function drawBk(){const l=bkList();$('bklist').innerHTML=l.length?l.map((k,i)=>`
 // ---------- synchronisation GitHub ----------
 const GHAPI='https://api.github.com',GFILE='portefeuille-btc.json',GDESC='portefeuille-btc-sync';
 async function gh(path,opt={}){const r=await fetch(GHAPI+path,{...opt,headers:{Authorization:'Bearer '+CFG.ghtok,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});if(r.status===401)throw new Error('code d’accès refusé');if(!r.ok)throw new Error('GitHub '+r.status);return r.json()}
+
+// Liste des actifs suivis (symboles seulement), publiée dans un petit Gist secret séparé pour la mise à jour automatique des actualités
+const AGDESC='pfbtc-actifs',AGFILE='actifs-suivis.json';
+async function pushActifs(){try{if(!CFG.ghtok)return;const L=ledger(),set=new Set(['BTC']);for(const w in L.PW)for(const s in L.PW[w])if(L.PW[w][s].qty>0)set.add(s);for(const s of Object.keys(S.watch||{}))set.add(s);
+  const list=[...set].sort().map(s=>({sym:s,cat:S.assets[s]?.cat||(s==='BTC'?'Crypto':''),nom:S.assets[s]?.name||''}));const h=JSON.stringify(list);if(h===CFG.aHash&&CFG.agist)return;
+  const body=JSON.stringify({description:AGDESC,public:false,files:{[AGFILE]:{content:JSON.stringify({maj:new Date().toISOString(),actifs:list},null,1)}}});
+  if(!CFG.agist){for(let pg=1;pg<=5&&!CFG.agist;pg++){const l=await gh('/gists?per_page=100&page='+pg);const g=l.find(x=>x.description===AGDESC&&x.files[AGFILE]);if(g)CFG.agist=g.id;if(l.length<100)break}}
+  if(CFG.agist)await gh('/gists/'+CFG.agist,{method:'PATCH',body});else{const g=await gh('/gists',{method:'POST',body});CFG.agist=g.id}
+  CFG.aHash=h;saveCfg();if($('agid'))$('agid').textContent=CFG.agist}catch(e){}}
+setTimeout(pushActifs,6000);setInterval(pushActifs,10*6e4);
 async function findGist(){if(CFG.gist)return CFG.gist;for(let pg=1;pg<=5;pg++){const l=await gh('/gists?per_page=100&page='+pg);const g=l.find(x=>x.description===GDESC&&x.files[GFILE]);if(g){CFG.gist=g.id;saveCfg();return g.id}if(l.length<100)break}return ''}
 async function pull(){const id=await findGist();if(!id)return null;const g=await gh('/gists/'+id);const f=g.files[GFILE];if(!f)return null;const txt=f.truncated?await (await fetch(f.raw_url)).text():f.content;return JSON.parse(txt)}
 async function pushNow(){const body=JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:JSON.stringify(S)}}});const id=await findGist();if(id)await gh('/gists/'+id,{method:'PATCH',body});else{const g=await gh('/gists',{method:'POST',body});CFG.gist=g.id;saveCfg()}CFG.synced=Date.now();saveCfg()}
@@ -1447,7 +1458,7 @@ let ti=0;
 function tShow(){const [h,b]=TUT[ti];$('tbody').innerHTML=`<div class="n">Étape ${ti+1} sur ${TUT.length}</div><h2>${h}</h2>${b}`;$('tdots').innerHTML=TUT.map((_,i)=>`<i class="${i===ti?'on':''}"></i>`).join('');$('tprev').hidden=ti===0;$('tnext').textContent=ti===TUT.length-1?'C’est parti':'Suivant'}
 function tOpen(){ti=0;tShow();$('tdlg').showModal()}
 function tDone(){$('tdlg').close();try{localStorage.setItem('pfbtc_tuto','1')}catch(e){}}
-$('help').onclick=tOpen;$('kpos').onclick=()=>{const d=$('kdet'),o=d.hidden;d.hidden=!o;$('kpos').setAttribute('aria-expanded',o)};$('tskip').onclick=tDone;
+$('help').onclick=tOpen;$('agid').textContent=CFG.agist||'— (connecte la synchronisation)';$('agcopy').onclick=async()=>{if(!CFG.agist){await pushActifs()}if(!CFG.agist)return toast('Connecte d’abord la synchronisation GitHub');try{await navigator.clipboard.writeText(CFG.agist);toast('Identifiant copié')}catch(e){toast(CFG.agist)}};$('kpos').onclick=()=>{const d=$('kdet'),o=d.hidden;d.hidden=!o;$('kpos').setAttribute('aria-expanded',o)};$('tskip').onclick=tDone;
 $('tprev').onclick=()=>{if(ti>0){ti--;tShow()}};
 $('tfrm').addEventListener('submit',e=>{e.preventDefault();if(ti<TUT.length-1){ti++;tShow()}else tDone()});
 $('tdlg').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&ti<TUT.length-1){ti++;tShow()}if(e.key==='ArrowLeft'&&ti>0){ti--;tShow()}});
