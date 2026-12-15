@@ -287,7 +287,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.17.1</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.17.2</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -1149,7 +1149,10 @@ function ensureBilans(){if(!Object.keys(S.trades||{}).length)return;S.bil??={w:{
   if(fresh){persist();CFG.bilNew=fresh[0];saveCfg();const L=bilRows(fresh[0]);const r=L.find(x=>x.t1===fresh[1]);if(r)notify(fresh[0]==='w'?'Bilan de la semaine':'Bilan du mois',`${r.lab} : ${r.g>=0?'+':''}${fmtB(r.g,6)} BTC (${pct(r.rel)})`)}}
 function bilRows(k){const m=S.bil?.[k]||{};const ks=Object.keys(m).map(Number).sort((a,b)=>a-b);const rows=[];
   const R=view('all');const cur={v:R.total,b:base(),u:btcUsd(),at:Date.now()};
-  const pts=ks.map(t=>m[t]);if(pts.length&&R.total>0)pts.push({...cur,now:1});
+  // Capital apporté recalculé à chaque date (mêmes règles que l'accueil) ; une période qui commence avant le début du suivi part du capital de départ
+  const st=startTs(),dk={},depAt=t=>{const k=pParts(t).key;return dk[k]??=Object.values(ledger(null,k).dep).reduce((x,y)=>x+y,0)};
+  if(st){const pre=ks.filter(t=>t<=st);if(pre.length>1)ks.splice(0,ks.length,...ks.filter(t=>t>st||t===pre.at(-1)))}
+  const pts=ks.map(t=>{const x=m[t];if(st&&t<=st){const b0=depAt(st);return {...x,v:b0,b:b0,ax:0,cap:1}}return {...x,b:depAt(t)}});if(pts.length&&R.total>0)pts.push({...cur,now:1});
   for(let i=1;i<pts.length;i++){const a=pts[i-1],z=pts[i],db=(z.b??0)-(a.b??0),g=z.v-a.v-db,rel=(a.v+db)?g/(a.v+db):0;
     const lab=k==='m'?new Date(a.at+864e5).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:PZ}):`${new Date(a.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:PZ})} → ${new Date(z.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:PZ})}`;
     rows.push({lab:lab.charAt(0).toUpperCase()+lab.slice(1),g,rel,v:z.v,u0:a.u,u1:z.u,now:!!z.now,ax:a.ax||z.ax,t1:z.at,db})}
