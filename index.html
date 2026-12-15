@@ -287,7 +287,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.15.7</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.16.0</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -477,7 +477,7 @@ const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const BK='pfbtc_bk';
 const bkList=()=>{try{return JSON.parse(localStorage.getItem(BK)||'[]')}catch(e){return []}};
 function snapshot(why){try{const l=bkList();const d=new Date().toLocaleDateString('sv');if(why==='jour'&&l[0]?.d===d&&l[0]?.why==='jour')l.shift();l.unshift({d,at:Date.now(),why,s:JSON.stringify(S)});localStorage.setItem(BK,JSON.stringify(l.slice(0,16)))}catch(e){}}
-const save=()=>{try{navigator.vibrate?.(12)}catch(e){}normalize();S._at=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Impossible d’enregistrer sur cet appareil')}snapshot('jour');pushSoon();render()};
+const save=()=>{try{setTimeout(()=>backfill(true),1500)}catch(e){}try{navigator.vibrate?.(12)}catch(e){}normalize();S._at=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Impossible d’enregistrer sur cet appareil')}snapshot('jour');pushSoon();render()};
 const wList=()=>Object.values(S.wallets).sort((a,b)=>(a.ord??0)-(b.ord??0)||a.name.localeCompare(b.name));
 const wName=id=>S.wallets[id]?.name||'?';
 normalize();
@@ -613,12 +613,12 @@ let timer;function schedule(){clearInterval(timer);if(CFG.every>0)timer=setInter
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG.every>0&&Date.now()-lastRun>CFG.every*1000)refresh()});
 
 // ---------- registre par portefeuille (prix moyen pondéré) ----------
-function ledger(skipId){
+function ledger(skipId,until){
   const cash={},PW={},dep={},usd={},last={};let realized={};
   for(const w of wList()){cash[w.id]=0;PW[w.id]={};realized[w.id]=0;dep[w.id]=0;usd[w.id]=0;last[w.id]=0}
   const au=w=>{const a=cash[w]>1e-12?usd[w]/cash[w]:0;if(a>0)last[w]=a;return a||last[w]};
   const fix=w=>{if(cash[w]<1e-12)usd[w]=0};
-  const list=Object.values(S.trades).filter(t=>t.id!==skipId).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
+  const list=Object.values(S.trades).filter(t=>t.id!==skipId&&(!until||(t.date||'')<=until)).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
   const pos=(w,s)=>(PW[w]??={})[s]??={sym:s,qty:0,cost:0,realized:0,bought:0,n:0};
   for(const t of list){
     if(t.side==='xfer'){
@@ -1116,7 +1116,7 @@ function weekBounds(n){const now=Date.now(),q=pParts(now),dow=new Date(Date.UTC(
 function monthBounds(n){const q=pParts(Date.now());const out=[];for(let i=0;i<n;i++)out.push(pTs(q.Y,q.M-i,1,0));return out}
 function snapAt(ts,monthly){const now=Date.now();
   if(now>=ts&&now-ts<15*6e4){const R=view('all');if(R.total>0)return {v:+R.total.toFixed(8),b:+base().toFixed(8),u:btcUsd()}}
-  let best=null,bd=45*6e4;for(const p of intra()){const d=Math.abs(p.t-ts);if(d<bd&&p.v>0){bd=d;best=p}}
+  let best=null,bd=45*6e4;for(const p of intra().concat(bfPts())){const d=Math.abs(p.t-ts);if(d<bd&&p.v>0){bd=d;best=p}}
   if(best)return {v:best.v,b:best.b??base(),u:best.u};
   const k=pParts(monthly?ts-1:ts).key,h=S.hist?.[k];if(h&&h.t>0)return {v:h.t,b:h.b,u:h.u,ax:1};return null}
 function ensureBilans(){if(!Object.keys(S.trades||{}).length)return;S.bil??={w:{},m:{}};S.bil.w??={};S.bil.m??={};let fresh=null;
@@ -1135,6 +1135,47 @@ function drawBil(){const k=CFG.bil||'w';for(const b of $('bilseg').children)b.se
   $('bil').innerHTML=rows.length?`<div class="lst">${rows.slice(0,12).map(r=>`<div class="r2 bl"><span><b>${esc(r.lab)}</b><small class="amt">${r.now?'<span style="color:var(--or)">En cours</span> · ':''}${r.now?'Actuel':'Fin'} ${esc(fmtB(r.v,4))} BTC${r.u0&&r.u1?' · BTC '+esc(pct(r.u1/r.u0-1))+' en $':''}</small></span><span class="r2v"><b class="amt ${cls(r.g)}">${r.g>=0?'+':''}${esc(fmtB(r.g,6))} BTC</b><small class="${cls(r.g)}">${esc(pct(r.rel))}</small></span></div>`).join('')}</div>`:`<p class="nm">Le premier bilan ${k==='w'?'hebdomadaire sera arrêté dimanche à 14 h':'mensuel sera arrêté le 1er du mois prochain'}. Il faut que l’appli ait été ouverte au moins une fois autour de ce moment, ou dans la journée.</p>`}
 
 function intra(){try{return JSON.parse(localStorage.getItem('pfbtc_intra')||'[]')}catch(e){return []}}
+// ---------- courbe reconstruite à partir de l'historique des cours : la courbe se remplit même quand l'appli était fermée ----------
+const BF='pfbtc_bf';
+function bfPts(){try{return JSON.parse(localStorage.getItem(BF)||'{}').p||[]}catch(e){return []}}
+const bfC={};
+async function legSeries(s,bar,from){
+  const r=route(s),H=bar==='1h'?36e5:864e5,key=s+'|'+bar,c=bfC[key];
+  if(c&&c.from<=from&&Date.now()-c.at<(r.src==='td'?(bar==='1h'?36e5:864e5):bar==='1h'?10*6e4:6*36e5))return c.d;
+  let d=[];
+  try{
+    if(r.src==='bn'){const j=await (await fetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(r.k)}&interval=${bar}&startTime=${from}&limit=1000`)).json();if(Array.isArray(j))d=j.map(x=>[+x[0]+H,+x[4]])}
+    else if(r.src==='okx'){for(const k of [r.k,...(/-USDC$/.test(r.k)?[r.k.replace(/-USDC$/,'-USDT')]:[])]){let after='',out=[];
+      for(let i=0;i<8;i++){const j=await (await fetch(`https://www.okx.com/api/v5/market/history-candles?instId=${encodeURIComponent(k)}&bar=${bar==='1h'?'1H':'1Dutc'}&limit=100${after?'&after='+after:''}`)).json();const a=j?.data||[];if(!a.length)break;out.push(...a);after=a.at(-1)[0];if(+after<=from)break}
+      if(out.length){d=out.map(x=>[+x[0]+H,+x[4]]);break}}}
+    else if(r.src==='td'&&CFG.tdkey){const n=Math.min(5000,Math.ceil((Date.now()-from)/H)+2);const j=await (await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(r.k)}&interval=${bar==='1h'?'1h':'1day'}&outputsize=${n}&timezone=UTC&apikey=${encodeURIComponent(CFG.tdkey)}`)).json();
+      if(Array.isArray(j?.values))d=j.values.map(x=>[Date.parse(x.datetime.length>10?x.datetime.replace(' ','T')+'Z':x.datetime+'T00:00:00Z')+H,+x.close])}
+  }catch(e){}
+  d=d.filter(x=>x[1]>0&&isFinite(x[0])).sort((a,b)=>a[0]-b[0]);bfC[key]={at:Date.now(),from,d};return d}
+let bfBusy=false,bfAt=0;
+async function backfill(force){
+  if(bfBusy||document.hidden||!Object.keys(S.trades).length)return;if(!force&&Date.now()-bfAt<15*6e4)return;bfBusy=true;bfAt=Date.now();
+  try{
+    const now=Date.now(),H=36e5,D=864e5,st=startTs()||0;
+    const h0=Math.max(st,now-8*D),hFrom=Math.floor(h0/H)*H,d0=Math.max(st,now-400*D),dFrom=Math.floor(d0/D)*D;
+    const L=ledger(),F={};for(const t of L.list)if(t.sym&&t.sym!=='BTC'&&!F[t.sym]){try{F[t.sym]=parse(formulaOf(t.sym))}catch(e){}}
+    const legs=new Set(['BINANCE:BTCUSDT']);for(const e of Object.values(F))for(const l of syms(e))legs.add(l);
+    const ser={'1h':{},'1d':{}};
+    for(const l of legs){ser['1h'][l]=await legSeries(l,'1h',hFrom-H);if(dFrom<hFrom-D)ser['1d'][l]=await legSeries(l,'1d',dFrom-D)}
+    const at=(d,t)=>{if(!d?.length)return null;let lo=0,hi=d.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(d[m][0]<=t+1e3){r=m;lo=m+1}else hi=m-1}return r>=0&&t-d[r][0]<3*D?d[r][1]:null};
+    const lc={},ledAt=t=>{const k=pParts(t).key;return lc[k]??=ledger(null,k)};
+    const val=(t,kind)=>{const Lg=ledAt(t),sr=ser[kind];let v=0,dep=0;
+      for(const w in Lg.cash){v+=Lg.cash[w];dep+=Lg.dep[w]||0;for(const p of Object.values(Lg.PW[w]||{}))if(p.qty>0){let px=null;const e=F[p.sym];
+        if(e){try{px=evalE(e,l=>at(sr[l],t)??Q[l]?.v??null)}catch(er){}}if(!(px>0))px=pxOf(p.sym,p.qty?p.cost/p.qty:0).px;v+=p.qty*(px||0)}}
+      const u=at(sr['BINANCE:BTCUSDT'],t);return {t,v:+v.toFixed(8),u:u||undefined,b:+dep.toFixed(8),bf:1}};
+    const out=[];
+    for(let t=Math.ceil(dFrom/D)*D;t<hFrom;t+=D)if(t>st)out.push(val(t,'1d'));
+    for(let t=Math.ceil(h0/H)*H;t<=now;t+=H)if(t>st)out.push(val(t,'1h'));
+    localStorage.setItem(BF,JSON.stringify({at:now,p:out.filter(p=>p.v>0)}));
+    if(!$('v-home').hidden)drawLine();
+  }catch(e){}finally{bfBusy=false}}
+setTimeout(()=>backfill(true),4000);setInterval(()=>backfill(),5*6e4);
+
 
 // ---------- alertes ----------
 function notify(title,body){toast(title+' : '+body);try{if('Notification' in window&&Notification.permission==='granted'){navigator.serviceWorker?.getRegistration?.().then(r=>r?r.showNotification(title,{body}):new Notification(title,{body})).catch(()=>new Notification(title,{body}))}}catch(e){}}
@@ -1161,11 +1202,10 @@ function drawLine(){
   for(const b of $('per').children)b.setAttribute('aria-pressed',b.dataset.p===CFG.per);
   const R=view('all');const now=Date.now();let pts;
   const cs=candleStart(CFG.per);
-  if(CFG.per==='1d')pts=intra().filter(p=>p.t>=cs);
-  else{const td=today();
-    pts=Object.entries(S.hist||{}).filter(([d])=>d!==td).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u,b:x.b})).filter(p=>p.t>=cs).sort((a,b)=>a.t-b.t);
-    // points toutes les 5 min des 3 derniers jours : la courbe est plus détaillée
-    const it=intra().filter(p=>p.t>=cs);if(it.length){const c=it[0].t-6*36e5;pts=pts.filter(p=>p.t<c).concat(it)}}
+  {// points enregistrés (appli ouverte) + points reconstruits à partir de l'historique des cours (appli fermée)
+    const bf=bfPts(),it=intra(),td=today(),bfd=new Set(bf.map(p=>pParts(p.t).key));
+    const hs=CFG.per==='1d'?[]:Object.entries(S.hist||{}).filter(([d])=>d!==td&&!bfd.has(d)).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u,b:x.b}));
+    pts=hs.concat(bf,it).filter(p=>p.t>=cs).sort((a,b)=>a.t-b.t)}
   if(R.total>0)pts.push({t:now,v:R.total,u:btcUsd(),b:base()});
   // Période qui commence aujourd'hui (jour, ou lundi / 1er du mois) : départ = valeur à l'ouverture de la bougie du jour, exactement comme la variation affichée en haut
   {const ds=candleStart('1d'),bu=Q['BINANCE:BTCUSDT'];if(cs>=ds&&R.total>0&&isFinite(R.ch)&&bu?.o&&ds<now){pts=pts.filter(p=>p.t>ds);pts.unshift({t:ds,v:R.total-R.ch,u:bu.o,b:base()})}}
