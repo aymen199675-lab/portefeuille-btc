@@ -245,25 +245,24 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     <button class="bnew" id="bnew" data-a="gobil" hidden></button>
     <button class="bnew" id="cnew" data-a="gocot" hidden></button>
     <div class="set"><h2>Plus fortes variations du jour</h2><div id="mv1"></div></div>
-    <div class="set"><h2>Mes portefeuilles</h2><div id="hw"></div></div>
+    <div class="set" id="hwl"><div class="sh"><h2>Liste de suivi</h2><button class="btn" id="wtog" aria-expanded="false">+ Ajouter</button></div>
+      <div id="wform" hidden><p class="nm">Des actifs que tu surveilles sans les posséder, cotés en BTC.</p>
+        <div class="row"><div><label for="wsym">Actif</label><input id="wsym" list="syms" autocomplete="off" placeholder="SOL, AAPL, XAU…"></div><div><label for="wcat">Marché</label><select id="wcat"></select></div></div>
+        <div class="fbtn"><button class="btn pri" id="wadd">Suivre</button></div></div>
+      <div id="wl2"></div></div>
   </section>
   <section id="v-pos" hidden>
     <div class="wbar" id="wbar" aria-label="Portefeuilles"></div>
-    <div class="subbar"><div class="seg2" id="sub"><button data-a="sub" data-k="list">Positions</button><button data-a="sub" data-k="watch">Suivi</button></div>
-      <select id="sort" aria-label="Trier"><option value="value">Valeur</option><option value="ch">Variation du jour</option><option value="pl">Plus-value</option><option value="name">Nom</option></select><span id="pq"></span></div>
-    <div id="v-list"></div>
     <div class="set" id="pfpie">
       <h2>Répartition</h2>
       <div class="seg2" id="pmode"><button data-a="pie" data-m="asset">Par actif</button><button data-a="pie" data-m="cat">Par marché</button><button data-a="pie" data-m="wallet">Par portefeuille</button></div>
       <div class="donut"><svg id="dn" viewBox="0 0 120 120" role="img" aria-label="Répartition du portefeuille"></svg><div class="lg" id="dlg2"></div></div>
     </div>
+    <div class="subbar"><h2 style="margin:0;font-size:18px">Positions</h2><div id="sub" hidden></div><span style="flex:1"></span>
+      <select id="sort" aria-label="Trier"><option value="value">Valeur</option><option value="ch">Variation du jour</option><option value="pl">Plus-value</option><option value="name">Nom</option></select><span id="pq"></span></div>
+    <div id="v-list"></div>
     <div id="v-jour" hidden></div>
-    <div id="v-watch" hidden>
-      <div class="set"><h2>Ajouter à la liste de suivi</h2><p>Des actifs que tu surveilles sans les posséder.</p>
-        <div class="row"><div><label for="wsym">Actif</label><input id="wsym" list="syms" autocomplete="off" placeholder="SOL, AAPL, XAU…"></div><div><label for="wcat">Marché</label><select id="wcat"></select></div></div>
-        <div class="fbtn"><button class="btn pri" id="wadd">Suivre</button></div></div>
-      <div id="wl2"></div>
-    </div>
+    <div id="v-watch" hidden></div>
   </section>
   <section id="v-cot" hidden>
     <div class="pgh"><h2>Rapport COT</h2><p class="nm">Positionnement des grands investisseurs sur les marchés à terme, publié chaque semaine par la CFTC.</p></div>
@@ -288,7 +287,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.17.0</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.17.1</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -746,10 +745,10 @@ function renderHome(R){
   {const k=CFG.bilNew,r=k?bilRows(k).find(x=>!x.now):null;$('bnew').hidden=!r;if(r)$('bnew').innerHTML=`<span class="bdot"></span><span><b>Nouveau bilan ${k==='w'?'de la semaine':'du mois'}</b><small>${esc(r.lab)} · <span class="${cls(r.g)}">${r.g>=0?'+':''}${esc(fmtB(r.g,6))} BTC (${esc(pct(r.rel))})</span></small></span><span class="nm">Voir ›</span>`}
   cotBadge();
   $('mv1').innerHTML=movers();if(!$('v-ana').hidden)$('mv2').innerHTML=movers();
-  $('hw').innerHTML=wList().map(w=>{const x=view(w.id);const c=ch24(x.total,x.ch);return `<button class="r2" data-a="gow" data-w="${esc(w.id)}"><i class="lg0" style="background:#1d232b;color:var(--or)">${esc(w.name.slice(0,2).toUpperCase())}</i><span><b>${esc(w.name)}</b><small class="amt">${esc(fmtB(x.total,4))} BTC</small></span><span class="r2v"><b class="amt">${esc(fmtC(x.total))}</b><small class="${cls(c.d)}">${x.ch||RATE().s!=='BTC'?esc(pct(c.p)):''}</small></span></button>`}).join('');
   if(!$('v-home').hidden)drawLine()}
 function watchRow(sym){const L=livePx(formulaOf(sym));const c=L.v&&L.o?(L.v-L.o)/L.o:null;return `<button class="r2" data-a="det" data-s="${esc(sym)}">${logo(sym)}<span><b>${esc(S.assets[sym]?.name||sym)}</b><small>${esc(sym)}</small></span><span class="r2v"><b>${L.v?esc(fmtPx(L.v))+' BTC':'—'}</b><small class="${cls(c)}">${c!=null?esc(pct(c)):''}</small></span></button>`}
-function renderWatch(){const ws=Object.keys(S.watch||{});$('wl2').innerHTML=ws.length?`<div class="lst">${ws.map(watchRow).join('')}</div>`:'<p class="nm">Ta liste de suivi est vide.</p>'}
+function renderWatch(){const ws=Object.keys(S.watch||{});$('wl2').innerHTML=ws.length?`<div class="lst">${ws.map(watchRow).join('')}</div>`:'<p class="nm">Ta liste de suivi est vide. Touche « + Ajouter » pour suivre un coin, une action ou un métal.</p>'}
+$('wtog').onclick=()=>{const f=$('wform'),o=f.hidden;f.hidden=!o;$('wtog').setAttribute('aria-expanded',o);$('wtog').textContent=o?'Fermer':'+ Ajouter';if(o)$('wsym').focus()};
 $('wcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 $('wsym').addEventListener('change',()=>{const x=normSym($('wsym').value);if(S.assets[x])$('wcat').value=S.assets[x].cat||'Crypto';else if(STABLE[x])$('wcat').value='Stablecoin'});
 $('wadd').onclick=()=>{const x=normSym($('wsym').value);if(!x)return toast('Tape un actif');if(x!=='BTC'&&!S.assets[x])S.assets[x]={sym:x,cat:$('wcat').value,name:'',tv:tvDefault(x,$('wcat').value)};S.watch??={};S.watch[x]={sym:x,at:Date.now()};$('wsym').value='';save();refresh();toast(x+' ajouté au suivi')};
@@ -900,7 +899,7 @@ const TABS=['home','pos','ana','cot','set'];
 function show(t){CFG.tab=t;saveCfg();document.querySelector('header').classList.toggle('mini',t!=='home');document.querySelector('header').hidden=t==='cot'||t==='set';
   for(const k of TABS){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}
   $('add').hidden=!(t==='home'||t==='pos');if(t==='ana')requestAnimationFrame(()=>{$('mv2').innerHTML=movers();drawAna();drawBil()});if(t==='home')requestAnimationFrame(drawLine);if(t==='cot')cotInit();if(t==='set')drawBk();if(t==='pos')subShow(CFG.sub)}
-function subShow(k){if(k==='jour')k='list';CFG.sub=k;saveCfg();for(const b of $('sub').children)b.setAttribute('aria-pressed',b.dataset.k===k);$('v-list').hidden=k!=='list';$('v-jour').hidden=k!=='jour';$('v-watch').hidden=k!=='watch';$('sort').hidden=k!=='list';$('wbar').hidden=k==='watch';$('pq').hidden=k==='watch';$('pfpie').hidden=k!=='list';drawDonut()}
+function subShow(k){k='list';CFG.sub=k;saveCfg();for(const b of $('sub').children)b.setAttribute('aria-pressed',b.dataset.k===k);$('v-list').hidden=k!=='list';$('v-jour').hidden=k!=='jour';$('v-watch').hidden=k!=='watch';$('sort').hidden=k!=='list';$('wbar').hidden=k==='watch';$('pq').hidden=k==='watch';$('pfpie').hidden=k!=='list';drawDonut()}
 for(const k of TABS)$('t-'+k).onclick=()=>{if(k==='pos'&&!$('v-pos').hidden){jsym=null;render()}show(k)};
 $('sort').value=CFG.sort;$('sort').onchange=()=>{CFG.sort=$('sort').value;saveCfg();render()};
 $('cur').onclick=()=>{CFG.cur={BTC:'USD',USD:'EUR',EUR:'BTC'}[CFG.cur]||'BTC';saveCfg();render();if($('ddlg').open)detailTop();toast('Affichage en '+{BTC:'BTC',USD:'dollars',EUR:'euros'}[CFG.cur])};
@@ -1098,7 +1097,7 @@ document.addEventListener('click',e=>{
   else if(a==='per'){CFG.per=b.dataset.p;saveCfg();drawLine()}
   else if(a==='sub')subShow(b.dataset.k);
   else if(a==='gow'){CFG.view=b.dataset.w;saveCfg();render();show('pos');subShow('list')}
-  else if(a==='gowatch'){show('pos');subShow('watch')}
+  else if(a==='gowatch'){show('home');$('hwl').scrollIntoView({behavior:'smooth'})}
   else if(a==='watchit'){S.watch??={};S.watch[s]={sym:s,at:Date.now()};save();refresh();toast(s+' ajouté au suivi')}
   else if(a==='unwatch'){delete S.watch[s];save();toast(s+' retiré du suivi')}
   else if(a==='alertfor'){$('ddlg').close();show('ana');setTimeout(()=>{$('asym').value=s;aNow();$('apxv').focus()},50)}
