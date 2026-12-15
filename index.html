@@ -222,6 +222,8 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
 .ip{font-size:14px;margin:10px 0 0}.ical{border-left:2px solid var(--or);padding-left:12px;display:flex;flex-direction:column;gap:8px}.ical b{display:block;font-size:13px;color:var(--or)}.ical span{font-size:14px}
 .iab p{margin:0 0 10px;font-size:15px;line-height:1.6}#dabout:not(.open) .iab p:nth-child(n+2){display:none}#dabout:not(.open) .iab p:first-child{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .inw{display:flex;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}.inw>div{padding:12px 0;border-bottom:1px solid var(--line)}.inw>div:last-child{border-bottom:0}.inw time{display:block;font-size:12px;color:var(--or);font-weight:600}.inw b{display:block;margin:2px 0}.inw p{margin:0 0 4px;font-size:14px;color:var(--mute)}.inw a{font-size:13px;color:var(--or);text-decoration:none}.isrc{font-size:12px;margin-top:8px}
+body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span,#wlist .nm,.ikp .pv){filter:blur(7px);user-select:none}
+#wl2 .r2.drag{background:var(--card2,#1a1f26);outline:2px solid var(--or);border-radius:12px;position:relative;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.5)}#wl2 .r2{-webkit-touch-callout:none;user-select:none}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
@@ -296,7 +298,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.19.0</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.19.1</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -761,7 +763,21 @@ function renderHome(R){
   if(!$('v-ana').hidden)$('mv2').innerHTML=movers();
   if(!$('v-home').hidden)drawLine()}
 function watchRow(sym){const L=livePx(formulaOf(sym));const c=L.v&&L.o?(L.v-L.o)/L.o:null;return `<button class="r2" data-a="det" data-s="${esc(sym)}">${logo(sym)}<span><b>${esc(S.assets[sym]?.name||sym)}</b><small>${esc(sym)}</small></span><span class="r2v"><b>${L.v?esc(fmtPx(L.v))+' BTC':'—'}</b><small class="${cls(c)}">${c!=null?esc(pct(c)):''}</small></span></button>`}
-let wlEdit=false;
+let wlEdit=false,wlDrag=null;
+// Appui long (≈ 0,5 s) sur un actif de la liste de suivi puis glisser pour changer l'ordre
+(()=>{const box=$('wl2');let tm=null,st=null,noClick=false;
+  const rows=()=>[...box.querySelectorAll('.lst > .r2[data-s]')];
+  const cancel=()=>{clearTimeout(tm);tm=null;st=null};
+  box.addEventListener('pointerdown',e=>{const r=e.target.closest('.lst > .r2[data-s]');if(!r||wlEdit)return;st={x:e.clientX,y:e.clientY,r};
+    tm=setTimeout(()=>{if(!st)return;wlDrag=st.r;st.r.classList.add('drag');try{navigator.vibrate?.(25)}catch(x){}},450)});
+  const move=y=>{if(!wlDrag)return;const L=rows();for(const o of L){if(o===wlDrag)continue;const b=o.getBoundingClientRect(),m=b.top+b.height/2,i=L.indexOf(o),j=L.indexOf(wlDrag);
+    if(j<i&&y>m)o.after(wlDrag);else if(j>i&&y<m)o.before(wlDrag)}};
+  box.addEventListener('pointermove',e=>{if(st&&!wlDrag&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>8)cancel();if(wlDrag&&e.pointerType==='mouse')move(e.clientY)});
+  document.addEventListener('touchmove',e=>{if(wlDrag){e.preventDefault();move(e.touches[0].clientY)}},{passive:false});
+  const end=()=>{clearTimeout(tm);if(wlDrag){const l=wlCur();l.syms=rows().map(r=>r.dataset.s);wlDrag.classList.remove('drag');wlDrag=null;noClick=true;setTimeout(()=>{noClick=false},400);save();renderWatch()}st=null};
+  addEventListener('pointerup',end,true);addEventListener('pointercancel',()=>{if(!wlDrag)cancel()},true);addEventListener('touchend',end,true);
+  box.addEventListener('click',e=>{if(noClick){e.stopPropagation();e.preventDefault()}},true);
+  box.addEventListener('contextmenu',e=>{if(e.target.closest('.r2[data-s]'))e.preventDefault()})})();
 function wlSync(){S.wlists??={};if(!Object.keys(S.wlists).length)S.wlists.main={id:'main',name:'Ma liste',ord:0,syms:Object.keys(S.watch||{})};const u={};for(const l of Object.values(S.wlists)){l.syms=[...new Set(l.syms||[])];for(const x of l.syms)u[x]=S.watch?.[x]||{sym:x,at:Date.now()}}S.watch=u}
 const wlArr=()=>Object.values(S.wlists||{}).sort((a,b)=>(a.ord||0)-(b.ord||0));
 function wlCur(){wlSync();return S.wlists[CFG.wl]||wlArr()[0]}
@@ -769,10 +785,10 @@ function wlAdd(x){const l=wlCur();if(!l.syms.includes(x))l.syms.push(x);wlSync()
 function wlForm(m){const f=$('wlnf');f.hidden=false;f.dataset.m=m;$('wlname').value=m==='ren'?wlCur().name:'';$('wlnl').textContent=m==='ren'?'Nouveau nom de la liste':'Nom de la nouvelle liste';$('wlnok').textContent=m==='ren'?'Renommer':'Créer';$('wlname').focus()}
 $('wlncancel').onclick=()=>{$('wlnf').hidden=true};
 $('wlnok').onclick=()=>{const n=$('wlname').value.trim();if(!n)return toast('Donne un nom à la liste');if($('wlnf').dataset.m==='ren')wlCur().name=n;else{const id='l'+Date.now().toString(36);S.wlists[id]={id,name:n,ord:wlArr().length,syms:[]};CFG.wl=id;saveCfg()}$('wlnf').hidden=true;save();renderWatch()};
-function renderWatch(){const cur=wlCur(),ls=wlArr();
+function renderWatch(){if(wlDrag)return;const cur=wlCur(),ls=wlArr();
   $('wlc').innerHTML=ls.map(l=>`<button class="chip${l.id===cur.id?' on':''}" data-a="wl" data-w="${esc(l.id)}">${esc(l.name)} <small>${l.syms.length}</small></button>`).join('')+`<button class="chip" data-a="wlnew">+ Nouvelle liste</button>`;
   $('wlm').innerHTML=more('wlm',esc(cur.name),[['wlord',wlEdit?'Terminer le classement':'Changer l’ordre des actifs'],['wlren','Renommer cette liste'],['wldel','Supprimer cette liste']]);
-  const ws=cur.syms;if(wlEdit&&ws.length){$('wl2').innerHTML=`<div class="wlo"><span class="nm">Monte ou descends les actifs, puis touche « OK ».</span><button class="btn pri" data-a="wlord">OK</button></div><div class="lst">${ws.map((x,i)=>`<div class="r2 wle">${logo(x)}<span><b>${esc(S.assets[x]?.name||x)}</b><small>${esc(x)}</small></span><span class="wlb"><button class="btn" data-a="wlmv" data-s="${esc(x)}" data-d="-1" ${i?'':'disabled'} aria-label="Monter">▲</button><button class="btn" data-a="wlmv" data-s="${esc(x)}" data-d="1" ${i<ws.length-1?'':'disabled'} aria-label="Descendre">▼</button><button class="btn" data-a="wlrm" data-s="${esc(x)}" aria-label="Retirer">✕</button></span></div>`).join('')}</div>`;return}
+  const ws=cur.syms;if(wlEdit&&ws.length){$('wl2').innerHTML=`<div class="wlo"><span class="nm">Monte ou descends les actifs, puis touche « OK ». Astuce : tu peux aussi rester appuyé une demi-seconde sur un actif et le faire glisser.</span><button class="btn pri" data-a="wlord">OK</button></div><div class="lst">${ws.map((x,i)=>`<div class="r2 wle">${logo(x)}<span><b>${esc(S.assets[x]?.name||x)}</b><small>${esc(x)}</small></span><span class="wlb"><button class="btn" data-a="wlmv" data-s="${esc(x)}" data-d="-1" ${i?'':'disabled'} aria-label="Monter">▲</button><button class="btn" data-a="wlmv" data-s="${esc(x)}" data-d="1" ${i<ws.length-1?'':'disabled'} aria-label="Descendre">▼</button><button class="btn" data-a="wlrm" data-s="${esc(x)}" aria-label="Retirer">✕</button></span></div>`).join('')}</div>`;return}
   $('wl2').innerHTML=ws.length?`<div class="lst">${ws.map(watchRow).join('')}</div>`:'<p class="nm">Cette liste est vide. Touche « + Ajouter » pour suivre un coin, une action ou un métal.</p>'}
 $('wtog').onclick=()=>{const f=$('wform'),o=f.hidden;f.hidden=!o;$('wtog').setAttribute('aria-expanded',o);$('wtog').textContent=o?'Fermer':'+ Ajouter';if(o)$('wsym').focus()};
 $('wcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
