@@ -1,7 +1,7 @@
 name: Copie de la liste des actifs suivis
 on:
   schedule:
-    - cron: '41 5 * * *'
+    - cron: '41 4 * * *'
   workflow_dispatch:
 permissions:
   contents: write
