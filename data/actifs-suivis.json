@@ -1,0 +1,60 @@
+{
+  "maj": "2026-12-15T19:26:50.075Z",
+  "actifs": [
+    {
+      "sym": "BNB",
+      "cat": "Crypto",
+      "nom": ""
+    },
+    {
+      "sym": "BTC",
+      "cat": "Crypto",
+      "nom": ""
+    },
+    {
+      "sym": "DOGE",
+      "cat": "Crypto",
+      "nom": ""
+    },
+    {
+      "sym": "ETH",
+      "cat": "Crypto",
+      "nom": ""
+    },
+    {
+      "sym": "HYPE",
+      "cat": "Crypto",
+      "nom": ""
+    },
+    {
+      "sym": "LINK",
+      "cat": "Crypto",
+      "nom": ""
+    },
+    {
+      "sym": "SOL",
+      "cat": "Crypto",
+      "nom": ""
+    },
+    {
+      "sym": "USDC",
+      "cat": "Crypto",
+      "nom": ""
+    },
+    {
+      "sym": "XCOIN",
+      "cat": "Action tokenisée",
+      "nom": ""
+    },
+    {
+      "sym": "XCRCL",
+      "cat": "Action tokenisée",
+      "nom": ""
+    },
+    {
+      "sym": "XNVDA",
+      "cat": "Action tokenisée",
+      "nom": ""
+    }
+  ]
+}
