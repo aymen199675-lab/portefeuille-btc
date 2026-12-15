@@ -222,10 +222,10 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
   <div class="pm" id="pm"></div>
   <div class="kpis">
     <div>BTC<b class="amt" id="cash">—</b></div>
-    <div>Cash<b class="amt" id="fcash">—</b></div>
+    <div>Cash<b class="amt" id="fcash">—</b><span class="amt kg" id="fgain"></span></div>
     <button id="kpos" aria-expanded="false">Positions ›<b class="amt" id="ival">—</b><span class="amt kg" id="igain"></span></button>
   </div>
-  <div class="kdet" id="kdet" hidden><span>Investi <b class="amt" id="inv">—</b></span><span>Gain latent <b class="amt" id="ilat">—</b></span><span>Gains réalisés <b class="amt" id="real">—</b></span></div>
+  <div class="kdet" id="kdet" hidden><span>Investi <b class="amt" id="inv">—</b></span><span>Gain latent <b class="amt" id="ilat">—</b></span><span>Gains réalisés <b class="amt" id="real">—</b></span><span>Cash vs BTC <b class="amt" id="flat">—</b></span></div>
 </div></header>
 <nav><div class="wrap" role="tablist">
   <button role="tab" id="t-home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Accueil</span></button>
@@ -287,7 +287,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.16.0</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.16.1</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -620,6 +620,8 @@ function ledger(skipId,until){
   const fix=w=>{if(cash[w]<1e-12)usd[w]=0};
   const list=Object.values(S.trades).filter(t=>t.id!==skipId&&(!until||(t.date||'')<=until)).sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts));
   const pos=(w,s)=>(PW[w]??={})[s]??={sym:s,qty:0,cost:0,realized:0,bought:0,n:0};
+  // Cash (stablecoins, devises) présent au début du suivi : valorisé au cours du BTC à l'heure exacte du début
+  const sd=(S.settings.start||'').slice(0,10),cr=S.settings.cashRef||{};const fb=t=>sd&&t.date<=sd&&cr[t.sym]>0&&isFiat(t.sym)?t.qty*cr[t.sym]:t.btc;
   for(const t of list){
     if(t.side==='xfer'){
       if(t.sym==='BTC'){const u=t.qty*au(t.from);usd[t.from]-=u;usd[t.to]+=u;cash[t.from]-=t.qty;cash[t.to]+=t.qty;fix(t.from);continue}
@@ -629,10 +631,10 @@ function ledger(skipId,until){
     if(t.sym==='BTC'&&t.side==='gain'){p.n--;cash[t.w]+=t.qty;realized[t.w]+=t.qty}
     else if(t.sym==='BTC'&&t.side==='loss'){p.n--;usd[t.w]-=t.qty*au(t.w);cash[t.w]-=t.qty;realized[t.w]-=t.qty;fix(t.w)}
     else if(t.sym==='BTC'){p.n--;if(t.side==='wd'){usd[t.w]-=t.qty*au(t.w);cash[t.w]-=t.qty;dep[t.w]-=t.qty;fix(t.w)}else{usd[t.w]+=t.qty*(t.usd>0?t.usd:au(t.w));cash[t.w]+=t.qty;dep[t.w]+=t.qty}}
-    else if(t.side==='dep'){p.qty+=t.qty;p.cost+=t.btc;p.bought+=t.btc;dep[t.w]+=t.btc}
-    else if(t.side==='buy'){usd[t.w]-=t.btc*au(t.w);cash[t.w]-=t.btc;fix(t.w);p.qty+=t.qty;p.cost+=t.btc;p.bought+=t.btc}
+    else if(t.side==='dep'){const c=fb(t);p.qty+=t.qty;p.cost+=c;p.bought+=c;dep[t.w]+=c}
+    else if(t.side==='buy'){const c=fb(t);usd[t.w]-=t.btc*au(t.w);cash[t.w]-=t.btc;fix(t.w);p.qty+=t.qty;p.cost+=c;p.bought+=c;if(c!==t.btc){dep[t.w]+=c-t.btc}}
     else{// Vente : au prix moyen (gain réalisé tout de suite), ou « remettre dans le capital » : on récupère d'abord l'investissement, le gain continue de courir
-      const q=Math.min(t.qty,p.qty);let c=t.cap?Math.min(t.btc,p.cost):(p.qty>0?p.cost/p.qty*q:0);p.qty-=q;p.cost-=c;if(p.qty<1e-12){c+=p.cost;p.qty=0;p.cost=0}const r=isFiat(t.sym)?0:t.btc-c;p.realized+=r;realized[t.w]+=r;usd[t.w]+=t.btc*(t.btcbuy&&t.usd>0?t.usd:au(t.w));cash[t.w]+=t.btc;t._pl=r}}
+      const q=Math.min(t.qty,p.qty);let c=t.cap?Math.min(t.btc,p.cost):(p.qty>0?p.cost/p.qty*q:0);p.qty-=q;p.cost-=c;if(p.qty<1e-12){c+=p.cost;p.qty=0;p.cost=0}const r=t.btc-c;p.realized+=r;realized[t.w]+=r;usd[t.w]+=t.btc*(t.btcbuy&&t.usd>0?t.usd:au(t.w));cash[t.w]+=t.btc;t._pl=r}}
   return {cash,PW,realized,dep,usd,list}}
 function pxOf(sym,avg){
   const a=S.assets[sym]||{};const f=formulaOf(sym);const L=livePx(f);
@@ -662,7 +664,7 @@ function render(){
   {const inv=S.settings.invEur;const all=view('all').total;const fx=Q['BINANCE:EURUSDT']?.v,bu=btcUsd();const invU=fx?inv*fx:null;const avg=invU&&all>0?invU/all:null;
    $('pm').hidden=!(inv>0);if(inv>0)$('pm').innerHTML=`<span>Prix moyen <b class="amt">${avg?esc(fmtU(avg)):'—'}</b></span>${bu&&avg?`<span>·</span><span class="${cls(bu-avg)}">${esc(pct((bu-avg)/avg))} vs cours</span>`:''}`}
   $('cash').textContent=fmtC4(R.cash);
-  {const iv=R.inv-R.fcost,vv=R.val-R.fval,g=vv-iv;$('inv').textContent=fmtC(iv);$('ival').textContent=fmtC4(vv);$('igain').className='amt kg '+cls(g);$('igain').textContent=iv>0?pct(g/iv):'';$('ilat').className='amt '+cls(g);$('ilat').textContent=fmtC(g,1)}$('fcash').textContent=fmtC4(R.fval);
+  {const iv=R.inv-R.fcost,vv=R.val-R.fval,g=vv-iv;$('inv').textContent=fmtC(iv);$('ival').textContent=fmtC4(vv);$('igain').className='amt kg '+cls(g);$('igain').textContent=iv>0?pct(g/iv):'';$('ilat').className='amt '+cls(g);$('ilat').textContent=fmtC(g,1)}$('fcash').textContent=fmtC4(R.fval);{const fg=R.fval-R.fcost;$('fgain').className='amt kg '+cls(fg);$('fgain').textContent=R.fcost>0?pct(fg/R.fcost):'';$('flat').className='amt '+cls(fg);$('flat').textContent=fmtC(fg,1)}
   $('real').textContent=fmtC(R.realized,1);
   const open=Object.values(R.P).filter(p=>p.qty>0).sort((a,b)=>b.value-a.value);
   $('syms').innerHTML=Object.keys(S.assets).map(s=>`<option value="${esc(s)}">`).join('');
@@ -1152,6 +1154,16 @@ async function legSeries(s,bar,from){
       if(Array.isArray(j?.values))d=j.values.map(x=>[Date.parse(x.datetime.length>10?x.datetime.replace(' ','T')+'Z':x.datetime+'T00:00:00Z')+H,+x.close])}
   }catch(e){}
   d=d.filter(x=>x[1]>0&&isFinite(x[0])).sort((a,b)=>a[0]-b[0]);bfC[key]={at:Date.now(),from,d};return d}
+async function ensureCashRef(){try{
+  const st=startTs(),sd=(S.settings.start||'').slice(0,10);if(!st||st>Date.now())return;S.settings.cashRef??={};const cr=S.settings.cashRef;
+  if(cr._st!==S.settings.start){for(const k in cr)delete cr[k];cr._st=S.settings.start}
+  const need=[...new Set(Object.values(S.trades).filter(t=>t.sym&&t.sym!=='BTC'&&isFiat(t.sym)&&t.date<=sd&&(t.side==='dep'||t.side==='buy')).map(t=>t.sym))].filter(x=>!(cr[x]>0));if(!need.length)return;
+  const H=36e5,from=Math.floor(st/H)*H-3*H;let ch=0;
+  for(const sym of need){let e;try{e=parse(formulaOf(sym))}catch(x){continue}const sr={};for(const l of syms(e))sr[l]=await legSeries(l,'1h',from);
+    const at=d=>{let r=null;for(const x of d||[])if(x[0]<=st+1e3)r=x[1];return r};
+    try{const v=evalE(e,l=>at(sr[l])),lv=livePx(formulaOf(sym)).v;if(v>0&&(!lv||(v/lv>0.5&&v/lv<2))){cr[sym]=v;ch=1}}catch(x){}}
+  if(ch){save();render();backfill(true)}}catch(e){}}
+setTimeout(ensureCashRef,3000);
 let bfBusy=false,bfAt=0;
 async function backfill(force){
   if(bfBusy||document.hidden||!Object.keys(S.trades).length)return;if(!force&&Date.now()-bfAt<15*6e4)return;bfBusy=true;bfAt=Date.now();
