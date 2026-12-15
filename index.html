@@ -214,6 +214,8 @@ dialog.msheet{margin:auto auto 0;width:min(520px,100%);max-width:100%;border-rad
 body.locked>*:not(#lock):not(script){visibility:hidden}
 .bnew{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(90deg,rgba(247,147,26,.14),var(--card));border:1px solid rgba(247,147,26,.4);border-radius:14px;padding:14px;color:var(--ink);font:inherit;margin:12px 0;cursor:pointer}.bnew[hidden]{display:none}.bnew>span:nth-child(2){flex:1;display:flex;flex-direction:column}.bnew small{color:var(--mute);font-size:13px;margin-top:2px}.bdot{width:9px;height:9px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(247,147,26,.2);flex:none}
 .lg0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;transition:opacity .2s}.lg0.lgi>span,.lg0.lgi>:not(img){visibility:hidden}.lg0.lgi{color:transparent}
+.sgw{position:relative}.sug{position:absolute;left:0;width:min(86vw,440px);top:100%;z-index:30;background:var(--card2,#1a1f26);border:1px solid var(--line);border-radius:12px;max-height:300px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:2px 10px;margin-top:4px}.sug .r2{padding:8px 2px}.sug .lg0{width:32px;height:32px}
+.tvi{display:flex;gap:4px;overflow-x:auto;margin:14px 0 -6px;scrollbar-width:none}.tvi::-webkit-scrollbar{display:none}.tvi button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600}.tvi button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#111}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
@@ -245,9 +247,11 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     <button class="bnew" id="bnew" data-a="gobil" hidden></button>
     <button class="bnew" id="cnew" data-a="gocot" hidden></button>
     <div class="set"><h2>Plus fortes variations du jour</h2><div id="mv1"></div></div>
-    <div class="set" id="hwl"><div class="sh"><h2>Liste de suivi</h2><button class="btn" id="wtog" aria-expanded="false">+ Ajouter</button></div>
-      <div id="wform" hidden><p class="nm">Des actifs que tu surveilles sans les posséder, cotés en BTC.</p>
-        <div class="row"><div><label for="wsym">Actif</label><input id="wsym" list="syms" autocomplete="off" placeholder="SOL, AAPL, XAU…"></div><div><label for="wcat">Marché</label><select id="wcat"></select></div></div>
+    <div class="set" id="hwl"><div class="sh"><h2>Listes de suivi</h2><span class="tb"><span id="wlm"></span><button class="btn" id="wtog" aria-expanded="false">+ Ajouter</button></span></div>
+      <div class="dwc" id="wlc" style="margin-top:10px"></div>
+      <div id="wlnf" hidden><div class="row"><div><label for="wlname" id="wlnl">Nom de la liste</label><input id="wlname" autocomplete="off" placeholder="Altcoins, Actions US…"></div></div><div class="fbtn"><button class="btn" id="wlncancel">Annuler</button><button class="btn pri" id="wlnok">Créer</button></div></div>
+      <div id="wform" hidden><p class="nm">Des actifs que tu surveilles sans les posséder, cotés en BTC. Tape au moins 3 lettres pour voir des propositions.</p>
+        <div class="row"><div class="sgw"><label for="wsym">Actif</label><input id="wsym" autocomplete="off" placeholder="SOL, AAPL, XAU…"><div class="sug" id="wsug" hidden></div></div><div><label for="wcat">Marché</label><select id="wcat"></select></div></div>
         <div class="fbtn"><button class="btn pri" id="wadd">Suivre</button></div></div>
       <div id="wl2"></div></div>
   </section>
@@ -287,7 +291,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.17.2</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.18.0</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -361,7 +365,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
   <p class="hint" id="sdhint" hidden>Ajoute des BTC ou un actif que tu possèdes, à n’importe quel moment. Pour ajouter des BTC, tape simplement BTC comme actif. La valeur ajoutée compte dans ton capital investi, pour que la performance reste juste.</p>
   <label for="fw">Portefeuille</label><select id="fw"></select>
   <div class="row">
-    <div><label for="fsym">Actif</label><input id="fsym" list="syms" autocomplete="off" placeholder="ETH, AAPL, XAU…" required></div>
+    <div><label for="fsym">Actif</label><div class="sgw"><input id="fsym" autocomplete="off" placeholder="ETH, AAPL, XAU…" required><div class="sug" id="fsug" hidden></div></div></div>
     <div><label for="fcat">Marché</label><select id="fcat"></select></div>
   </div>
   <label for="fname">Nom <small>(facultatif)</small></label><input id="fname" placeholder="Ethereum, Apple, Or…">
@@ -433,6 +437,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
 <dialog id="ddlg" class="det"><div class="in">
   <div class="dbar"><button class="btn" id="dclose">Fermer</button></div>
   <div id="dtop"></div>
+  <div class="tvi" id="tvi"></div>
   <div id="dtv"></div>
   <div id="dord"></div>
 </div></dialog>
@@ -459,6 +464,7 @@ const LS='pfbtc_v1',LSC='pfbtc_cfg';
 let S={settings:{startBtc:null,startWallet:'main'},wallets:{main:{id:'main',name:'Principal',ord:0}},trades:{},assets:{},hist:{},alerts:{},watch:{},_at:0};
 let CFG={tdkey:'',every:1,view:'all',pie:'asset',ghtok:'',gist:'',cur:'BTC',priv:false,per:'1m',sub:'list',sort:'value',tab:'home',cot:'BTC',bil:'w'};
 function normalize(){
+  wlSync();
   if(!S.wallets||!Object.keys(S.wallets).length)S.wallets={main:{id:'main',name:'Principal',ord:0}};
   const first=wList()[0].id;
   for(const t of Object.values(S.trades)){if(t.side==='xfer'){if(!S.wallets[t.from])t.from=first;if(!S.wallets[t.to])t.to=first}else if(!t.w||!S.wallets[t.w])t.w=first}
@@ -747,11 +753,21 @@ function renderHome(R){
   $('mv1').innerHTML=movers();if(!$('v-ana').hidden)$('mv2').innerHTML=movers();
   if(!$('v-home').hidden)drawLine()}
 function watchRow(sym){const L=livePx(formulaOf(sym));const c=L.v&&L.o?(L.v-L.o)/L.o:null;return `<button class="r2" data-a="det" data-s="${esc(sym)}">${logo(sym)}<span><b>${esc(S.assets[sym]?.name||sym)}</b><small>${esc(sym)}</small></span><span class="r2v"><b>${L.v?esc(fmtPx(L.v))+' BTC':'—'}</b><small class="${cls(c)}">${c!=null?esc(pct(c)):''}</small></span></button>`}
-function renderWatch(){const ws=Object.keys(S.watch||{});$('wl2').innerHTML=ws.length?`<div class="lst">${ws.map(watchRow).join('')}</div>`:'<p class="nm">Ta liste de suivi est vide. Touche « + Ajouter » pour suivre un coin, une action ou un métal.</p>'}
+function wlSync(){S.wlists??={};if(!Object.keys(S.wlists).length)S.wlists.main={id:'main',name:'Ma liste',ord:0,syms:Object.keys(S.watch||{})};const u={};for(const l of Object.values(S.wlists)){l.syms=[...new Set(l.syms||[])];for(const x of l.syms)u[x]=S.watch?.[x]||{sym:x,at:Date.now()}}S.watch=u}
+const wlArr=()=>Object.values(S.wlists||{}).sort((a,b)=>(a.ord||0)-(b.ord||0));
+function wlCur(){wlSync();return S.wlists[CFG.wl]||wlArr()[0]}
+function wlAdd(x){const l=wlCur();if(!l.syms.includes(x))l.syms.push(x);wlSync()}
+function wlForm(m){const f=$('wlnf');f.hidden=false;f.dataset.m=m;$('wlname').value=m==='ren'?wlCur().name:'';$('wlnl').textContent=m==='ren'?'Nouveau nom de la liste':'Nom de la nouvelle liste';$('wlnok').textContent=m==='ren'?'Renommer':'Créer';$('wlname').focus()}
+$('wlncancel').onclick=()=>{$('wlnf').hidden=true};
+$('wlnok').onclick=()=>{const n=$('wlname').value.trim();if(!n)return toast('Donne un nom à la liste');if($('wlnf').dataset.m==='ren')wlCur().name=n;else{const id='l'+Date.now().toString(36);S.wlists[id]={id,name:n,ord:wlArr().length,syms:[]};CFG.wl=id;saveCfg()}$('wlnf').hidden=true;save();renderWatch()};
+function renderWatch(){const cur=wlCur(),ls=wlArr();
+  $('wlc').innerHTML=ls.map(l=>`<button class="chip${l.id===cur.id?' on':''}" data-a="wl" data-w="${esc(l.id)}">${esc(l.name)} <small>${l.syms.length}</small></button>`).join('')+`<button class="chip" data-a="wlnew">+ Nouvelle liste</button>`;
+  $('wlm').innerHTML=more('wlm',esc(cur.name),[['wlren','Renommer cette liste'],['wldel','Supprimer cette liste']]);
+  const ws=cur.syms;$('wl2').innerHTML=ws.length?`<div class="lst">${ws.map(watchRow).join('')}</div>`:'<p class="nm">Cette liste est vide. Touche « + Ajouter » pour suivre un coin, une action ou un métal.</p>'}
 $('wtog').onclick=()=>{const f=$('wform'),o=f.hidden;f.hidden=!o;$('wtog').setAttribute('aria-expanded',o);$('wtog').textContent=o?'Fermer':'+ Ajouter';if(o)$('wsym').focus()};
 $('wcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 $('wsym').addEventListener('change',()=>{const x=normSym($('wsym').value);if(S.assets[x])$('wcat').value=S.assets[x].cat||'Crypto';else if(STABLE[x])$('wcat').value='Stablecoin'});
-$('wadd').onclick=()=>{const x=normSym($('wsym').value);if(!x)return toast('Tape un actif');if(x!=='BTC'&&!S.assets[x])S.assets[x]={sym:x,cat:$('wcat').value,name:'',tv:tvDefault(x,$('wcat').value)};S.watch??={};S.watch[x]={sym:x,at:Date.now()};$('wsym').value='';save();refresh();toast(x+' ajouté au suivi')};
+$('wadd').onclick=()=>{const x=normSym($('wsym').value);if(!x)return toast('Tape un actif');if(x!=='BTC'&&!S.assets[x])S.assets[x]={sym:x,cat:$('wcat').value,name:'',tv:tvDefault(x,$('wcat').value)};wlAdd(x);$('wsym').value='';$('wsug').hidden=true;save();refresh();toast(x+' ajouté à « '+wlCur().name+' »')};
 
 // ---------- détail d'un actif ----------
 let dSym=null;
@@ -786,7 +802,11 @@ function detailTop(){
 const TV10={overrides:{'mainSeriesProperties.minTick':'10000000000,1,false'}};
 async function openDetail(sym){
   dSym=sym;dW=CFG.view&&CFG.view!=='all'&&S.wallets[CFG.view]?CFG.view:'all';detailTop();$('dtv').innerHTML='';$('ddlg').showModal();$('ddlg').scrollTop=0;
-  try{await loadTv();new TradingView.widget({container_id:'dtv',symbol:sym==='BTC'?'BINANCE:BTCUSDT':formulaOf(sym),interval:'D',autosize:true,timezone:'Etc/UTC',theme:'dark',style:'3',locale:'fr',hide_top_toolbar:true,hide_legend:false,allow_symbol_change:false,backgroundColor:'#0e1013',...(sym==='BTC'?{}:TV10)})}
+  tviBar();await dChart();}
+const TVI=[['60','1H'],['240','4H'],['720','12H'],['D','1J'],['W','7J'],['2W','14J'],['M','1M'],['3M','3M'],['6M','6M'],['12M','1AN']];
+function tviBar(){const c=CFG.tvi||'D';$('tvi').innerHTML=TVI.map(([k,l])=>`<button data-a="tvi" data-k="${k}" aria-pressed="${k===c}">${l}</button>`).join('')}
+async function dChart(){const sym=dSym;$('dtv').innerHTML='';
+  try{await loadTv();new TradingView.widget({container_id:'dtv',symbol:sym==='BTC'?'BINANCE:BTCUSDT':formulaOf(sym),interval:CFG.tvi||'D',autosize:true,timezone:'Etc/UTC',theme:'dark',style:'1',locale:'fr',hide_top_toolbar:true,hide_legend:false,allow_symbol_change:false,backgroundColor:'#0e1013',...(sym==='BTC'?{}:TV10)})}
   catch(e){$('dtv').innerHTML='<p class="nm" style="padding:14px">Graphique TradingView indisponible.</p>'}}
 $('dclose').onclick=()=>{$('ddlg').close();$('dtv').innerHTML=''};
 
@@ -925,7 +945,28 @@ function setSide(s){side=s;$('sb').setAttribute('aria-pressed',s==='buy');$('ss'
 $('sb').onclick=()=>setSide('buy');$('ss').onclick=()=>setSide('sell');$('sd').onclick=()=>setSide('dep');
 const fDef=()=>{const s=normSym($('fsym').value);return s?tvDefault(s,$('fcat').value):''};
 function fillAsset(){const s=normSym($('fsym').value);const a=S.assets[s];if(!a&&STABLE[s])$('fcat').value=['USD','EUR','GBP','CHF','JPY','CAD','AUD','NZD'].includes(s)?'Forex':'Stablecoin';if(!a&&/^X[A-Z]{3,6}$/.test(s)&&!['XRP','XLM','XMR','XTZ','XEC','XDC','XAI','XVS','XEM','XCN','XVG','XYO','XAUT','XCH'].includes(s))$('fcat').value='Action tokenisée';if(a){$('fcat').value=a.cat||'Crypto';if(!$('fname').value)$('fname').value=a.name||'';$('ftv').value=a.tv||''}$('ftv').placeholder=fDef()||'BINANCE:ETHBTC';hint();preview('ftv','fpx',fDef)}
-$('fsym').addEventListener('change',fillAsset);$('fcat').addEventListener('change',fillAsset);
+$('fsym').addEventListener('change',fillAsset);
+// ---------- propositions d'actifs (à partir de 3 lettres) ----------
+let okInst=null,sugT=null;
+async function okxBases(){if(okInst)return okInst;okInst=[];try{const j=await (await fetch('https://www.okx.com/api/v5/public/instruments?instType=SPOT')).json();okInst=[...new Set((j?.data||[]).filter(x=>/^(USDT|USDC)$/.test(x.quoteCcy)).map(x=>x.baseCcy))]}catch(e){}return okInst}
+const KNOWN={XAU:['Or','Métal'],XAG:['Argent','Métal'],XPT:['Platine','Métal'],XPD:['Palladium','Métal'],EUR:['Euro','Forex'],USD:['Dollar américain','Forex'],GBP:['Livre sterling','Forex'],CHF:['Franc suisse','Forex'],JPY:['Yen','Forex'],SPX:['S&P 500','Indice'],NDX:['Nasdaq 100','Indice'],DJI:['Dow Jones','Indice']};
+async function suggest(q){q=q.trim().toUpperCase();if(q.length<3)return [];const out=new Map(),add=(sym,name,cat,src)=>{if(!out.has(sym))out.set(sym,{sym,name,cat,src})};
+  for(const [k,a] of Object.entries(S.assets||{}))if(k.includes(q)||(a.name||'').toUpperCase().includes(q))add(k,a.name||'',a.cat||'Crypto','');
+  for(const [k,v] of Object.entries(KNOWN))if(k.includes(q)||v[0].toUpperCase().includes(q))add(k,v[0],v[1],'');
+  for(const k of Object.keys(STABLE))if(k.includes(q))add(k,'',['USD','EUR','GBP','CHF','JPY','CAD','AUD','NZD'].includes(k)?'Forex':'Stablecoin','');
+  if(bnSet)for(const x of bnSet)if(x.endsWith('USDT')){const b=x.slice(0,-4);if(b.startsWith(q))add(b,'','Crypto','Binance')}
+  for(const b of await okxBases())if(b.startsWith(q)||('X'+q)===b.slice(0,q.length+1)){const tok=/^X[A-Z]{3,6}$/.test(b)&&!(bnSet&&bnSet.has(b+'USDT'));add(b,tok?'Action tokenisée '+b.slice(1):'',tok?'Action tokenisée':'Crypto','OKX')}
+  try{const j=await (await fetch('https://api.twelvedata.com/symbol_search?outputsize=12&symbol='+encodeURIComponent(q)+(CFG.tdkey?'&apikey='+encodeURIComponent(CFG.tdkey):''))).json();
+    for(const x of j?.data||[]){if(!/^(NASDAQ|NYSE|AMEX|NYSE ARCA|BATS|CBOE|Euronext|XETR|LSE)$/i.test(x.exchange||''))continue;const t=x.instrument_type||'';add(x.symbol,x.instance_name||x.instrument_name||'',/ETF/i.test(t)?'ETF':/Index/i.test(t)?'Indice':'Action',x.exchange)}}catch(e){}
+  const arr=[...out.values()];arr.sort((a,b)=>(a.sym===q?-1:0)-(b.sym===q?-1:0)||(a.sym.startsWith(q)?0:1)-(b.sym.startsWith(q)?0:1)||a.sym.length-b.sym.length);return arr.slice(0,10)}
+function attachSug(inp,box,cat,after){
+  inp.addEventListener('input',()=>{clearTimeout(sugT);const q=inp.value;if(q.trim().length<3){box.hidden=true;return}
+    sugT=setTimeout(async()=>{const l=await suggest(q);if(inp.value!==q)return;box.innerHTML=l.length?l.map(x=>`<button type="button" class="r2" data-sym="${esc(x.sym)}" data-cat="${esc(x.cat)}" data-nm="${esc(x.name)}">${logo(x.sym)}<span><b>${esc(x.sym)}</b><small>${esc([x.name,x.cat,x.src].filter(Boolean).join(' · '))}</small></span><span></span></button>`).join(''):'<p class="nm" style="padding:8px 12px;margin:0">Aucune proposition. Tu peux quand même valider ce que tu as tapé.</p>';box.hidden=false},250)});
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-sym]');if(!b)return;e.preventDefault();e.stopPropagation();inp.value=b.dataset.sym;if(CATS.includes(b.dataset.cat))cat.value=b.dataset.cat;box.hidden=true;
+    const sy=b.dataset.sym;if(b.dataset.nm&&!S.assets[sy]&&b.dataset.cat!=='Crypto')inp.dataset.nm=b.dataset.nm;after?.()});
+  inp.addEventListener('blur',()=>setTimeout(()=>{box.hidden=true},200))}
+attachSug($('wsym'),$('wsug'),$('wcat'));attachSug($('fsym'),$('fsug'),$('fcat'),()=>fillAsset());
+$('fcat').addEventListener('change',fillAsset);
 $('ftv').addEventListener('input',()=>preview('ftv','fpx',fDef));
 function hint(){
   const q=num($('fqty').value),b=num($('fbtc').value),s=normSym($('fsym').value),w=$('fw').value;const L=ledger(editId);
@@ -1098,8 +1139,14 @@ document.addEventListener('click',e=>{
   else if(a==='sub')subShow(b.dataset.k);
   else if(a==='gow'){CFG.view=b.dataset.w;saveCfg();render();show('pos');subShow('list')}
   else if(a==='gowatch'){show('home');$('hwl').scrollIntoView({behavior:'smooth'})}
-  else if(a==='watchit'){S.watch??={};S.watch[s]={sym:s,at:Date.now()};save();refresh();toast(s+' ajouté au suivi')}
-  else if(a==='unwatch'){delete S.watch[s];save();toast(s+' retiré du suivi')}
+  else if(a==='watchit'){wlAdd(s);save();refresh();toast(s+' ajouté à « '+wlCur().name+' »')}
+  else if(a==='tvi'){CFG.tvi=b.dataset.k;saveCfg();tviBar();dChart()}
+  else if(a==='wl'){CFG.wl=b.dataset.w;saveCfg();renderWatch()}
+  else if(a==='wlnew'){wlForm('new')}
+  else if(a==='wlren'){wlForm('ren')}
+  else if(a==='wldel'){const l=wlCur();if(Object.keys(S.wlists).length<2)return toast('Garde au moins une liste');confirmBox('Supprimer la liste « '+l.name+' » ?','Les actifs de cette liste ne seront plus suivis (sauf s’ils sont dans une autre liste).',()=>{delete S.wlists[l.id];CFG.wl='';saveCfg();save();renderWatch()})}
+  else if(a==='wlrm'){const l=wlCur();l.syms=(l.syms||[]).filter(x=>x!==s);save();renderWatch();toast(s+' retiré de « '+l.name+' »')}
+  else if(a==='unwatch'){for(const l of Object.values(S.wlists||{}))l.syms=(l.syms||[]).filter(x=>x!==s);save();toast(s+' retiré du suivi')}
   else if(a==='alertfor'){$('ddlg').close();show('ana');setTimeout(()=>{$('asym').value=s;aNow();$('apxv').focus()},50)}
   else if(a==='jall'){jsym=null;render()}
   else if(a==='view'){CFG.view=b.dataset.w;saveCfg();render()}
