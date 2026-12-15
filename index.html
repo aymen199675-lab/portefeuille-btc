@@ -216,6 +216,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
 .lg0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;transition:opacity .2s}.lg0.lgi>span,.lg0.lgi>:not(img){visibility:hidden}.lg0.lgi{color:transparent}
 .sgw{position:relative}.sug{position:absolute;left:0;width:min(86vw,440px);top:100%;z-index:30;background:var(--card2,#1a1f26);border:1px solid var(--line);border-radius:12px;max-height:300px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:2px 10px;margin-top:4px}.sug .r2{padding:8px 2px}.sug .lg0{width:32px;height:32px}
 .tvi{display:flex;gap:4px;overflow-x:auto;margin:14px 0 -6px;scrollbar-width:none}.tvi::-webkit-scrollbar{display:none}.tvi button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600}.tvi button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#111}
+.wlo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}.wle{cursor:default}.wlb{display:flex;gap:6px}.wlb .btn{min-height:36px;min-width:38px;padding:0 8px}.wlb .btn:disabled{opacity:.3}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
@@ -291,7 +292,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.18.0</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.18.1</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -753,6 +754,7 @@ function renderHome(R){
   $('mv1').innerHTML=movers();if(!$('v-ana').hidden)$('mv2').innerHTML=movers();
   if(!$('v-home').hidden)drawLine()}
 function watchRow(sym){const L=livePx(formulaOf(sym));const c=L.v&&L.o?(L.v-L.o)/L.o:null;return `<button class="r2" data-a="det" data-s="${esc(sym)}">${logo(sym)}<span><b>${esc(S.assets[sym]?.name||sym)}</b><small>${esc(sym)}</small></span><span class="r2v"><b>${L.v?esc(fmtPx(L.v))+' BTC':'—'}</b><small class="${cls(c)}">${c!=null?esc(pct(c)):''}</small></span></button>`}
+let wlEdit=false;
 function wlSync(){S.wlists??={};if(!Object.keys(S.wlists).length)S.wlists.main={id:'main',name:'Ma liste',ord:0,syms:Object.keys(S.watch||{})};const u={};for(const l of Object.values(S.wlists)){l.syms=[...new Set(l.syms||[])];for(const x of l.syms)u[x]=S.watch?.[x]||{sym:x,at:Date.now()}}S.watch=u}
 const wlArr=()=>Object.values(S.wlists||{}).sort((a,b)=>(a.ord||0)-(b.ord||0));
 function wlCur(){wlSync();return S.wlists[CFG.wl]||wlArr()[0]}
@@ -762,8 +764,9 @@ $('wlncancel').onclick=()=>{$('wlnf').hidden=true};
 $('wlnok').onclick=()=>{const n=$('wlname').value.trim();if(!n)return toast('Donne un nom à la liste');if($('wlnf').dataset.m==='ren')wlCur().name=n;else{const id='l'+Date.now().toString(36);S.wlists[id]={id,name:n,ord:wlArr().length,syms:[]};CFG.wl=id;saveCfg()}$('wlnf').hidden=true;save();renderWatch()};
 function renderWatch(){const cur=wlCur(),ls=wlArr();
   $('wlc').innerHTML=ls.map(l=>`<button class="chip${l.id===cur.id?' on':''}" data-a="wl" data-w="${esc(l.id)}">${esc(l.name)} <small>${l.syms.length}</small></button>`).join('')+`<button class="chip" data-a="wlnew">+ Nouvelle liste</button>`;
-  $('wlm').innerHTML=more('wlm',esc(cur.name),[['wlren','Renommer cette liste'],['wldel','Supprimer cette liste']]);
-  const ws=cur.syms;$('wl2').innerHTML=ws.length?`<div class="lst">${ws.map(watchRow).join('')}</div>`:'<p class="nm">Cette liste est vide. Touche « + Ajouter » pour suivre un coin, une action ou un métal.</p>'}
+  $('wlm').innerHTML=more('wlm',esc(cur.name),[['wlord',wlEdit?'Terminer le classement':'Changer l’ordre des actifs'],['wlren','Renommer cette liste'],['wldel','Supprimer cette liste']]);
+  const ws=cur.syms;if(wlEdit&&ws.length){$('wl2').innerHTML=`<div class="wlo"><span class="nm">Monte ou descends les actifs, puis touche « OK ».</span><button class="btn pri" data-a="wlord">OK</button></div><div class="lst">${ws.map((x,i)=>`<div class="r2 wle">${logo(x)}<span><b>${esc(S.assets[x]?.name||x)}</b><small>${esc(x)}</small></span><span class="wlb"><button class="btn" data-a="wlmv" data-s="${esc(x)}" data-d="-1" ${i?'':'disabled'} aria-label="Monter">▲</button><button class="btn" data-a="wlmv" data-s="${esc(x)}" data-d="1" ${i<ws.length-1?'':'disabled'} aria-label="Descendre">▼</button><button class="btn" data-a="wlrm" data-s="${esc(x)}" aria-label="Retirer">✕</button></span></div>`).join('')}</div>`;return}
+  $('wl2').innerHTML=ws.length?`<div class="lst">${ws.map(watchRow).join('')}</div>`:'<p class="nm">Cette liste est vide. Touche « + Ajouter » pour suivre un coin, une action ou un métal.</p>'}
 $('wtog').onclick=()=>{const f=$('wform'),o=f.hidden;f.hidden=!o;$('wtog').setAttribute('aria-expanded',o);$('wtog').textContent=o?'Fermer':'+ Ajouter';if(o)$('wsym').focus()};
 $('wcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 $('wsym').addEventListener('change',()=>{const x=normSym($('wsym').value);if(S.assets[x])$('wcat').value=S.assets[x].cat||'Crypto';else if(STABLE[x])$('wcat').value='Stablecoin'});
@@ -1141,7 +1144,9 @@ document.addEventListener('click',e=>{
   else if(a==='gowatch'){show('home');$('hwl').scrollIntoView({behavior:'smooth'})}
   else if(a==='watchit'){wlAdd(s);save();refresh();toast(s+' ajouté à « '+wlCur().name+' »')}
   else if(a==='tvi'){CFG.tvi=b.dataset.k;saveCfg();tviBar();dChart()}
-  else if(a==='wl'){CFG.wl=b.dataset.w;saveCfg();renderWatch()}
+  else if(a==='wlord'){wlEdit=!wlEdit;renderWatch()}
+  else if(a==='wlmv'){const l=wlCur(),i=l.syms.indexOf(s),j=i+(+b.dataset.d);if(i>=0&&j>=0&&j<l.syms.length){[l.syms[i],l.syms[j]]=[l.syms[j],l.syms[i]];save();renderWatch()}}
+  else if(a==='wl'){wlEdit=false;CFG.wl=b.dataset.w;saveCfg();renderWatch()}
   else if(a==='wlnew'){wlForm('new')}
   else if(a==='wlren'){wlForm('ren')}
   else if(a==='wldel'){const l=wlCur();if(Object.keys(S.wlists).length<2)return toast('Garde au moins une liste');confirmBox('Supprimer la liste « '+l.name+' » ?','Les actifs de cette liste ne seront plus suivis (sauf s’ils sont dans une autre liste).',()=>{delete S.wlists[l.id];CFG.wl='';saveCfg();save();renderWatch()})}
