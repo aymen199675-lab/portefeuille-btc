@@ -217,6 +217,11 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
 .sgw{position:relative}.sug{position:absolute;left:0;width:min(86vw,440px);top:100%;z-index:30;background:var(--card2,#1a1f26);border:1px solid var(--line);border-radius:12px;max-height:300px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:2px 10px;margin-top:4px}.sug .r2{padding:8px 2px}.sug .lg0{width:32px;height:32px}
 .tvi{display:flex;gap:4px;overflow-x:auto;margin:14px 0 -6px;scrollbar-width:none}.tvi::-webkit-scrollbar{display:none}.tvi button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600}.tvi button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#111}
 .wlo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}.wle{cursor:default}.wlb{display:flex;gap:6px}.wlb .btn{min-height:36px;min-width:38px;padding:0 8px}.wlb .btn:disabled{opacity:.3}
+.ih{font-size:18px;margin:22px 0 10px}.ih3{font-size:14px;color:var(--mute);margin:14px 0 6px;font-weight:600}
+.ikp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ikp>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.ikp span{display:block;font-size:12px;color:var(--mute)}.ikp b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;overflow-wrap:anywhere}.ikp small{display:block;font-size:12px;color:var(--mute)}
+.ip{font-size:14px;margin:10px 0 0}.ical{border-left:2px solid var(--or);padding-left:12px;display:flex;flex-direction:column;gap:8px}.ical b{display:block;font-size:13px;color:var(--or)}.ical span{font-size:14px}
+.iab p{margin:0 0 10px;font-size:15px;line-height:1.6}#dabout:not(.open) .iab p:nth-child(n+2){display:none}#dabout:not(.open) .iab p:first-child{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.inw{display:flex;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}.inw>div{padding:12px 0;border-bottom:1px solid var(--line)}.inw>div:last-child{border-bottom:0}.inw time{display:block;font-size:12px;color:var(--or);font-weight:600}.inw b{display:block;margin:2px 0}.inw p{margin:0 0 4px;font-size:14px;color:var(--mute)}.inw a{font-size:13px;color:var(--or);text-decoration:none}.isrc{font-size:12px;margin-top:8px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap">
@@ -247,7 +252,6 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
     <button class="bnew" id="bnew" data-a="gobil" hidden></button>
     <button class="bnew" id="cnew" data-a="gocot" hidden></button>
-    <div class="set"><h2>Plus fortes variations du jour</h2><div id="mv1"></div></div>
     <div class="set" id="hwl"><div class="sh"><h2>Listes de suivi</h2><span class="tb"><span id="wlm"></span><button class="btn" id="wtog" aria-expanded="false">+ Ajouter</button></span></div>
       <div class="dwc" id="wlc" style="margin-top:10px"></div>
       <div id="wlnf" hidden><div class="row"><div><label for="wlname" id="wlnl">Nom de la liste</label><input id="wlname" autocomplete="off" placeholder="Altcoins, Actions US…"></div></div><div class="fbtn"><button class="btn" id="wlncancel">Annuler</button><button class="btn pri" id="wlnok">Créer</button></div></div>
@@ -292,7 +296,7 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.18.1</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.19.0</span></p></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
     <div class="set">
@@ -440,7 +444,10 @@ body.locked>*:not(#lock):not(script){visibility:hidden}
   <div id="dtop"></div>
   <div class="tvi" id="tvi"></div>
   <div id="dtv"></div>
+  <div id="dinfo"></div>
   <div id="dord"></div>
+  <div id="dabout"></div>
+  <div id="dnews"></div>
 </div></dialog>
 
 <dialog id="gdlg" class="chart"><div class="in">
@@ -751,7 +758,7 @@ function movers(){
 function renderHome(R){
   {const k=CFG.bilNew,r=k?bilRows(k).find(x=>!x.now):null;$('bnew').hidden=!r;if(r)$('bnew').innerHTML=`<span class="bdot"></span><span><b>Nouveau bilan ${k==='w'?'de la semaine':'du mois'}</b><small>${esc(r.lab)} · <span class="${cls(r.g)}">${r.g>=0?'+':''}${esc(fmtB(r.g,6))} BTC (${esc(pct(r.rel))})</span></small></span><span class="nm">Voir ›</span>`}
   cotBadge();
-  $('mv1').innerHTML=movers();if(!$('v-ana').hidden)$('mv2').innerHTML=movers();
+  if(!$('v-ana').hidden)$('mv2').innerHTML=movers();
   if(!$('v-home').hidden)drawLine()}
 function watchRow(sym){const L=livePx(formulaOf(sym));const c=L.v&&L.o?(L.v-L.o)/L.o:null;return `<button class="r2" data-a="det" data-s="${esc(sym)}">${logo(sym)}<span><b>${esc(S.assets[sym]?.name||sym)}</b><small>${esc(sym)}</small></span><span class="r2v"><b>${L.v?esc(fmtPx(L.v))+' BTC':'—'}</b><small class="${cls(c)}">${c!=null?esc(pct(c)):''}</small></span></button>`}
 let wlEdit=false;
@@ -805,7 +812,39 @@ function detailTop(){
 const TV10={overrides:{'mainSeriesProperties.minTick':'10000000000,1,false'}};
 async function openDetail(sym){
   dSym=sym;dW=CFG.view&&CFG.view!=='all'&&S.wallets[CFG.view]?CFG.view:'all';detailTop();$('dtv').innerHTML='';$('ddlg').showModal();$('ddlg').scrollTop=0;
-  tviBar();await dChart();}
+  tviBar();infoRender(sym);await dChart();}
+
+// ---------- fiche : profil, dilution, présentation, actualités ----------
+let FICHES=null,fichesAt=0;const CG={};
+async function fiches(){if(FICHES&&Date.now()-fichesAt<36e5)return FICHES;try{const r=await fetch('./data/fiches.json?t='+Math.floor(Date.now()/36e5),{cache:'no-store'});if(r.ok){FICHES=await r.json();fichesAt=Date.now()}}catch(e){}return FICHES||{actifs:{},alias:{}}}
+async function cgData(sym,id){const k=id||'?'+sym;if(CG[k]&&Date.now()-CG[k].at<6e5)return CG[k].d;
+  try{if(!id){const j=await (await fetch('https://api.coingecko.com/api/v3/search?query='+encodeURIComponent(sym))).json();const c=(j.coins||[]).filter(x=>(x.symbol||'').toUpperCase()===sym.toUpperCase()).sort((a,b)=>(a.market_cap_rank||1e9)-(b.market_cap_rank||1e9))[0];if(!c)return null;id=c.id}
+    const d=await (await fetch(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}?localization=true&tickers=false&community_data=false&developer_data=false&sparkline=false`)).json();if(!d?.market_data)return null;CG[k]={at:Date.now(),d};return d}catch(e){return null}}
+const fBig=v=>{if(!(v>0))return '—';const u=[[1e12,' T'],[1e9,' Md'],[1e6,' M'],[1e3,' k']];for(const [n,l] of u)if(v>=n)return (v/n).toLocaleString('fr-FR',{maximumFractionDigits:2})+l;return v.toLocaleString('fr-FR',{maximumFractionDigits:2})};
+const fDate=d=>{const p=String(d).split('-');const M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];return p.length===3?`${+p[2]} ${M[p[1]-1]} ${p[0]}`:p.length===2?`${M[p[1]-1]} ${p[0]}`:p[0]};
+const stripH=h=>{const t=document.createElement('div');t.innerHTML=String(h||'');return t.textContent.trim()};
+async function infoRender(sym){const box=$('dinfo'),ab=$('dabout'),nw=$('dnews');box.innerHTML=ab.innerHTML=nw.innerHTML='';
+  const F=await fiches();const key=F.alias?.[sym]||sym;const f=F.actifs?.[key];const a=S.assets[sym]||{};if(dSym!==sym)return;
+  const crypto=f?f.type!=='action':(sym==='BTC'||['Crypto','Stablecoin'].includes(a.cat||'Crypto'));
+  const cg=crypto?await cgData(sym,f?.cg):null;if(dSym!==sym)return;
+  const bu=btcUsd(),kp=[];
+  if(cg){const m=cg.market_data,circ=m.circulating_supply,mx=m.max_supply||null,tot=m.total_supply||null,cap=m.market_cap?.usd,fdv=m.fully_diluted_valuation?.usd;
+    kp.push(['Capitalisation',cap?fBig(cap)+' $':'—',cap&&bu?fBig(cap/bu)+' BTC':'']);
+    if(cg.market_cap_rank)kp.push(['Rang',`n° ${cg.market_cap_rank}`,'parmi les cryptos']);
+    kp.push(['En circulation',fBig(circ),mx?`${(circ/mx*100).toLocaleString('fr-FR',{maximumFractionDigits:1})} % du maximum`:'']);
+    kp.push([mx?'Offre maximale':'Offre totale',mx?fBig(mx):tot?fBig(tot):'Illimitée',fdv?'valeur diluée '+fBig(fdv)+' $':'']);
+    const lim=mx||tot;if(lim&&circ&&!(f?.type==='stable'))kp.push(['Dilution potentielle',`+${((lim-circ)/circ*100).toLocaleString('fr-FR',{maximumFractionDigits:2})} %`,'si toute l’offre est émise'])}
+  else if(f?.type==='action'){const L=livePx(formulaOf(sym));const pu=L.v&&bu?L.v*bu:null;const cap=pu?pu*f.actions:null;
+    kp.push(['Capitalisation',cap?fBig(cap)+' $':'—',cap&&bu?fBig(cap/bu)+' BTC':'']);kp.push(['Cours',pu?pu.toLocaleString('fr-FR',{style:'currency',currency:'USD'}):'—',f.ticker?'action '+f.ticker:'']);
+    kp.push(['Nombre d’actions',fBig(f.actions),'au '+fDate(f.actionsDate)])}
+  if(kp.length||f?.dilution||f?.calendrier?.length)box.innerHTML=`<h2 class="ih">Profil et dilution</h2><div class="ikp">${kp.map(([l,v,s])=>`<div><span>${esc(l)}</span><b>${esc(v)}</b>${s?`<small>${esc(s)}</small>`:''}</div>`).join('')}</div>`+
+    (f?.actionsNote?`<p class="nm">${esc(f.actionsNote)}</p>`:'')+(f?.dilution?`<p class="ip">${esc(f.dilution)}</p>`:'')+
+    (f?.calendrier?.length?`<h3 class="ih3">Calendrier de dilution</h3><div class="ical">${f.calendrier.map(c=>`<div><b>${esc(fDate(c.d))}</b><span>${esc(c.t)}</span></div>`).join('')}</div>`:(f&&f.type!=='stable'?'<p class="nm">Aucun déblocage ou dilution programmé connu.</p>':''))+
+    (cg?'<p class="nm isrc">Chiffres en direct : CoinGecko.</p>':'');
+  const desc=f?.desc||(cg?[stripH(cg.description?.fr||cg.description?.en)].filter(Boolean):[]);
+  if(desc.length)ab.innerHTML=`<h2 class="ih">C’est quoi ${esc((f?.nom||cg?.name||sym).replace(/\s*\(.*\)$/,''))} ?</h2><div class="iab">${desc.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${desc.length>1||desc[0].length>400?'<button class="lnk" data-a="iabm">Lire la suite</button>':''}`;
+  const N=[...(f?.news||[])].sort((x,y)=>String(y.d).localeCompare(String(x.d)));
+  nw.innerHTML=`<h2 class="ih">Actualités</h2>`+(N.length?`<div class="inw">${N.map(n=>`<div><time>${esc(fDate(n.d))}</time><b>${esc(n.t)}</b>${n.s?`<p>${esc(n.s)}</p>`:''}${n.u?`<a href="${esc(n.u)}" target="_blank" rel="noopener">Source ›</a>`:''}</div>`).join('')}</div><p class="nm isrc">Sélection des actualités importantes depuis le 1er janvier 2026, mise à jour chaque jour. Dernière mise à jour : ${esc(fDate(F.maj||''))}.</p>`:'<p class="nm">Pas encore d’actualités suivies pour cet actif. Demande-moi de l’ajouter au suivi des actualités.</p>')}
 const TVI=[['60','1H'],['240','4H'],['720','12H'],['D','1J'],['W','7J'],['2W','14J'],['M','1M'],['3M','3M'],['6M','6M'],['12M','1AN']];
 function tviBar(){const c=CFG.tvi||'D';$('tvi').innerHTML=TVI.map(([k,l])=>`<button data-a="tvi" data-k="${k}" aria-pressed="${k===c}">${l}</button>`).join('')}
 async function dChart(){const sym=dSym;$('dtv').innerHTML='';
@@ -1143,6 +1182,7 @@ document.addEventListener('click',e=>{
   else if(a==='gow'){CFG.view=b.dataset.w;saveCfg();render();show('pos');subShow('list')}
   else if(a==='gowatch'){show('home');$('hwl').scrollIntoView({behavior:'smooth'})}
   else if(a==='watchit'){wlAdd(s);save();refresh();toast(s+' ajouté à « '+wlCur().name+' »')}
+  else if(a==='iabm'){$('dabout').classList.toggle('open');b.textContent=$('dabout').classList.contains('open')?'Réduire':'Lire la suite'}
   else if(a==='tvi'){CFG.tvi=b.dataset.k;saveCfg();tviBar();dChart()}
   else if(a==='wlord'){wlEdit=!wlEdit;renderWatch()}
   else if(a==='wlmv'){const l=wlCur(),i=l.syms.indexOf(s),j=i+(+b.dataset.d);if(i>=0&&j>=0&&j<l.syms.length){[l.syms[i],l.syms[j]]=[l.syms[j],l.syms[i]];save();renderWatch()}}

@@ -1,0 +1,123 @@
+{
+  "maj": "2026-12-15",
+  "alias": {"COIN": "XCOIN", "CRCL": "XCRCL"},
+  "actifs": {
+    "BTC": {
+      "nom": "Bitcoin",
+      "cg": "bitcoin",
+      "type": "crypto",
+      "desc": [
+        "Le bitcoin est la première cryptomonnaie, lancée en janvier 2009 par une personne ou un groupe sous le pseudonyme de Satoshi Nakamoto. C’est une monnaie numérique qui fonctionne sans banque centrale ni intermédiaire : les transactions sont validées par un réseau mondial d’ordinateurs (les « mineurs ») et inscrites dans un registre public et infalsifiable, la blockchain.",
+        "Sa politique monétaire est fixée dans le code : il n’existera jamais plus de 21 millions de bitcoins. Environ toutes les 10 minutes, un nouveau bloc est ajouté et son mineur reçoit une récompense en bitcoins neufs. Cette récompense est divisée par deux environ tous les 4 ans (le « halving ») : 3,125 BTC par bloc depuis avril 2024, 1,5625 BTC à partir de 2028. L’émission annuelle est donc déjà inférieure à 1 % et continuera de baisser.",
+        "Le bitcoin est utilisé surtout comme réserve de valeur (« or numérique »). Il est détenu par des particuliers, des entreprises (comme Strategy), des fonds cotés (ETF bitcoin au comptant aux États-Unis depuis janvier 2024) et certains États. Son cours est très volatil et réagit à la liquidité mondiale, aux taux d’intérêt, à la régulation et aux flux des ETF.",
+        "Risques principaux : volatilité, régulation, sécurité des plateformes et, à long terme, la menace des ordinateurs quantiques sur la cryptographie des adresses anciennes, un sujet que les développeurs de Bitcoin Core se sont engagés à traiter début 2027."
+      ],
+      "dilution": "Offre plafonnée à 21 millions. L’émission restante est très faible (moins de 1 % par an) et baisse à chaque halving.",
+      "calendrier": [
+        {"d": "2028-04", "t": "5e halving (estimé) : la récompense passe de 3,125 à 1,5625 BTC par bloc, l’émission annuelle tombe vers 0,4 %."},
+        {"d": "2032", "t": "6e halving (estimé) : 0,78125 BTC par bloc."},
+        {"d": "2140", "t": "Dernier bitcoin émis (estimé), offre totale de 21 millions."}
+      ],
+      "news": [
+        {"d": "2026-01-22", "t": "Strategy achète environ 2 milliards de dollars de bitcoins", "s": "La société de Michael Saylor poursuit ses achats massifs malgré un marché hésitant.", "u": "https://fortune.com/2026/01/22/why-strategy-bought-another-2-billion-in-bitcoin/"},
+        {"d": "2026-02-05", "t": "Le bitcoin chute de 14 % et passe sous 70 000 $", "s": "Les gains accumulés depuis l’élection américaine de 2024 sont effacés. Le cours rebondit de 12 % le lendemain.", "u": "https://dev.to/followsm/cryptos-2026-in-heatmaps-bitcoin-48-a-63b-hack-an-encryption-scare-and-three-paths-for-2027-4i9j"},
+        {"d": "2026-03-17", "t": "La SEC et la CFTC publient un cadre commun sur les cryptoactifs", "s": "Interprétation conjointe qui clarifie quels cryptoactifs relèvent du droit boursier américain. Le bitcoin reste considéré comme une marchandise.", "u": "https://www.sec.gov/newsroom/press-releases/2026-30-sec-clarifies-application-federal-securities-laws-crypto-assets"},
+        {"d": "2026-06-01", "t": "Strategy vend des bitcoins pour la première fois depuis 2022", "s": "Vente symbolique de 32 BTC (environ 2,5 M$). Le BTC tombe vers 71 500 $ et les ETF bitcoin passent en sorties nettes sur l’année.", "u": "https://decrypt.co/369600/bitcoin-2-month-low-strategy-sells-btc-etfs-flip-negative-year"},
+        {"d": "2026-07-01", "t": "Sorties record de 4,5 Md$ des ETF bitcoin en juin", "s": "Pire mois depuis leur lancement, dont 3,55 Md$ pour l’IBIT de BlackRock. Strategy annonce un programme pouvant aller jusqu’à 1,25 Md$ de ventes de BTC.", "u": "https://cointelegraph.com/news/bitcoin-etf-4-5-billion-outflow-june-worst-on-record"},
+        {"d": "2026-09-15", "t": "Le CLARITY Act échoue au Sénat américain (49 voix contre 50)", "s": "La grande loi sur la structure du marché crypto est bloquée lors d’un vote de procédure, laissant le secteur dans le flou réglementaire.", "u": "https://www.theblock.co/news/regulation/2026-09-15-this-one-stings-clarity-act-fails-senate-is-cryptos-biggest-regulatory-push-dead-415135"},
+        {"d": "2026-10-30", "t": "Binance victime d’un piratage record de 6,3 Md$", "s": "Plus gros vol de l’histoire des cryptos, attribué à des pirates nord-coréens. Les retraits sont suspendus plusieurs jours.", "u": "https://aljazeera.com/news/2026/10/30/binance-says-6-3bn-stolen-in-biggest-crypto-heist-in-history-what-we-know"},
+        {"d": "2026-12-04", "t": "Le bitcoin passe sous 50 000 $ sur fond de peur quantique", "s": "Après un avis de la NSA (2 décembre) appelant à passer à la cryptographie post-quantique, le BTC tombe à 49 369 $, une première depuis 2024. Près d’un milliard de dollars de positions liquidées.", "u": "https://beincrypto.com/bitcoin-crashes-below-50000-since-2024/"},
+        {"d": "2026-12-04", "t": "Les développeurs de Bitcoin Core promettent des propositions anti-quantiques", "s": "Déclaration commune : des propositions de signatures post-quantiques seront rédigées d’ici fin janvier 2027.", "u": "https://cointelegraph.com/news/bitcoin-price-developers-pledge-january-quantum-proposals"},
+        {"d": "2026-12-05", "t": "Plus bas annuel vers 41 400 $", "s": "Nouvelle chute de près de 14 % en une séance, au plus bas depuis janvier 2024. Le BTC termine la première quinzaine de décembre vers 45 700 $, en baisse d’environ 48 % sur l’année.", "u": "https://political.org/2026/12/05/bitcoin-falls-13-8-to-41399-lowest-level-since-january-2024-as-quantum-fears-and-liquidations-hit-crypto/"}
+      ]
+    },
+    "XCOIN": {
+      "nom": "Coinbase (action tokenisée)",
+      "type": "action",
+      "ticker": "COIN",
+      "actions": 263460766,
+      "actionsDate": "2026-04-30",
+      "actionsNote": "222,4 M d’actions de classe A + 41,0 M de classe B (droits de vote renforcés, détenues surtout par Brian Armstrong).",
+      "desc": [
+        "XCOIN est une version tokenisée de l’action Coinbase Global (Nasdaq : COIN), échangeable 24 h/24 sur OKX. Chaque jeton suit le cours d’une action Coinbase et est adossé à de vraies actions conservées par l’émetteur. Tu n’as pas les droits d’un actionnaire direct (vote), mais tu es exposé au même prix.",
+        "Coinbase est la plus grande plateforme d’échange de cryptomonnaies cotée aux États-Unis, fondée en 2012 par Brian Armstrong et Fred Ehrsam. Elle gagne de l’argent de trois façons : les commissions sur les achats et ventes de cryptos (particuliers et institutions), les services (staking, conservation pour les ETF bitcoin, abonnement Coinbase One, réseau Base) et surtout les revenus liés à l’USDC, dont elle partage les intérêts des réserves avec Circle.",
+        "Depuis le rachat de Deribit (options crypto, 2,9 Md$, finalisé en 2025), Coinbase est aussi leader des dérivés crypto. En 2026, elle mise sur l’« Everything Exchange » : actions tokenisées, marchés de prédiction (rachat de The Clearing Company), paiements en stablecoins et agents IA.",
+        "Ses résultats dépendent fortement des volumes et du prix des cryptos : 2026 a été une année difficile (baisse du marché, pertes au 1er et 2e trimestres, réduction d’effectifs de 14 %), avant un rebond des bénéfices au 3e trimestre."
+      ],
+      "dilution": "Pas de blocage d’actions en cours. La dilution vient surtout de la rémunération en actions des salariés, compensée en partie par un programme de rachat de 4 Md$ autorisé en janvier 2026 (1,9 Md$ utilisés au 31 mars 2026).",
+      "calendrier": [
+        {"d": "2027-02", "t": "Résultats du 4e trimestre et de l’année 2026 (date à confirmer)."}
+      ],
+      "news": [
+        {"d": "2026-01", "t": "Le programme de rachat d’actions passe de 2 à 4 milliards de dollars", "s": "Le conseil double l’autorisation de rachat, ce qui limite la dilution liée aux actions gratuites des salariés.", "u": "https://www.boardroomalpha.com/sec/coin-10-q-2026-05-07-0001679788-26-000054"},
+        {"d": "2026-02-12", "t": "Résultats 2025 : bénéfice en baisse de 51 % à 1,3 Md$", "s": "Chiffre d’affaires en hausse de 9 %, mais bénéfice pénalisé par une perte de sécurité de 311 M$ et des dépenses marketing élevées. Les services pèsent 41 % des revenus.", "u": "https://www.businesswire.com/news/home/20260212063960/en/"},
+        {"d": "2026-05-05", "t": "Coinbase supprime environ 700 postes (14 % des effectifs)", "s": "Plan d’économies face à la baisse des volumes, avec 50 à 60 M$ de coûts de restructuration.", "u": "https://www.panabee.com/company/COIN"},
+        {"d": "2026-05-07", "t": "1er trimestre 2026 : perte de 394 M$, revenus en baisse de 31 %", "s": "Chiffre d’affaires de 1,41 Md$, sous les attentes. Les revenus liés aux stablecoins atteignent 305 M$.", "u": "https://www.pymnts.com/cryptocurrency/2026/coinbases-reinvention-hits-a-wall-with-394-million-quarterly-loss"},
+        {"d": "2026-07-30", "t": "2e trimestre 2026 : part de marché record mais perte de 359 M$", "s": "Part de marché du trading crypto record à 10,3 %, revenus des marchés de prédiction +106 %, 20 Md$ d’USDC détenus en moyenne sur Coinbase.", "u": "https://investor.coinbase.com/news/news-details/2026/Coinbase-Q2-Earnings-Everything-Exchange-Drives-3rd-Consecutive-Quarter-of-Record-Crypto-Trading-Volume-Market-Share-Revenue-Diversification-and-Resilience/default.aspx"},
+        {"d": "2026-09-15", "t": "Échec du CLARITY Act au Sénat", "s": "Coinbase, grand soutien de la loi, perd une étape clé pour un cadre réglementaire clair aux États-Unis.", "u": "https://www.theblock.co/news/regulation/2026-09-15-this-one-stings-clarity-act-fails-senate-is-cryptos-biggest-regulatory-push-dead-415135"},
+        {"d": "2026-10-30", "t": "3e trimestre 2026 : bénéfice net de 719 M$ (+66 %)", "s": "Revenus de 1,20 Md$, légèrement sous les attentes. 1,25 Md$ de rachats d’actions depuis le début de l’année et 8,6 Md$ de trésorerie.", "u": "https://www.newsbytesapp.com/news/business/coinbase-q3-2026-net-income-rises-66-to-719-million/tldr"}
+      ]
+    },
+    "XCRCL": {
+      "nom": "Circle (action tokenisée)",
+      "type": "action",
+      "ticker": "CRCL",
+      "actions": 256200000,
+      "actionsDate": "2026-09-30",
+      "actionsNote": "237,1 M d’actions de classe A + 19,1 M de classe B.",
+      "desc": [
+        "XCRCL est une version tokenisée de l’action Circle Internet Group (NYSE : CRCL), échangeable 24 h/24 sur OKX. Chaque jeton suit le cours d’une action Circle et est adossé à de vraies actions conservées par l’émetteur.",
+        "Circle est l’émetteur de l’USDC, le deuxième stablecoin mondial (environ 74 Md$ en circulation), et de l’EURC, le premier stablecoin en euro. Chaque USDC est garanti par des dollars et des bons du Trésor américain à court terme. Circle gagne l’essentiel de son argent avec les intérêts de ces réserves : ses revenus montent quand les taux sont hauts et quand l’USDC grossit, et baissent quand la Fed réduit ses taux. Une partie importante est reversée à ses distributeurs, surtout Coinbase.",
+        "Introduite en Bourse en juin 2025, Circle diversifie ses activités : Arc, sa propre blockchain lancée en septembre 2026 avec BlackRock, Visa et Mastercard comme validateurs (et son jeton ARC), le réseau de paiements CPN, une banque fiduciaire nationale agréée par l’OCC, et des outils de paiement pour agents IA.",
+        "Principaux risques : la baisse des taux d’intérêt, la concurrence (Tether, stablecoins des banques), la dépendance à Coinbase et la régulation."
+      ],
+      "dilution": "Les blocages liés à l’introduction en Bourse sont terminés depuis fin 2025. Le nombre d’actions augmente surtout avec la rémunération en actions (environ +6 % entre fin 2025 et septembre 2026) et l’entrée de Binance au capital.",
+      "calendrier": [
+        {"d": "2028-09", "t": "Fin au plus tard du blocage des 1,24 M d’actions achetées par Binance (blocage de 2 ans maximum depuis le 17/09/2026)."},
+        {"d": "2027", "t": "Finalisation prévue du rachat de Tazapay (paiements B2B à Singapour)."}
+      ],
+      "news": [
+        {"d": "2026-02-25", "t": "Résultats 2025 : USDC +72 % à 75,3 Md$", "s": "Revenus annuels de 2,7 Md$ (+64 %). Bénéfice de 133 M$ au 4e trimestre, perte annuelle à cause des actions gratuites liées à l’IPO.", "u": "https://sec.gov/Archives/edgar/data/1876042/000187604226000032/final_circlereportsfourt.htm"},
+        {"d": "2026-05-11", "t": "1er trimestre 2026 : USDC à 77 Md$ et prévente du jeton ARC", "s": "Revenus de 694 M$ (+20 %). Prévente du jeton ARC de 222 M$ à une valorisation de 3 Md$, avec a16z, BlackRock et Apollo.", "u": "https://www.circle.com/pressroom/circle-reports-first-quarter-2026-results"},
+        {"d": "2026-08-05", "t": "2e trimestre 2026 : agrément bancaire fédéral obtenu", "s": "Revenus de 701 M$, USDC à 73,3 Md$. Feu vert définitif de l’OCC pour la banque fiduciaire Circle National Trust.", "u": "https://www.circle.com/pressroom/circle-reports-second-quarter-2026-results"},
+        {"d": "2026-09-16", "t": "Lancement de la blockchain Arc", "s": "Mainnet public avec BlackRock, DTCC, Visa et Mastercard parmi les validateurs. 10 milliards de jetons ARC créés.", "u": "https://www.morningstar.com/news/business-wire/20261104960710/circle-reports-third-quarter-2026-results"},
+        {"d": "2026-09-22", "t": "Binance investit 100 M$ dans Circle", "s": "1,24 M d’actions achetées à 80,84 $ et partenariat USDC de 5 ans. Les actions de Binance sont bloquées jusqu’à 2 ans.", "u": "https://cointelegraph.com/news/binance-stake-circle-expanded-usdc-deal"},
+        {"d": "2026-11-04", "t": "3e trimestre 2026 : bénéfice de 226 M$, rachat de Tazapay", "s": "Revenus de 865 M$ (+17 %), dont 182 M$ liés à la vente de jetons ARC. USDC stable à 73,9 Md$.", "u": "https://www.morningstar.com/news/business-wire/20261104960710/circle-reports-third-quarter-2026-results"}
+      ]
+    },
+    "USDC": {
+      "nom": "USD Coin",
+      "cg": "usd-coin",
+      "type": "stable",
+      "desc": [
+        "L’USDC est un stablecoin émis par Circle : un jeton numérique qui vaut toujours 1 dollar américain. Chaque USDC est garanti par des réserves en dollars et en bons du Trésor américain à court terme, gérées en grande partie dans un fonds de BlackRock et vérifiées chaque mois par un auditeur indépendant.",
+        "On peut l’échanger 24 h/24 sur de nombreuses blockchains (Ethereum, Solana, Base, Arc…). Il sert à garder des dollars entre deux trades, à payer, à envoyer de l’argent à l’étranger ou comme garantie (Polymarket, plateformes de dérivés). En Europe, il est émis conformément au règlement MiCA.",
+        "Pour ton portefeuille en BTC, l’USDC sert de « cash » : sa valeur en BTC monte quand le bitcoin baisse, et inversement."
+      ],
+      "dilution": "Pas de dilution au sens classique : chaque USDC est créé contre 1 dollar déposé et détruit quand il est remboursé. L’offre suit la demande.",
+      "calendrier": [],
+      "news": [
+        {"d": "2026-02-25", "t": "75,3 Md$ d’USDC en circulation fin 2025 (+72 %)", "s": "Visa autorise le règlement en USDC et Intuit signe un partenariat pluriannuel.", "u": "https://sec.gov/Archives/edgar/data/1876042/000187604226000032/final_circlereportsfourt.htm"},
+        {"d": "2026-05-11", "t": "USDC à 77 Md$ et adopté par Polymarket comme garantie", "s": "Kyriba intègre aussi l’USDC dans les outils de trésorerie des entreprises.", "u": "https://www.circle.com/pressroom/circle-reports-first-quarter-2026-results"},
+        {"d": "2026-09-22", "t": "Binance renforce l’USDC sur sa plateforme", "s": "Accord de 5 ans avec Circle, accompagné d’un investissement de 100 M$.", "u": "https://cointelegraph.com/news/binance-stake-circle-expanded-usdc-deal"},
+        {"d": "2026-11-04", "t": "73,9 Md$ d’USDC en circulation au 30 septembre", "s": "Offre stable sur un an, Samsung Wallet permet d’envoyer de l’USDC dans plus de 60 pays.", "u": "https://www.morningstar.com/news/business-wire/20261104960710/circle-reports-third-quarter-2026-results"},
+        {"d": "2026-11-23", "t": "Le ministère américain de la Justice saisit plus de 1,1 Md$ d’USDC", "s": "Procédure de confiscation civile, rendue possible par la capacité de Circle à geler des jetons.", "u": "https://www.coingabbar.com/en/biggest-crypto-events-of-2026-full-year-review"}
+      ]
+    },
+    "EURC": {
+      "nom": "Euro Coin",
+      "cg": "euro-coin",
+      "type": "stable",
+      "desc": [
+        "L’EURC est le stablecoin en euro émis par Circle : un jeton numérique qui vaut toujours 1 euro. Il est garanti à 100 % par des réserves en euros détenues dans des banques européennes, attestées chaque mois.",
+        "Circle l’émet comme « jeton de monnaie électronique » conforme au règlement européen MiCA, ce qui en fait l’un des stablecoins en euro les plus utilisés dans l’Union européenne. Il est disponible sur Ethereum, Solana, Base, Avalanche, Stellar et d’autres réseaux, et listé sur Coinbase, Kraken, Bitstamp, Bybit ou Bitpanda.",
+        "Pour ton portefeuille, l’EURC est du « cash » en euro : sa valeur en BTC dépend à la fois du cours du bitcoin et du taux euro/dollar."
+      ],
+      "dilution": "Pas de dilution : chaque EURC est créé contre 1 euro déposé et détruit quand il est remboursé.",
+      "calendrier": [],
+      "news": [
+        {"d": "2026-08-17", "t": "L’EURC dépasse 400 M€ en circulation (+100 % sur un an)", "s": "Premier stablecoin en euro du marché. Visa et Mastercard l’intègrent à leurs règlements en stablecoins euro.", "u": "https://www.circle.com/blog/eurc-surpasses-eu400-million-in-circulation"}
+      ]
+    }
+  }
+}
