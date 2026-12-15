@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-15",
+ "crypto": [
+  {"t": "Le bitcoin passe brièvement sous 44 000 $", "s": "Recul d’environ 7 % sur 24 h, l’ether perd 7,5 % et 98 des 100 premières cryptos baissent. L’indice Fear & Greed tombe à 5 (peur extrême) et les ETF bitcoin perdent 289 M$.", "u": "https://thecryptodesk.substack.com/p/the-crypto-desk-tuesday-15-december"},
+  {"t": "24 États américains attaquent la CFTC en justice", "s": "Ils contestent la règle de la CFTC sur les marchés de prédiction, prévue le 8 février, qui écarterait les lois des États sur les paris sportifs.", "u": "https://www.bitpredict.io/crypto-news/2026-12-15"},
+  {"t": "L’OCC presse les émetteurs de stablecoins de demander leur licence", "s": "Avant la règle du 18 janvier liée au GENIUS Act : une demande en cours ne suffira pas pour continuer à émettre.", "u": "https://www.bitpredict.io/crypto-news/2026-12-15"},
+  {"t": "Tether a gelé 3,7 Md$ d’USDT en 2026", "s": "Plus de 7,2 Md$ gelés au total. Le FT relie aussi 10,4 Md$ d’USDT à la société russe sanctionnée A7.", "u": "https://thecryptodesk.substack.com/p/the-crypto-desk-tuesday-15-december"},
+  {"t": "Fuite de données chez un prestataire de Trezor", "s": "114 133 clients concernés (noms, adresses), sans phrase de récupération ni code PIN. Risque d’hameçonnage.", "u": "https://thecryptodesk.substack.com/p/the-crypto-desk-tuesday-15-december"}
+ ],
+ "marches": [
+  {"t": "Wall Street recule de plus de 1 %", "s": "Le S&P 500 perd 1,15 % à 6 985 points et le Nasdaq 1,18 %, sur de nouvelles craintes autour des valorisations de l’IA. Le S&P 500 repasse en correction.", "u": "https://caixabankresearch.com/en/publications/financial-markets-daily-report/15-december-2026"},
+  {"t": "La volatilité grimpe, le VIX à 24,6", "s": "Hausse de près de 6 % de l’indice de la peur des marchés américains.", "u": "https://www.riotimesonline.com/global-economy-briefing-december-15-2026"},
+  {"t": "Le dollar se renforce, l’or recule", "s": "L’indice dollar gagne 0,4 % à 105,9 avec l’anticipation de nouvelles hausses de taux de la Fed (fourchette actuelle 4 % à 4,25 %). L’once d’or perd 1,7 % vers 3 660 $.", "u": "https://www.riotimesonline.com/global-economy-briefing-december-15-2026"},
+  {"t": "Les taux longs se détendent", "s": "Le 10 ans américain recule d’environ 5 points de base à 4,85 %, malgré les attentes de resserrement de la Fed, de la BCE et de la Banque d’Angleterre.", "u": "https://caixabankresearch.com/en/publications/financial-markets-daily-report/15-december-2026"},
+  {"t": "Chine : production et consommation sous les attentes", "s": "Production industrielle +4,6 % sur un an en novembre (5,0 % attendu), ventes au détail +0,5 %. Le gaz européen chute de près de 6 %.", "u": "https://www.riotimesonline.com/global-economy-briefing-december-15-2026"}
+ ]
+}
