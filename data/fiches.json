@@ -1,8 +1,9 @@
 {
- "maj": "2026-12-15",
+ "maj": "2026-12-16",
  "alias": {
   "COIN": "XCOIN",
-  "CRCL": "XCRCL"
+  "CRCL": "XCRCL",
+  "NVDA": "XNVDA"
  },
  "actifs": {
   "BTC": {
@@ -218,6 +219,12 @@
      "t": "3e trimestre 2026 : bénéfice de 226 M$, rachat de Tazapay",
      "s": "Revenus de 865 M$ (+17 %), dont 182 M$ liés à la vente de jetons ARC. USDC stable à 73,9 Md$.",
      "u": "https://www.morningstar.com/news/business-wire/20261104960710/circle-reports-third-quarter-2026-results"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Circle vise des clés résistantes aux ordinateurs quantiques d’ici mars 2027",
+     "s": "Les clés d’émission et de conservation de l’USDC, de l’EURC et d’Arc doivent être migrées vers la cryptographie post-quantique avant le 31 mars 2027.",
+     "u": "https://theblock.co/news/business/2026-12-15-circle-march-2027-deadline-quantum-safe-455418"
     }
    ]
   },
@@ -262,6 +269,12 @@
      "t": "Le ministère américain de la Justice saisit plus de 1,1 Md$ d’USDC",
      "s": "Procédure de confiscation civile, rendue possible par la capacité de Circle à geler des jetons.",
      "u": "https://www.coingabbar.com/en/biggest-crypto-events-of-2026-full-year-review"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Circle vise des clés résistantes aux ordinateurs quantiques d’ici mars 2027",
+     "s": "Les clés d’émission et de conservation de l’USDC, de l’EURC et d’Arc doivent être migrées vers la cryptographie post-quantique avant le 31 mars 2027.",
+     "u": "https://theblock.co/news/business/2026-12-15-circle-march-2027-deadline-quantum-safe-455418"
     }
    ]
   },
@@ -282,6 +295,12 @@
      "t": "L’EURC dépasse 400 M€ en circulation (+100 % sur un an)",
      "s": "Premier stablecoin en euro du marché. Visa et Mastercard l’intègrent à leurs règlements en stablecoins euro.",
      "u": "https://www.circle.com/blog/eurc-surpasses-eu400-million-in-circulation"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Circle vise des clés résistantes aux ordinateurs quantiques d’ici mars 2027",
+     "s": "Les clés d’émission et de conservation de l’USDC, de l’EURC et d’Arc doivent être migrées vers la cryptographie post-quantique avant le 31 mars 2027.",
+     "u": "https://theblock.co/news/business/2026-12-15-circle-march-2027-deadline-quantum-safe-455418"
     }
    ]
   },
@@ -351,6 +370,314 @@
      "t": "Glamsterdam testée sur le réseau Hoodi",
      "s": "Le test, reporté du 26 octobre, doit précéder la fixation d’une date pour le réseau principal.",
      "u": "https://decrypt.co/resources/whats-on-ethereum-roadmap-glamsterdam-hegota-beyond"
+    }
+   ]
+  },
+  "SOL": {
+   "nom": "Solana",
+   "type": "crypto",
+   "cg": "solana",
+   "desc": [
+    "Solana est une blockchain de « couche 1 » lancée en 2020 par Anatoly Yakovenko et Raj Gokal (Solana Labs). Elle a été conçue pour être très rapide et très bon marché : des milliers de transactions par seconde pour des frais de l’ordre d’une fraction de centime, sans passer par des réseaux secondaires comme sur Ethereum.",
+    "Elle sert surtout au trading décentralisé (Jupiter, Raydium), aux mèmecoins, aux paiements en stablecoins (USDC, PYUSD), aux actifs tokenisés et aux applications grand public. C’est la principale concurrente d’Ethereum en nombre d’utilisateurs et en volume d’échanges.",
+    "Le SOL est la monnaie du réseau : il paie les frais de transaction et sécurise le réseau par le staking (preuve d’enjeu), qui rapporte environ 6 à 7 % par an. La moitié des frais de base est brûlée. Des ETF Solana au comptant existent aux États-Unis depuis fin 2025.",
+    "En octobre 2026, la mise à jour Alpenglow a remplacé l’ancien mécanisme de consensus (TowerBFT) pour viser une finalité des transactions en environ 150 millisecondes, une des plus grosses refontes de l’histoire du réseau.",
+    "Risques principaux : très forte volatilité (le SOL a perdu plus de 60 % depuis son sommet de 2026), dépendance aux modes spéculatives (mèmecoins), historique de pannes du réseau et concurrence d’Ethereum et de ses couches 2."
+   ],
+   "dilution": "Inflation programmée : de nouveaux SOL sont créés pour payer les stakers, environ 4 % par an en 2026, en baisse de 15 % chaque année jusqu’à un plancher de 1,5 %. Une partie des frais est brûlée, ce qui compense légèrement.",
+   "calendrier": [
+    {
+     "d": "2027",
+     "t": "Aucun déblocage majeur prévu : l’offre augmente surtout par l’inflation de staking (environ 4 % par an, en baisse progressive)."
+    }
+   ],
+   "news": [
+    {
+     "d": "2026-02-02",
+     "t": "Le SOL passe sous 100 $, plus bas depuis avril 2025",
+     "s": "Recul d’environ 20 % en une semaine, à 98 $, malgré 2,34 milliards de transactions en janvier (+33 %).",
+     "u": "https://crypto.news/solana-price-breaks-below-100-10-month-low-2026/"
+    },
+    {
+     "d": "2026-05-11",
+     "t": "Alpenglow lancé en test",
+     "s": "La plus grande refonte du consensus de Solana entre en phase de test.",
+     "u": "https://www.coindesk.com/tech/2026/05/11/the-biggest-consensus-overhaul-in-solana-history-is-officially-live-for-testing"
+    },
+    {
+     "d": "2026-10-21",
+     "t": "Mise à jour Alpenglow activée sur le réseau principal",
+     "s": "Le nouveau consensus remplace TowerBFT et vise une finalité en 150 ms ; le SOL s’échange vers 107 $.",
+     "u": "https://www.coindesk.com/tech/2026/10/14/solana-sets-oct-21-for-alpenglow-upgrade-targeting-150-millisecond-finality"
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Le SOL chute de 19 % en une séance, plus bas annuel à 55,50 $",
+     "s": "Quatrième séance de baisse d’affilée dans la chute générale du marché ; le SOL est 62 % sous son sommet de 146,75 $.",
+     "u": "https://journalarta.com/en/2026/12/05/solana-plunges-19-33-as-its-55-50-floor-comes-under-pressure/"
+    }
+   ]
+  },
+  "HYPE": {
+   "nom": "Hyperliquid",
+   "type": "crypto",
+   "cg": "hyperliquid",
+   "desc": [
+    "Hyperliquid est une plateforme d’échange décentralisée spécialisée dans les contrats perpétuels (produits dérivés avec effet de levier), qui fonctionne sur sa propre blockchain. Elle offre une expérience proche d’une plateforme centralisée (carnet d’ordres, exécution rapide) tout en laissant les fonds sous le contrôle des utilisateurs.",
+    "Lancée en 2023 sans investisseurs extérieurs, elle est devenue la première plateforme décentralisée de dérivés. Depuis 2025, elle permet à des tiers de créer leurs propres marchés (HIP-3), dont des perpétuels sur actions qui ont dépassé 480 Md$ de volume cumulé, et des marchés de prédiction (HIP-4).",
+    "Le HYPE est le jeton du réseau : il sert au staking, à payer les frais et à gouverner. Sa particularité : environ 99 % des frais de trading servent à racheter des HYPE sur le marché via l’« Assistance Fund », puis à les brûler. Plus la plateforme fait de volume, plus les rachats sont importants ; près de 5 % de l’offre maximale a déjà été brûlé.",
+    "Des sociétés cotées (Hyperliquid Strategies) accumulent des HYPE comme réserve, et des indices CME incluent le jeton. Aux États-Unis, la plateforme cherche à obtenir un accès réglementé.",
+    "Risques principaux : dépendance aux volumes de trading spéculatif, risque réglementaire sur les dérivés, risque technique (validateurs peu nombreux, incidents de liquidation) et déblocages mensuels des jetons de l’équipe jusqu’en 2027-2028."
+   ],
+   "dilution": "Offre maximale de 1 milliard de HYPE. Environ 23,8 % sont réservés à l’équipe et débloqués chaque mois (le 6) depuis janvier 2026, soit jusqu’à environ 9,9 M de HYPE par mois, mais l’équipe en distribue souvent beaucoup moins. Les rachats-brûlages compensent une partie de cette dilution.",
+   "calendrier": [
+    {
+     "d": "2027-01",
+     "t": "Déblocage mensuel des jetons de l’équipe le 6 (jusqu’à environ 9,9 M de HYPE, montant réellement distribué souvent bien plus faible)."
+    },
+    {
+     "d": "2027-02",
+     "t": "Déblocage mensuel des jetons de l’équipe le 6."
+    }
+   ],
+   "news": [
+    {
+     "d": "2026-01-06",
+     "t": "Premier déblocage des jetons de l’équipe",
+     "s": "1,2 M de HYPE distribués aux membres de l’équipe, début des déblocages mensuels le 6 de chaque mois.",
+     "u": "https://www.theblock.co/news/defi/2025-12-29-hype-tokens-unstaked-for-hyperliquid-labs-first-allocation-383880"
+    },
+    {
+     "d": "2026-08",
+     "t": "Nouveau record historique vers 88 $",
+     "s": "Le HYPE atteint son plus haut historique, porté par les perpétuels sur actions (HIP-3) et des rachats d’environ 1 M$ par jour.",
+     "u": "https://crypto.news/hyperliquid-hype-token-unlock-820m-misleading/"
+    },
+    {
+     "d": "2026-08-19",
+     "t": "Trump évoque l’arrivée de Hyperliquid aux États-Unis",
+     "s": "Le président américain indique que la CFTC travaille à intégrer Hyperliquid de façon conforme sur le marché américain.",
+     "u": "https://crypto.news/hyperliquid-hype-token-unlock-820m-misleading/"
+    },
+    {
+     "d": "2026-09-06",
+     "t": "Déblocage de 9,9 M de HYPE (environ 820 M$)",
+     "s": "Seule une petite partie (1,75 %) des jetons débloqués a été envoyée vers les plateformes d’échange ; 48,4 M de HYPE ont déjà été brûlés.",
+     "u": "https://crypto.news/hyperliquid-hype-token-unlock-820m-misleading/"
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Déblocage mensuel de l’équipe, HYPE vers 60 $",
+     "s": "Jusqu’à 9,92 M de HYPE prévus, mais seulement 60 000 HYPE retirés du staking pour la distribution ; le HYPE a touché 56 $ le 26 novembre.",
+     "u": "https://coinranking.com/news/hyperliquids-team-unlock-december-6-9-92-million-hype-0-99"
+    }
+   ]
+  },
+  "BNB": {
+   "nom": "BNB",
+   "type": "crypto",
+   "cg": "binancecoin",
+   "desc": [
+    "Le BNB est la cryptomonnaie de l’écosystème Binance, la plus grande plateforme d’échange de cryptos au monde. Créé en 2017 comme jeton de réduction sur les frais de Binance, il est devenu la monnaie de la BNB Chain, une blockchain compatible avec Ethereum.",
+    "La BNB Chain (BNB Smart Chain) sert aux échanges décentralisés (PancakeSwap), aux stablecoins, aux actifs du monde réel tokenisés (plus de 3,6 Md$ en 2026) et aux mèmecoins. Ses frais sont très faibles. Fin 2026, BNB Chain a présenté une nouvelle blockchain visant plus de 100 000 transactions par seconde.",
+    "Le BNB sert à payer les frais sur la BNB Chain, à obtenir des réductions sur Binance, à participer aux lancements de jetons (Launchpool) et au staking. Sa valeur est soutenue par un mécanisme de destruction trimestriel (« auto-burn ») : chaque trimestre, environ 1,6 M de BNB sont détruits, jusqu’à ce que l’offre totale tombe à 100 millions.",
+    "Risques principaux : forte dépendance à Binance (régulation, sanctions, sécurité : la plateforme a subi en octobre 2026 le plus gros piratage de l’histoire, 6,3 Md$), centralisation (peu de validateurs) et concurrence d’autres blockchains."
+   ],
+   "dilution": "Pas de création de nouveaux BNB : l’offre diminue à chaque destruction trimestrielle (environ 131,5 M de BNB après le 37e burn d’octobre 2026), jusqu’à un objectif de 100 M.",
+   "calendrier": [
+    {
+     "d": "2027-01",
+     "t": "38e destruction trimestrielle de BNB (auto-burn), environ 1,6 M de BNB attendus."
+    }
+   ],
+   "news": [
+    {
+     "d": "2026-01-15",
+     "t": "34e destruction trimestrielle de BNB",
+     "s": "Premier burn de 2026, dans le cadre de l’objectif de ramener l’offre à 100 M de BNB.",
+     "u": "https://cryptoslate.com/press-releases/bnb-chain-kicks-off-2026-with-its-34th-bnb-token-burn/"
+    },
+    {
+     "d": "2026-07-15",
+     "t": "36e burn : 1,62 M de BNB détruits (932 M$)",
+     "s": "L’offre totale tombe à 133,2 M de BNB.",
+     "u": "https://cryptobriefing.com/bnb-chain-36th-quarterly-token-burn/"
+    },
+    {
+     "d": "2026-10-19",
+     "t": "37e burn : 1,65 M de BNB détruits (1,2 Md$)",
+     "s": "Plus gros burn en valeur ; l’offre totale tombe à 131,5 M de BNB.",
+     "u": "https://blockonomi.com/bnb-chain-completes-37th-bnb-burn-removing-1-65m-bnb-from-supply/"
+    },
+    {
+     "d": "2026-10-29",
+     "t": "Piratage record de Binance, le BNB chute de 8 %",
+     "s": "Binance se fait voler 6,3 Md$, le plus gros vol de l’histoire des cryptos ; le BNB recule vers 693 $.",
+     "u": "https://cointelegraph.com/news/binance-hack-rattles-crypto-markets-bnb-bitcoin-slide"
+    },
+    {
+     "d": "2026-11-26",
+     "t": "BNB Chain présente une nouvelle blockchain à 100 000 transactions/s",
+     "s": "Livre blanc d’une nouvelle couche 1 avec des blocs de 200 ms, utilisant le BNB, réseau de test public prévu fin 2026 ou début 2027.",
+     "u": "https://www.thecoinrepublic.com/2026/11/26/bnb-price-surges-as-bnb-chain-unveils-new-layer-1-blockchain-targeting-over-1000/"
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Le BNB chute de plus de 10 % vers 500 $",
+     "s": "Vente générale du marché liée aux craintes quantiques après un avis de la NSA.",
+     "u": "https://www.cryptotimes.io/2026/12/03/bnb-price-falls-10-as-liquidations-reach-8-37m-in-24-hours/"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Mise à jour Jenner sur la BNB Smart Chain",
+     "s": "Elle ajoute une voie dédiée aux paiements (Payment Lane) et des horodatages à la milliseconde.",
+     "u": "https://blockchain.news/news/20261202-price-prediction-bnb-56678-holds-near-pivot-as-dec"
+    }
+   ]
+  },
+  "DOGE": {
+   "nom": "Dogecoin",
+   "type": "crypto",
+   "cg": "dogecoin",
+   "desc": [
+    "Le Dogecoin est une cryptomonnaie créée en 2013 par Billy Markus et Jackson Palmer, au départ comme une blague inspirée du mème du chien Shiba Inu « Doge ». Techniquement dérivé de Litecoin (lui-même dérivé de Bitcoin), il fonctionne en preuve de travail.",
+    "C’est le premier et le plus grand « mèmecoin ». Il sert surtout de pourboire et de moyen de paiement symbolique, mais sa valeur repose essentiellement sur la spéculation, la communauté et la popularité, notamment grâce au soutien d’Elon Musk, dont les messages font régulièrement bouger le cours.",
+    "Le réseau est miné en commun avec Litecoin (« merged mining »), ce qui le sécurise. Des ETF Dogecoin au comptant existent aux États-Unis, mais ils attirent peu de capitaux.",
+    "Risques principaux : aucune utilité économique forte, offre sans limite, dépendance aux effets de mode et aux déclarations d’Elon Musk. En 2026, le DOGE a perdu plus de la moitié de sa valeur et se situe à plus de 90 % sous son record de 2021 (0,74 $)."
+   ],
+   "dilution": "Pas d’offre maximale : 5 milliards de DOGE sont créés chaque année pour les mineurs (environ 3,3 % de l’offre, un pourcentage qui baisse lentement à mesure que l’offre grandit).",
+   "calendrier": [
+    {
+     "d": "2027",
+     "t": "Aucun déblocage : création continue d’environ 5 milliards de DOGE par an (10 000 DOGE par bloc)."
+    }
+   ],
+   "news": [
+    {
+     "d": "2026-11-21",
+     "t": "Plus bas depuis quatre ans à 0,051 $",
+     "s": "Le DOGE perd plus de 50 % depuis janvier ; les ETF Dogecoin enregistrent leur pire mois de sorties.",
+     "u": "https://www.fxstreet.com/cryptocurrencies/news/decoding-the-death-of-dogecoin-will-doge-survive-its-90-crash-202611301441"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Chute de 16 % jusqu’à 0,043 $, niveau de février 2021",
+     "s": "Liquidations en chaîne après la chute du bitcoin sous 42 000 $.",
+     "u": "https://coinstats.app/news/7691a3d28501450db61d57f24fb750893266fd2a2fddcd530b7955ad42c88f38_Dogecoin-price-drops-to-February-2021-levels-as-liquidations-and-ETF-outflows-hit/"
+    }
+   ]
+  },
+  "LINK": {
+   "nom": "Chainlink",
+   "type": "crypto",
+   "cg": "chainlink",
+   "desc": [
+    "Chainlink est un réseau d’« oracles » lancé en 2017 par Sergey Nazarov. Les blockchains ne peuvent pas lire elles-mêmes les informations du monde réel (prix, taux, résultats) : Chainlink les y transmet de façon fiable grâce à un réseau de nœuds indépendants.",
+    "C’est l’infrastructure de données la plus utilisée de la finance décentralisée : la plupart des grands protocoles de prêt et de dérivés utilisent ses flux de prix. Son protocole d’interopérabilité CCIP permet aussi de transférer des actifs entre blockchains, et il est utilisé par des banques et institutions (Swift, ANZ, Fidelity International, Infosys) pour les actifs tokenisés.",
+    "Le LINK sert à payer les opérateurs de nœuds et à les engager par le staking. Chainlink constitue depuis 2025 une « réserve stratégique » : une partie des revenus des services est convertie en LINK et mise de côté (environ 6 M de LINK en 2026).",
+    "Risques principaux : la valeur du LINK dépend de la capacité à transformer l’usage du réseau en demande pour le jeton, concurrence d’autres oracles (Pyth, Chronicle) et une part de l’offre encore détenue par l’équipe, vendue progressivement."
+   ],
+   "dilution": "Offre maximale de 1 milliard de LINK, dont environ 680 M en circulation. Le reste, détenu par Chainlink Labs, est libéré progressivement (transferts réguliers vers les plateformes d’échange), sans calendrier officiel publié.",
+   "calendrier": [
+    {
+     "d": "2027",
+     "t": "Pas de calendrier officiel : libérations périodiques des LINK non circulants détenus par Chainlink Labs."
+    }
+   ],
+   "news": [
+    {
+     "d": "2026-09",
+     "t": "CCIP 2.0 et partenariat avec Infosys",
+     "s": "Nouvelle version de CCIP pour relier blockchains publiques et privées, et intégration par Infosys pour plus de 600 banques ; la réserve atteint 6,05 M de LINK.",
+     "u": "https://cryptobriefing.com/chainlink-2026-high-whale-accumulation/"
+    },
+    {
+     "d": "2026-09-28",
+     "t": "Plus haut annuel à 14,89 $",
+     "s": "Le LINK atteint son plus haut de 2026 pendant que les gros porteurs accumulent plus de 2,5 M de LINK en dix jours.",
+     "u": "https://cryptobriefing.com/chainlink-2026-high-whale-accumulation/"
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Le LINK chute de 11 % vers 7,20 $",
+     "s": "Liquidations en chaîne après la chute du bitcoin sous 42 000 $.",
+     "u": "https://pro.edgex.exchange/en-US/news/article/chainlink-link-price-drops-liquidations"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Les données boursières du NYSE diffusées sur plus de 70 blockchains",
+     "s": "Trois flux de données en temps réel du NYSE sont en production via Chainlink DataLink, couvrant plus de 30 000 Md$ d’actions et d’ETF américains.",
+     "u": "https://bsc.news/news/chainlink-link-nyse-stock-data-live"
+    }
+   ]
+  },
+  "XNVDA": {
+   "nom": "Nvidia (action tokenisée)",
+   "type": "action",
+   "ticker": "NVDA",
+   "actions": 24100000000,
+   "actionsDate": "2026-08-21",
+   "actionsNote": "Environ 24,1 milliards d’actions (rapport trimestriel 10-Q) ; le nombre baisse lentement grâce aux rachats d’actions massifs.",
+   "desc": [
+    "XNVDA est une version tokenisée de l’action Nvidia (Nasdaq : NVDA), échangeable 24 h/24 sur OKX. Chaque jeton suit le cours d’une action Nvidia et est adossé à de vraies actions conservées par l’émetteur. Tu n’as pas les droits d’un actionnaire direct (vote), mais tu es exposé au même prix.",
+    "Nvidia, fondée en 1993 par Jensen Huang, conçoit des processeurs graphiques (GPU). D’abord connue pour le jeu vidéo, elle est devenue le principal fournisseur de puces pour l’intelligence artificielle : ses systèmes (Blackwell, Rubin) équipent la plupart des centres de données des géants du cloud et des laboratoires d’IA. C’est l’une des plus grosses capitalisations boursières du monde.",
+    "Elle gagne de l’argent en vendant ces puces et systèmes complets (réseau, logiciels CUDA) avec des marges très élevées (plus de 70 %). Le centre de données représente plus de 90 % de son chiffre d’affaires, qui a plus que doublé sur un an en 2026 (115,8 Md$ au trimestre clos fin octobre). Elle reverse beaucoup d’argent aux actionnaires via des rachats d’actions et un dividende de 0,25 $ par trimestre.",
+    "En novembre 2026, une crise de gouvernance a secoué l’entreprise : Jensen Huang a démissionné pour manquements au code de conduite, avant d’être rétabli comme PDG douze jours plus tard.",
+    "Risques principaux : dépendance aux dépenses d’IA de quelques grands clients, restrictions d’exportation vers la Chine, concurrence (AMD, puces maison de Google, Amazon…), valorisation élevée et risque lié à la gouvernance."
+   ],
+   "dilution": "Pas de dilution nette : les rachats d’actions (plus de 20 Md$ par trimestre, 227 Md$ d’autorisation restante) dépassent les actions émises pour rémunérer les salariés, ce qui fait baisser lentement le nombre d’actions.",
+   "calendrier": [
+    {
+     "d": "2026-12",
+     "t": "Versement du dividende trimestriel de 0,25 $ par action le 23 décembre."
+    },
+    {
+     "d": "2027-02",
+     "t": "Résultats du 4e trimestre de l’exercice 2027 (prévision : 130 Md$ de chiffre d’affaires)."
+    }
+   ],
+   "news": [
+    {
+     "d": "2026-02-25",
+     "t": "Exercice 2026 : chiffre d’affaires record de 68,1 Md$ au 4e trimestre",
+     "s": "+73 % sur un an, 215,9 Md$ sur l’année.",
+     "u": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026"
+    },
+    {
+     "d": "2026-05-20",
+     "t": "1er trimestre : 81,6 Md$, dividende multiplié par 25",
+     "s": "Chiffre d’affaires +85 % ; dividende relevé de 0,01 $ à 0,25 $ par trimestre et 80 Md$ de rachats d’actions supplémentaires autorisés.",
+     "u": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027"
+    },
+    {
+     "d": "2026-08-26",
+     "t": "2e trimestre : 96,2 Md$ de chiffre d’affaires",
+     "s": "+106 % sur un an, dont 89 Md$ pour les centres de données ; 26 Md$ rendus aux actionnaires.",
+     "u": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx"
+    },
+    {
+     "d": "2026-11-12",
+     "t": "Démission de Jensen Huang, l’action chute de plus de 10 %",
+     "s": "Le fondateur quitte la direction pour manquements au code de conduite ; la directrice financière Colette Kress devient PDG par intérim.",
+     "u": "https://www.ibtimes.co.uk/nvidia-shares-plunge-jensen-huang-resigns-1831919"
+    },
+    {
+     "d": "2026-11-17",
+     "t": "3e trimestre : 115,8 Md$ (+103 %), 150 Md$ de rachats en plus",
+     "s": "Bénéfice net de 65,3 Md$, prévision de 130 Md$ pour le trimestre suivant ; 150 Md$ ajoutés au programme de rachat d’actions.",
+     "u": "https://www.globenewswire.com/news-release/2026/11/17/3405200/0/en/nvidia-announces-financial-results-for-third-quarter-fiscal-202.html"
+    },
+    {
+     "d": "2026-11-18",
+     "t": "Arrêt des livraisons de puces Hopper en Chine",
+     "s": "Nvidia cesse d’expédier ces puces autorisées, qui avaient rapporté 2,4 Md$ au 3e trimestre.",
+     "u": "https://www.businesstoday.in/technology/news/story/nvidias-2-4-billion-china-chip-business-hits-pause-interim-ceo-confirms-shipment-halt-568089-2026-11-18"
+    },
+    {
+     "d": "2026-11-23",
+     "t": "Jensen Huang rétabli comme PDG, l’action bondit de 31,5 %",
+     "s": "Le conseil le réintègre à l’unanimité ; la capitalisation gagne environ 952 Md$ en une séance.",
+     "u": "https://qz.com/how-nvidia-jensen-huang-crisis-unfolded"
     }
    ]
   }
