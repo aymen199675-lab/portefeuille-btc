@@ -301,7 +301,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.23.1</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.23.2</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -626,7 +626,7 @@ async function fetchTD(list){
   return out}
 const formulaOf=sym=>{const a=S.assets[sym]||S.watch?.[sym]||{};return a.tv||tvDefault(sym,a.cat)};
 function formulasInUse(){const L=ledger();const set=new Set(['BINANCE:BTCUSDT','BINANCE:EURUSDT']);for(const w of Object.keys(S.watch||{}))set.add(formulaOf(w));for(const a of Object.values(S.alerts||{}))if(a.on&&!a.hit)set.add(formulaOf(a.sym));for(const w in L.PW)for(const s in L.PW[w])if(L.PW[w][s].qty>0)set.add(formulaOf(s));return [...set]}
-let okAt=0,tdAt=0,histAt=0,ptrDown=false,rPend=false;
+let okAt=0,tdAt=0,histAt=0,ptrDown=false,rPend=false;let XH=null;
 addEventListener('pointerdown',()=>{ptrDown=true},true);addEventListener('pointerup',()=>{ptrDown=false;if(rPend){rPend=false;setTimeout(render,250)}},true);addEventListener('pointercancel',()=>{ptrDown=false},true);
 async function refresh(extra=[],auto=false){
   if(running)return;running=true;if(!auto)$('sync').innerHTML='<span class="spin"></span>';const t0=Date.now();
@@ -1426,11 +1426,13 @@ function drawCandles(svg,W,H,P,raw,tf,cv,show,setPts){
     $('cho').innerHTML=`O ${f(c.o)} · H ${f(c.h)} · B ${f(c.l)} · C <span class="${c.c>=c.o?'up':'down'}">${f(c.c)}</span>`};
   sel(n-1);
   const q=id=>svg.querySelector('#'+id),tag=(r,t,txt,cxp,cyp,anchor)=>{t.textContent=txt;const w=t.getComputedTextLength()+10;let x0=anchor==='end'?cxp-w:cxp-w/2;x0=Math.max(0,Math.min(W-w,x0));r.setAttribute('x',x0);r.setAttribute('width',w);r.setAttribute('y',cyp-9);t.setAttribute('x',anchor==='end'?x0+w-5:x0+w/2);t.setAttribute('y',cyp+4)};
-  const mv=e=>{const r=svg.getBoundingClientRect(),pt=e.touches?e.touches[0]:e,px=pt.clientX-r.left,py=Math.max(P.t,Math.min(H-P.b,(pt.clientY-r.top)*H/r.height));const i=Math.max(0,Math.min(n-1,Math.round((px-P.l)/sw-.5-(N-n))));
-    const x=cx(i),v=hi-(py-P.t)/(H-P.t-P.b)*(hi-lo);q('xh').setAttribute('visibility','visible');q('xv').setAttribute('x1',x);q('xv').setAttribute('x2',x);q('xl').setAttribute('y1',py);q('xl').setAttribute('y2',py);
+  const mv=e=>{const r=svg.getBoundingClientRect(),pt=e.touches?e.touches[0]:e,px=pt.clientX-r.left,py=Math.max(P.t,Math.min(H-P.b,(pt.clientY-r.top)*H/r.height));const i=Math.max(0,Math.min(n-1,Math.round((px-P.l)/sw-.5-(N-n))));XH={t:C[i].t,py,tf};put(i,py)};
+  const put=(i,py)=>{const x=cx(i),v=hi-(py-P.t)/(H-P.t-P.b)*(hi-lo);q('xh').setAttribute('visibility','visible');q('xv').setAttribute('x1',x);q('xv').setAttribute('x2',x);q('xl').setAttribute('y1',py);q('xl').setAttribute('y2',py);
     tag(q('xpr'),q('xpt'),fmtCur(v),W-P.r,py,'end');tag(q('xdr'),q('xdt'),new Date(C[i].t).toLocaleString('fr-FR',/h$/.test(tf)?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:/M$/.test(tf)?{month:'long',year:'numeric'}:{weekday:'short',day:'numeric',month:'short',year:'2-digit'}),x,H-10,'middle');sel(i)};
-  const lv=()=>{q('xh')?.setAttribute('visibility','hidden');sel(n-1)};
-  svg.onpointermove=mv;svg.onpointerdown=mv;svg.onpointerleave=lv;svg.onpointerup=e=>{if(e.pointerType!=='mouse')lv()};svg.ontouchmove=e=>{mv(e)};svg.style.touchAction='pan-y'}
+  const lv=()=>{XH=null;q('xh')?.setAttribute('visibility','hidden');sel(n-1)};
+  // Le graphique se redessine à chaque mise à jour des prix : on garde le réticule là où est le doigt, sinon la valeur affichée saute entre la bougie touchée et la valeur actuelle
+  if(XH&&XH.tf===tf){const i=C.findIndex(c=>c.t===XH.t);if(i>=0)put(i,XH.py);else XH=null}
+  svg.onpointermove=mv;svg.onpointerdown=mv;svg.onpointerleave=lv;svg.onpointerup=e=>{if(e.pointerType!=='mouse')lv()};svg.ontouchmove=e=>{mv(e)};svg.ontouchend=lv;svg.style.touchAction='pan-y'}
 function drawDonut(){
   if($('v-pos').hidden||$('pfpie').hidden)return;
   const one=CFG.view!=='all';const m=one&&CFG.pie==='wallet'?'asset':CFG.pie;for(const b of $('pmode').children){b.setAttribute('aria-pressed',b.dataset.m===m);if(b.dataset.m==='wallet')b.hidden=one}
