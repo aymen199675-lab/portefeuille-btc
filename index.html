@@ -279,7 +279,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     <div id="v-watch" hidden></div>
   </section>
   <section id="v-cot" hidden>
-    <div class="pgh"><h2>Rapport COT</h2><p class="nm">Positionnement des grands investisseurs sur les marchés à terme, publié chaque semaine par la CFTC.</p></div>
+    <div class="pgh"><h2>Rapport COT</h2><p class="nm">Positionnement des grands investisseurs sur les marchés à terme, publié deux fois par semaine par la CFTC.</p></div>
     <div class="cotbar"><label for="cota">Actif</label><select id="cota"></select></div>
     <div id="cotb"><p class="nm">Chargement du rapport COT…</p></div>
   </section>
@@ -880,7 +880,7 @@ async function dChart(){const sym=dSym;$('dtv').innerHTML='';
   catch(e){$('dtv').innerHTML='<p class="nm" style="padding:14px">Graphique TradingView indisponible.</p>'}}
 $('dclose').onclick=()=>{$('ddlg').close();$('dtv').innerHTML=''};
 
-// ---------- rapport COT (CFTC, actualisé chaque semaine) ----------
+// ---------- rapport COT (CFTC, publié deux fois par semaine) ----------
 const COT_A=[
  ['BTC','Bitcoin','tff',"cftc_contract_market_code='133741'"],
  ['ETH','Ethereum','tff',"cftc_contract_market_code='146021'"],
@@ -897,7 +897,7 @@ const COT_SNAP={d:'2026-12-08',D:['2026-08-25','2026-09-01','2026-09-08','2026-0
  A:{"BTC":{"L":[4700,4800,5000,4500,5000,5100,5200,5100,4900,4700,4400,3900,3900,3500,3700,3400],"S":[1800,1100,1200,1800,1800,1500,1600,1400,1900,2000,2000,2000,1600,2300,2800,1400],"N":[2900,3700,3700,2800,3200,3600,3500,3600,3000,2800,2400,2000,2300,1200,963,1900],"PL":[5,18,20,1,24,26,28,28,22,11,1,1,1,1,3,1],"PS":[76,57,63,74,76,68,70,63,78,82,80,82,61,86,97,47]},"ETH":{"L":[1300,1300,1600,1400,1800,1700,1800,1700,1600,1300,1000,848,1100,1300,1900,791],"S":[3500,2700,3300,3300,3300,2900,2400,2400,2900,2500,2800,2900,2900,3200,3800,4700],"N":[-2200,-1400,-1700,-1900,-1500,-1200,-589,-671,-1300,-1200,-1800,-2000,-1900,-1900,-1900,-3900],"PL":[20,20,28,24,38,36,38,36,28,20,7,1,16,32,57,1],"PS":[78,68,72,72,70,63,55,53,61,55,59,61,63,66,80,99]},"SOL":{"L":[784,800,833,781,872,867,948,893,866,807,605,507,445,394,475,365],"S":[785,993,1100,1100,1200,1100,1200,802,764,960,788,686,475,626,663,377],"N":[-1,-193,-271,-338,-360,-257,-227,91,102,-153,-183,-179,-30,-232,-188,-12],"PL":[51,55,70,50,78,78,88,84,78,61,9,3,1,1,7,1],"PS":[1,7,13,14,20,16,18,3,1,11,5,1,1,3,5,1]},"XRP":{"L":[1100,1000,1100,908,1300,1200,1200,1000,981,921,868,671,592,535,573,473],"S":[269,208,206,352,464,580,611,620,717,766,802,808,868,1100,1000,1200],"N":[843,802,846,556,793,603,546,414,264,155,66,-137,-276,-529,-431,-682],"PL":[91,78,84,64,99,97,95,80,70,66,57,11,1,1,3,1],"PS":[9,7,5,16,20,43,43,43,59,66,70,70,74,99,97,99]},"SP500":{"L":[1163300,1153400,1150300,1139400,1118100,1102100,1104500,1107500,1097300,1107000,1105900,1112800,1122300,1143500,1151700,1130500],"S":[216500,225900,242500,239800,183200,200800,200100,195000,202800,189500,188300,203000,230800,235300,220100,205000],"N":[946800,927500,907800,899600,934900,901300,904400,912500,894500,917500,917600,909800,891500,908200,931600,925500],"PL":[66,43,36,30,14,7,11,14,5,14,14,24,30,39,47,32],"PS":[57,80,97,95,3,30,30,26,39,13,11,45,93,95,78,53]},"NDX":{"L":[109500,108600,111200,105800,105700,107800,113300,114100,111900,108400,111500,110200,115500,121900,121800,116500],"S":[36500,37000,35900,38900,34400,39200,38600,37900,32500,41400,36700,35200,29500,32500,37000,32900],"N":[73000,71600,75200,66900,71300,68600,74700,76200,79400,67100,74800,75000,86000,89500,84800,83600],"PL":[45,41,61,26,26,43,80,82,72,45,68,61,89,99,97,86],"PS":[76,80,64,93,49,95,88,82,32,97,68,47,7,32,70,39]},"VIX":{"L":[49700,53900,53000,50300,46100,42100,40200,47300,52600,50600,54500,54700,64600,84000,89600,79100],"S":[72600,84900,90400,103000,101500,108600,120800,124600,110100,95100,90000,60200,53500,37600,33400,42200],"N":[-22900,-31000,-37400,-52700,-55400,-66500,-80600,-77300,-57500,-44400,-35500,-5500,11100,46500,56200,36900],"PL":[30,49,45,32,14,5,1,22,53,41,66,68,88,99,99,95],"PS":[41,82,89,99,97,99,99,99,95,86,74,18,11,3,1,9]},"OR":{"L":[163200,152400,149000,145800,139300,134700,130200,128500,124500,124400,123400,129800,123100,122600,121300,126200],"S":[11900,11600,9400,8800,8000,10200,15400,17500,15800,16900,19100,15400,18800,22100,28700,24200],"N":[151300,140800,139500,137100,131300,124400,114800,111100,108700,107400,104300,114400,104300,100500,92600,102000],"PL":[88,78,76,72,63,51,43,36,20,20,14,47,14,14,11,41],"PS":[7,7,3,1,1,11,18,27,22,28,41,20,41,63,88,74]},"DXY":{"L":[15900,17700,18000,17500,18900,20500,22800,20500,19300,18900,18700,18600,21900,21800,21800,23600],"S":[1800,1400,1700,1700,2200,2500,3700,2300,2300,2200,1800,2200,3100,3400,2200,1800],"N":[14000,16200,16300,15800,16800,18000,19100,18200,17000,16700,16800,16400,18800,18400,19600,21700],"PL":[72,78,78,74,82,88,95,84,76,72,70,68,89,88,88,97],"PS":[22,9,18,22,53,72,78,61,59,55,28,57,76,78,59,26]}}};
 let cotC={},cotData=null,cotBusy=null,cotCharts={};
 function cotLoadCache(){try{return JSON.parse(localStorage.getItem('pfbtc_cot')||'null')}catch(e){return null}}
-function pctl(arr,i){const w=arr.slice(Math.max(0,i-51),i+1),x=arr[i];if(w.length<2)return 50;return Math.round(w.filter(v=>v<x).length/(w.length-1)*100)}
+function pctl(arr,i,D){const t=Date.parse(D[i])-365*864e5;let j=i;while(j>0&&Date.parse(D[j-1])>t)j--;const w=arr.slice(j,i+1),x=arr[i];if(w.length<2)return 50;return Math.round(w.filter(v=>v<x).length/(w.length-1)*100)}
 async function cotFetchOne(a){
   const [k,,ds,where]=a,since=new Date(Date.now()-75*7*864e5).toISOString().slice(0,10);
   const q=new URLSearchParams({'$where':`(${where}) AND report_date_as_yyyy_mm_dd >= '${since}T00:00:00'`,'$order':'report_date_as_yyyy_mm_dd ASC','$limit':'3000'});
@@ -909,7 +909,7 @@ async function cotFetchOne(a){
   const g={};for(const x of rows){const c=x.cftc_contract_market_code||x.market_and_exchange_names;(g[c]??=[]).push(x)}
   let best=null,bs=-1;for(const c in g){const l=g[c],nm=String(l[0].market_and_exchange_names||'').toUpperCase(),sc=(+l[l.length-1].open_interest_all||0)*(/MICRO|NANO/.test(nm)?.001:1)+l.length;if(sc>bs){bs=sc;best=l}}
   const D=[],L=[],S=[];for(const x of best){const d=String(x.report_date_as_yyyy_mm_dd).slice(0,10);if(D.at(-1)===d)continue;D.push(d);L.push(Math.round(+x[fl]||0));S.push(Math.round(+x[fs]||0))}
-  const N=L.map((v,i)=>v-S[i]),PL=L.map((_,i)=>pctl(L,i)),PS=S.map((_,i)=>pctl(S,i)),n=Math.min(16,D.length),cut=x=>x.slice(-n);
+  const N=L.map((v,i)=>v-S[i]),PL=L.map((_,i)=>pctl(L,i,D)),PS=S.map((_,i)=>pctl(S,i,D)),n=Math.min(16,D.length),cut=x=>x.slice(-n);
   return {D:cut(D),L:cut(L),S:cut(S),N:cut(N),PL:cut(PL),PS:cut(PS),name:best[0].market_and_exchange_names||''}}
 async function cotRefresh(force){
   const c=cotLoadCache();
@@ -924,21 +924,26 @@ const cdec=s=>s.replace('.',',');
 function cfv(v,sign){const a=Math.abs(v),s=v<0?'−':(sign&&v>0?'+':'');let t;if(a>=1e6)t=cdec((a/1e6).toFixed(2))+' M';else if(a>=1e4)t=cdec((a/1e3).toFixed(1))+' k';else t=Math.round(a).toLocaleString('fr-FR');return s+t}
 function cpc(p){if(!isFinite(p))return '—';const a=Math.abs(p);return (p>0?'+':p<0?'−':'')+cdec(String(a>=10?Math.round(a):Math.round(a*10)/10))+' %'}
 function ctag(p){return p<=10?['Extrême bas','w']:p>=90?['Extrême haut','w']:p<=25?['Bas','']:p>=75?['Élevé','']:['Neutre','']}
-const cdate=d=>new Date(cFri(d)+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
-const cFri=d=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+((5-x.getUTCDay()+7)%7));return x.toISOString().slice(0,10)};
+// Date de publication CFTC à partir de la date des positions : depuis le 16/12/2026, positions du lundi publiées le mercredi
+// et positions du mercredi publiées le vendredi ; avant, positions du mardi publiées le vendredi. Reports connus (jours fériés) dans COT_PUB.
+const COT_PUB={'2026-12-30':'2027-01-04'};
+const cPub=d=>{if(COT_PUB[d])return COT_PUB[d];const x=new Date(d+'T12:00:00Z'),w=x.getUTCDay();x.setUTCDate(x.getUTCDate()+(w===1||w===3?2:(5-w+7)%7||7));return x.toISOString().slice(0,10)};
+const cdate=d=>new Date(cPub(d)+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
+const cper=d=>{const a=new Date(d+'T12:00:00Z'),b=new Date(cPub(d)+'T12:00:00Z'),o={day:'numeric',month:'short'};
+  return 'du '+(a.getUTCMonth()===b.getUTCMonth()?a.getUTCDate():a.toLocaleDateString('fr-FR',o))+' au '+b.toLocaleDateString('fr-FR',o)};
 const cdm2=d=>new Date(d+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short'});
-const cdm=d0=>{const d=cFri(d0);return d.slice(8,10)+'/'+d.slice(5,7)};
+const cdm=d0=>{const d=cPub(d0);return d.slice(8,10)+'/'+d.slice(5,7)};
 function cotRead(d){const i=d.N.length-1,pl=d.PL[i],ps=d.PS[i],dn=d.N[i]-d.N[i-1];
-  let s=d.N[i]>=0?'Position nette acheteuse':'Position nette vendeuse';s+=dn>0?', en hausse cette semaine.':dn<0?', en baisse cette semaine.':', stable.';
+  let s=d.N[i]>=0?'Position nette acheteuse':'Position nette vendeuse';s+=dn>0?', en hausse depuis le rapport précédent.':dn<0?', en baisse depuis le rapport précédent.':', stable.';
   if(pl<=10)s+=' Longs au plus bas sur un an.';else if(pl>=90)s+=' Longs au plus haut sur un an.';
   if(ps<=10)s+=' Shorts au plus bas sur un an.';else if(ps>=90)s+=' Shorts au plus haut sur un an.';return s}
 function cotLast(d){return (d?.A?.BTC?.D||[]).at(-1)||''}
 function cotSeenSet(d){if(d&&d>(CFG.cotSeen||'')){CFG.cotSeen=d}if(CFG.cotNew&&CFG.cotNew<=CFG.cotSeen)CFG.cotNew='';saveCfg();cotBadge()}
 function cotFound(d){if(!d)return;if(!CFG.cotSeen){CFG.cotSeen=d;saveCfg();return}
-  if(d>CFG.cotSeen&&d!==CFG.cotNew){CFG.cotNew=d;saveCfg();cotBadge();notify('Rapport COT','nouveau rapport du vendredi '+cdate(d)+' disponible')}}
+  if(d>CFG.cotSeen&&d!==CFG.cotNew){CFG.cotNew=d;saveCfg();cotBadge();notify('Rapport COT','nouveau rapport publié le '+cdate(d)+' ('+cper(d)+') disponible')}}
 function cotBadge(){try{cotBadge0()}catch(e){}}
 function cotBadge0(){const d=CFG.cotNew,on=!!d&&$('v-cot').hidden;$('t-cot').classList.toggle('nw',on);$('cnew').hidden=!on;
-  if(on)$('cnew').innerHTML=`<span class="bdot"></span><span><b>Nouveau rapport COT</b><small>Rapport du vendredi ${esc(cdate(d))} · positions au ${esc(cdm2(d))}</small></span><span class="nm">Voir ›</span>`}
+  if(on)$('cnew').innerHTML=`<span class="bdot"></span><span><b>Nouveau rapport COT</b><small>Publié le ${esc(cdate(d))} · ${esc(cper(d))}</small></span><span class="nm">Voir ›</span>`}
 async function cotCheck(){try{if(document.hidden)return;const q=new URLSearchParams({'$select':'report_date_as_yyyy_mm_dd','$where':"cftc_contract_market_code='133741'",'$order':'report_date_as_yyyy_mm_dd DESC','$limit':'1'});
   const r=await fetch(`https://publicreporting.cftc.gov/resource/gpe5-46if.json?${q}`);if(!r.ok)return;const j=await r.json();cotFound(String(j?.[0]?.report_date_as_yyyy_mm_dd||'').slice(0,10))}catch(e){}}
 setTimeout(cotCheck,8000);setInterval(cotCheck,2*36e5);
@@ -955,14 +960,14 @@ async function cotRender(){
   const gauge=(l,p,col)=>{const [t,w]=ctag(p);return `<div class="cg"><div class="cgh"><span>${l}<span class="ptag ${w}">${t}</span></span><b>${p} %</b></div><div class="pt"><div class="z" style="left:0;width:10%;border-radius:5px 0 0 5px"></div><div class="z" style="left:90%;width:10%;border-radius:0 5px 5px 0"></div><div class="mk" style="left:${p}%;background:${col}"></div></div></div>`};
   const live=cotData.src==='live',last=d.D[i];
   const over=COT_A.map(([kk,nm])=>{const x=cotData.A[kk];if(!x||x.N.length<2)return '';const j=x.N.length-1,dn=x.N[j]-x.N[j-1],[t,w]=ctag(x.PL[j]);return `<button class="cov${kk===k?' on':''}" data-a="cot" data-k="${kk}"><span class="cn">${esc(nm)}</span><span class="cv">${cfv(x.N[j],true)}</span><span class="${cls(dn)||'nm'} cd">${dn>0?'▲':dn<0?'▼':'•'} ${cfv(Math.abs(dn))}</span><span class="ptag ${w}">${x.PL[j]} %</span></button>`}).join('');
-  b.innerHTML=`<div class="cothd"><div><div class="eb">${k==='OR'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport du vendredi</div><div class="cdt">${cdate(last)}</div><div class="eb">positions au ${cdm2(last)}</div></div></div>
-  <div class="ckg">${tile('w','Position nette',cfv(N0,true),np,'Sem. préc. : '+cfv(N1,true)+' · variation '+cfv(N0-N1,true))}${tile('','Longs',cfv(d.L[i]),d.L[i-1]?dl/d.L[i-1]*100:0,cfv(dl,true)+' contrats')}${tile('','Shorts',cfv(d.S[i]),d.S[i-1]?dsv/d.S[i-1]*100:0,cfv(dsv,true)+' contrats')}</div>
+  b.innerHTML=`<div class="cothd"><div><div class="eb">${k==='OR'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport publié le</div><div class="cdt">${cdate(last)}</div><div class="eb">${cper(last)} · positions au ${cdm2(last)}</div></div></div>
+  <div class="ckg">${tile('w','Position nette',cfv(N0,true),np,'Rapport préc. : '+cfv(N1,true)+' · variation '+cfv(N0-N1,true))}${tile('','Longs',cfv(d.L[i]),d.L[i-1]?dl/d.L[i-1]*100:0,cfv(dl,true)+' contrats')}${tile('','Shorts',cfv(d.S[i]),d.S[i-1]?dsv/d.S[i-1]*100:0,cfv(dsv,true)+' contrats')}</div>
   <p class="cread">${cotRead(d)}</p>
-  <div class="card cch"><h3>Position nette</h3><p class="nm">Longs − shorts, en contrats, ${d.N.length} semaines</p><div class="cbox"><canvas id="cc1"></canvas></div></div>
+  <div class="card cch"><h3>Position nette</h3><p class="nm">Longs − shorts, en contrats, ${d.N.length} derniers rapports</p><div class="cbox"><canvas id="cc1"></canvas></div></div>
   <div class="card cch"><h3>Longs et shorts</h3><div class="clg"><span><i style="background:#338ced"></i>Longs</span><span><i style="background:#f47230"></i>Shorts (pointillés)</span></div><div class="cbox"><canvas id="cc2"></canvas></div></div>
-  <div class="card cch"><h3>Percentiles sur 52 semaines</h3><p class="nm">0 = plus bas de l'année, 100 = plus haut. Zones grisées : extrêmes.</p>${gauge('Longs',d.PL[i],'#338ced')}${gauge('Shorts',d.PS[i],'#f47230')}<div class="csc"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><div class="cbox"><canvas id="cc0"></canvas></div></div>
-  <div class="card"><h3>Vue d'ensemble</h3><p class="nm">Position nette, variation de la semaine et percentile des longs</p><div class="covl">${over}</div></div>
-  <p class="nm csrc">Source : CFTC, Commitments of Traders (${k==='OR'?'Disaggregated, Managed Money':'Traders in Financial Futures, Asset Managers'}), futures seuls. ${live?`Données officielles, actualisées automatiquement chaque semaine (publication le vendredi, positions du mardi). Dernière vérification : ${new Date(cotData.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}.`:'CFTC injoignable : instantané embarqué affiché. Il sera remplacé dès la prochaine connexion.'} <button class="lnk" data-a="cotre">Actualiser</button></p>`;
+  <div class="card cch"><h3>Percentiles sur 1 an</h3><p class="nm">0 = plus bas de l'année, 100 = plus haut. Zones grisées : extrêmes.</p>${gauge('Longs',d.PL[i],'#338ced')}${gauge('Shorts',d.PS[i],'#f47230')}<div class="csc"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><div class="cbox"><canvas id="cc0"></canvas></div></div>
+  <div class="card"><h3>Vue d'ensemble</h3><p class="nm">Position nette, variation depuis le rapport précédent et percentile des longs</p><div class="covl">${over}</div></div>
+  <p class="nm csrc">Source : CFTC, Commitments of Traders (${k==='OR'?'Disaggregated, Managed Money':'Traders in Financial Futures, Asset Managers'}), futures seuls. ${live?`Données officielles, actualisées automatiquement (publication le mercredi pour les positions du lundi, et le vendredi pour celles du mercredi). Dernière vérification : ${new Date(cotData.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}.`:'CFTC injoignable : instantané embarqué affiché. Il sera remplacé dès la prochaine connexion.'} <button class="lnk" data-a="cotre">Actualiser</button></p>`;
   try{await loadChart()}catch(e){for(const id of ['cc0','cc1','cc2'])$(id).parentNode.innerHTML='<p class="nm">Graphiques indisponibles hors ligne.</p>';return}
   if($('cota').value!==k)return;
   const tick='#8a919c',grid='#1b2027',axis='#2c333d',B='#338ced',O='#f47230',R='#ea3943',surf='#111418',labels=d.D.map(cdm),last_=d.N.length-1;
