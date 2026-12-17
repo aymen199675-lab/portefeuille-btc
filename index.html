@@ -301,7 +301,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.23.3</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.23.4</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -600,17 +600,19 @@ function route(s){
   return {src:'td',k:tk}}
 
 // ---------- prix en direct ----------
+// Toute requête de cours abandonne au bout de 10 s : une source qui ne répond pas ne doit plus bloquer toutes les mises à jour
+const tfetch=(u,o={})=>fetch(u,{...o,signal:AbortSignal.timeout?AbortSignal.timeout(10e3):undefined});
 // Derniers cours connus gardés sur l'appareil : à l'ouverture (ou au rechargement), les positions gardent leur dernier cours au lieu de retomber sur le prix d'achat le temps que les cours arrivent
 const QK='pfbtc_q',Q=(()=>{try{const o=JSON.parse(localStorage.getItem(QK)||'{}'),out={};for(const k in o)if(o[k]?.v>0&&Date.now()-o[k].at<7*864e5)out[k]=o[k];return out}catch(e){return {}}})();let qSaved=0;
 let bnAll=null,lastRun=0,running=false,lastErr='';
 let bnSet=null,bnOpen={d:'',m:{}},okRef={d:'',m:{}};
 async function fetchBinance(keys){
-  if(!bnSet){const r=await fetch('https://api.binance.com/api/v3/ticker/price');if(!r.ok)throw new Error('Binance '+r.status);bnSet=new Set((await r.json()).map(x=>x.symbol))}
+  if(!bnSet){const r=await tfetch('https://api.binance.com/api/v3/ticker/price');if(!r.ok)throw new Error('Binance '+r.status);bnSet=new Set((await r.json()).map(x=>x.symbol))}
   const ks=[...new Set(keys)].filter(k=>bnSet.has(k));bnAll={};if(!ks.length)return;
   // ouverture de la bougie daily (0 h UTC), chargée une fois par jour
   const day=new Date().toISOString().slice(0,10);if(bnOpen.d!==day)bnOpen={d:day,m:{}};const miss=ks.filter(k=>!(k in bnOpen.m));
-  for(let i=0;i<miss.length;i+=100){try{const r=await fetch('https://api.binance.com/api/v3/ticker/tradingDay?type=MINI&symbols='+encodeURIComponent(JSON.stringify(miss.slice(i,i+100))));if(r.ok)for(const x of await r.json())bnOpen.m[x.symbol]=parseFloat(x.openPrice)}catch(e){}}
-  for(let i=0;i<ks.length;i+=100){const r=await fetch('https://api.binance.com/api/v3/ticker/price?symbols='+encodeURIComponent(JSON.stringify(ks.slice(i,i+100))));if(!r.ok)throw new Error('Binance '+r.status);
+  for(let i=0;i<miss.length;i+=100){try{const r=await tfetch('https://api.binance.com/api/v3/ticker/tradingDay?type=MINI&symbols='+encodeURIComponent(JSON.stringify(miss.slice(i,i+100))));if(r.ok)for(const x of await r.json())bnOpen.m[x.symbol]=parseFloat(x.openPrice)}catch(e){}}
+  for(let i=0;i<ks.length;i+=100){const r=await tfetch('https://api.binance.com/api/v3/ticker/price?symbols='+encodeURIComponent(JSON.stringify(ks.slice(i,i+100))));if(!r.ok)throw new Error('Binance '+r.status);
     for(const x of await r.json()){const v=parseFloat(x.price);bnAll[x.symbol]={v,o:bnOpen.m[x.symbol]||v}}}}
 async function fetchTD(list){
   if(!list.length)return {};
@@ -618,7 +620,7 @@ async function fetchTD(list){
   const out={};
   for(let i=0;i<list.length;i+=8){
     const part=list.slice(i,i+8);
-    const r=await fetch('https://api.twelvedata.com/quote?symbol='+encodeURIComponent(part.join(','))+'&apikey='+encodeURIComponent(CFG.tdkey));
+    const r=await tfetch('https://api.twelvedata.com/quote?symbol='+encodeURIComponent(part.join(','))+'&apikey='+encodeURIComponent(CFG.tdkey));
     const j=await r.json();
     if(j.code&&j.status==='error')throw new Error(j.message||'erreur');
     const one=x=>x&&x.close?{v:parseFloat(x.close),o:parseFloat(x.open)||parseFloat(x.previous_close)||parseFloat(x.close),src:'Twelve Data'}:null;
@@ -629,20 +631,25 @@ const formulaOf=sym=>{const a=S.assets[sym]||S.watch?.[sym]||{};return a.tv||tvD
 function formulasInUse(){const L=ledger();const set=new Set(['BINANCE:BTCUSDT','BINANCE:EURUSDT']);for(const w of Object.keys(S.watch||{}))set.add(formulaOf(w));for(const a of Object.values(S.alerts||{}))if(a.on&&!a.hit)set.add(formulaOf(a.sym));for(const w in L.PW)for(const s in L.PW[w])if(L.PW[w][s].qty>0)set.add(formulaOf(s));return [...set]}
 let okAt=0,tdAt=0,histAt=0,ptrDown=false,rPend=false;let XH=null;
 addEventListener('pointerdown',()=>{ptrDown=true},true);addEventListener('pointerup',()=>{ptrDown=false;if(rPend){rPend=false;setTimeout(render,250)}},true);addEventListener('pointercancel',()=>{ptrDown=false},true);
-async function refresh(extra=[],auto=false){
-  if(running)return;running=true;if(!auto)$('sync').innerHTML='<span class="spin"></span>';const t0=Date.now();
+let runAt=0,bmAt=0;
+// Une erreur ou une requête bloquée ne peut plus arrêter les mises à jour de prix pour toute la session
+async function refresh(extra=[],auto=false){if(running&&Date.now()-runAt<30e3)return;running=true;runAt=Date.now();try{await refresh0(extra,auto)}catch(e){}finally{running=false}}
+async function refresh0(extra=[],auto=false){
+  if(!auto)$('sync').innerHTML='<span class="spin"></span>';const t0=Date.now();
   const forms=[...formulasInUse(),...extra];
   const need=new Set();for(const f of forms){try{for(const s of syms(parse(f)))need.add(s)}catch(e){}}
   const errs=[];
   // OKX (actions tokenisées, etc.) avec repli sur l'action sous-jacente via Twelve Data
   const okx=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='okx');const okMiss=[];
-  if(!auto||t0-okAt>=5e3){okAt=t0;for(const [s,r] of okx){try{let j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();if(!(parseFloat(j?.data?.[0]?.last)>0)&&/-USDC$/.test(r.k)){r.k=r.k.replace(/-USDC$/,'-USDT');j=await (await fetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json()}const v=parseFloat(j?.data?.[0]?.last);
+  if(!auto||t0-okAt>=5e3){okAt=t0;await Promise.all(okx.map(async([s,r])=>{try{let j=await (await tfetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json();if(!(parseFloat(j?.data?.[0]?.last)>0)&&/-USDC$/.test(r.k)){r.k=r.k.replace(/-USDC$/,'-USDT');j=await (await tfetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(r.k))).json()}const v=parseFloat(j?.data?.[0]?.last);
     // référence du jour = clôture de la bougie daily d'hier (UTC), comme la variation affichée par TradingView
     const day=new Date().toISOString().slice(0,10);if(okRef.d!==day)okRef={d:day,m:{}};
-    if(!(r.k in okRef.m)){okRef.m[r.k]=null;try{const c=await (await fetch('https://www.okx.com/api/v5/market/candles?bar=1Dutc&limit=2&instId='+encodeURIComponent(r.k))).json();const y=c?.data?.find(x=>+x[0]<Date.UTC(...day.split('-').map((n,i)=>i===1?n-1:+n)));if(y)okRef.m[r.k]=parseFloat(y[4])}catch(e){}}
-    const o=okRef.m[r.k]||parseFloat(j?.data?.[0]?.sodUtc0||j?.data?.[0]?.open24h);if(v>0)Q[s]={v,o:o>0?o:v,at:Date.now(),src:'OKX'};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}}
+    if(!(r.k in okRef.m)){okRef.m[r.k]=null;try{const c=await (await tfetch('https://www.okx.com/api/v5/market/candles?bar=1Dutc&limit=2&instId='+encodeURIComponent(r.k))).json();const y=c?.data?.find(x=>+x[0]<Date.UTC(...day.split('-').map((n,i)=>i===1?n-1:+n)));if(y)okRef.m[r.k]=parseFloat(y[4])}catch(e){}}
+    const o=okRef.m[r.k]||parseFloat(j?.data?.[0]?.sodUtc0||j?.data?.[0]?.open24h);if(v>0)Q[s]={v,o:o>0?o:v,at:Date.now(),src:'OKX'};else okMiss.push([s,r])}catch(e){okMiss.push([s,r])}}))}
   const td=[...need].map(s=>[s,route(s)]).filter(([,r])=>r.src==='td').concat(okMiss.filter(([,r])=>r.alt).map(([s,r])=>[s,{src:'td',k:r.alt}]));
   {const bk=[...need].map(s=>route(s)).filter(r=>r.src==='bn').map(r=>r.k);if(bk.length){try{await fetchBinance(bk);const now=Date.now();for(const s of need){const r=route(s);if(r.src==='bn'&&bnAll[r.k])Q[s]={...bnAll[r.k],at:now,src:'Binance'}}}catch(e){errs.push('Binance injoignable')}}}
+  // Crypto absente de Binance (ex. HYPE) : cours pris sur OKX, même paire
+  if(bnSet&&(!auto||t0-bmAt>=5e3)){bmAt=t0;await Promise.all([...need].filter(x=>{const r=route(x);return r.src==='bn'&&!bnSet.has(r.k)}).map(async x=>{const k=route(x).k.replace(/(USDT|USDC|FDUSD|BTC)$/,'-$1');try{const d=(await (await tfetch('https://www.okx.com/api/v5/market/ticker?instId='+encodeURIComponent(k))).json())?.data?.[0];const v=parseFloat(d?.last);if(v>0)Q[x]={v,o:parseFloat(d.sodUtc0)||v,at:Date.now(),src:'OKX'}}catch(e){}}))}
   // Twelve Data gratuit : 800 requêtes/jour, on espace donc ces cours-là automatiquement
   if(td.length&&(!auto||t0>=tdAt)){tdAt=t0+Math.max(60e3,new Set(td.map(x=>x[1].k)).size*86400e3/700);try{const m=await fetchTD([...new Set(td.map(x=>x[1].k))]);const now=Date.now();for(const [s,r] of td)if(m[r.k])Q[s]={...m[r.k],at:now,src:'Twelve Data'+(r.k!==s.split(':').pop()?' ('+r.k+')':'')}}catch(e){errs.push('Twelve Data : '+e.message)}}
   lastErr=errs.join(' · ');lastRun=Date.now();running=false;
@@ -1304,11 +1311,11 @@ async function legSeries(s,bar,from){
   if(c&&c.from<=from&&Date.now()-c.at<(r.src==='td'?(bar==='1h'?36e5:864e5):bar==='1h'?10*6e4:6*36e5))return c.d;
   let d=[];
   try{
-    if(r.src==='bn'){const j=await (await fetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(r.k)}&interval=${bar}&startTime=${from}&limit=1000`)).json();if(Array.isArray(j))d=j.map(x=>[+x[0]+H,+x[4]])}
+    if(r.src==='bn'){const j=await (await tfetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(r.k)}&interval=${bar}&startTime=${from}&limit=1000`)).json();if(Array.isArray(j))d=j.map(x=>[+x[0]+H,+x[4]])}
     else if(r.src==='okx'){for(const k of [r.k,...(/-USDC$/.test(r.k)?[r.k.replace(/-USDC$/,'-USDT')]:[])]){let after='',out=[];
-      for(let i=0;i<8;i++){const j=await (await fetch(`https://www.okx.com/api/v5/market/history-candles?instId=${encodeURIComponent(k)}&bar=${bar==='1h'?'1H':'1Dutc'}&limit=100${after?'&after='+after:''}`)).json();const a=j?.data||[];if(!a.length)break;out.push(...a);after=a.at(-1)[0];if(+after<=from)break}
+      for(let i=0;i<8;i++){const j=await (await tfetch(`https://www.okx.com/api/v5/market/history-candles?instId=${encodeURIComponent(k)}&bar=${bar==='1h'?'1H':'1Dutc'}&limit=100${after?'&after='+after:''}`)).json();const a=j?.data||[];if(!a.length)break;out.push(...a);after=a.at(-1)[0];if(+after<=from)break}
       if(out.length){d=out.map(x=>[+x[0]+H,+x[4]]);break}}}
-    else if(r.src==='td'&&CFG.tdkey){const n=Math.min(5000,Math.ceil((Date.now()-from)/H)+2);const j=await (await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(r.k)}&interval=${bar==='1h'?'1h':'1day'}&outputsize=${n}&timezone=UTC&apikey=${encodeURIComponent(CFG.tdkey)}`)).json();
+    else if(r.src==='td'&&CFG.tdkey){const n=Math.min(5000,Math.ceil((Date.now()-from)/H)+2);const j=await (await tfetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(r.k)}&interval=${bar==='1h'?'1h':'1day'}&outputsize=${n}&timezone=UTC&apikey=${encodeURIComponent(CFG.tdkey)}`)).json();
       if(Array.isArray(j?.values))d=j.values.map(x=>[Date.parse(x.datetime.length>10?x.datetime.replace(' ','T')+'Z':x.datetime+'T00:00:00Z')+H,+x.close])}
   }catch(e){}
   d=d.filter(x=>x[1]>0&&isFinite(x[0])).sort((a,b)=>a[0]-b[0]);bfC[key]={at:Date.now(),from,d};return d}
