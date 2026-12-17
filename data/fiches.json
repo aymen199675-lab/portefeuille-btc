@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16",
+ "maj": "2026-12-17",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -91,6 +91,12 @@
      "t": "Plus bas annuel vers 41 400 $",
      "s": "Nouvelle chute de près de 14 % en une séance, au plus bas depuis janvier 2024. Le BTC termine la première quinzaine de décembre vers 45 700 $, en baisse d’environ 48 % sur l’année.",
      "u": "https://political.org/2026/12/05/bitcoin-falls-13-8-to-41399-lowest-level-since-january-2024-as-quantum-fears-and-liquidations-hit-crypto/"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Plus de 1 Md$ de sorties des ETF bitcoin en cinq séances",
+     "s": "Les ETF bitcoin au comptant américains enregistrent 1,06 Md$ de sorties nettes du 10 au 16 décembre, dont 281,6 M$ le 16 ; le BTC oscille autour de 44 000 à 45 000 $.",
+     "u": "https://crypto.news/bitcoin-price-45000-etf-outflows-40000-risk"
     }
    ]
   },
@@ -156,6 +162,12 @@
      "t": "3e trimestre 2026 : bénéfice net de 719 M$ (+66 %)",
      "s": "Revenus de 1,20 Md$, légèrement sous les attentes. 1,25 Md$ de rachats d’actions depuis le début de l’année et 8,6 Md$ de trésorerie.",
      "u": "https://www.newsbytesapp.com/news/business/coinbase-q3-2026-net-income-rises-66-to-719-million/tldr"
+    },
+    {
+     "d": "2026-12-09",
+     "t": "L’action Coinbase bondit de plus de 11 %",
+     "s": "Plus forte hausse depuis septembre : +11,2 % à 109,77 $ en séance (plus haut 111,72 $), après une baisse de 51,5 % depuis le début de l’année.",
+     "u": "https://unusualwhales.com/news/coinbase-stock-jumps-biggest-gain-since-september-2026-12-09"
     }
    ]
   },
@@ -466,6 +478,12 @@
      "u": "https://crypto.news/hyperliquid-hype-token-unlock-820m-misleading/"
     },
     {
+     "d": "2026-12-04",
+     "t": "Fidelity dépose un fonds Hyperliquid auprès de la SEC",
+     "s": "Formulaire S-1 pour un fonds coté au Nasdaq détenant du HYPE avec staking (conservation Anchorage et BitGo) ; Hyperliquid annonce aussi un plan de signatures post-quantiques, proposition attendue au 1er trimestre 2027.",
+     "u": "https://www.sec.gov/Archives/edgar/data/0002166612/000119312526488243/d158538ds1.htm"
+    },
+    {
      "d": "2026-12-06",
      "t": "Déblocage mensuel de l’équipe, HYPE vers 60 $",
      "s": "Jusqu’à 9,92 M de HYPE prévus, mais seulement 60 000 HYPE retirés du staking pour la distribution ; le HYPE a touché 56 $ le 26 novembre.",
@@ -678,6 +696,12 @@
      "t": "Jensen Huang rétabli comme PDG, l’action bondit de 31,5 %",
      "s": "Le conseil le réintègre à l’unanimité ; la capitalisation gagne environ 952 Md$ en une séance.",
      "u": "https://qz.com/how-nvidia-jensen-huang-crisis-unfolded"
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Rapport trimestriel en retard : faiblesses de contrôle et amendes possibles",
+     "s": "Nvidia signale des faiblesses importantes de contrôle interne et des amendes potentiellement « significatives » pour des violations possibles des contrôles à l’export ; le salaire de base de Jensen Huang est ramené à 1 $. L’action perd 5,5 % le lendemain à 125,57 $.",
+     "u": "https://finviz.com/news/432103/nvidia-shares-trade-near-flat-as-delayed-quarterly-filing-discloses-potential-export-control-fines-and-financing-risks"
     }
    ]
   }
