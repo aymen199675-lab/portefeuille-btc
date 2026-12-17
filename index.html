@@ -23,7 +23,7 @@
 body.priv .amt{filter:blur(9px);user-select:none}
 .d24{font-size:15px;font-weight:600;margin-top:2px}
 .chh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.chh select{width:auto;min-height:34px;padding:0 8px;font-size:13px;font-weight:600;border-radius:9px;background:var(--card2);color:var(--ink);border:1px solid var(--line)}#cho{font-size:11px;min-height:14px;margin-top:2px}.chv{display:block;font-family:"Space Grotesk",sans-serif;font-size:26px;line-height:1.15}
-#chc{font-size:14px;font-weight:600}.per{margin-top:8px}
+#chc{font-size:14px;font-weight:600}.per{margin-top:8px}.seg2.per{flex-wrap:wrap}.per button{flex:1 0 15%;padding:0 4px;font-size:13px;min-height:34px}
 .sh{display:flex;justify-content:space-between;align-items:baseline}
 .r2{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;text-align:start;color:inherit;font:inherit;cursor:pointer}
 .r2:last-child{border-bottom:0}
@@ -250,9 +250,9 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
 <main><div class="wrap">
   <section id="v-home">
     <div class="set chart">
-      <div class="chh"><div><div class="nm" id="chd">Valeur du portefeuille</div><b class="chv amt" id="chv">—</b><div id="chc" class="amt"></div><div id="cho" class="nm amt"></div></div><select id="tf" aria-label="Type de graphique"><option value="line">Courbe</option><option value="1h">1 h</option><option value="4h">4 h</option><option value="8h">8 h</option><option value="12h">12 h</option><option value="1d">1 jour</option><option value="3d">3 jours</option><option value="1w">1 semaine</option><option value="1M">1 mois</option><option value="3M">3 mois</option><option value="6M">6 mois</option><option value="12M">1 an</option></select></div>
+      <div class="chh"><div><div class="nm" id="chd">Valeur du portefeuille</div><b class="chv amt" id="chv">—</b><div id="chc" class="amt"></div><div id="cho" class="nm amt"></div></div></div>
       <svg id="lc" role="img" aria-label="Courbe de la valeur du portefeuille"></svg>
-      <div class="seg2 per" id="per"><button data-a="per" data-p="1d">Jour</button><button data-a="per" data-p="7d">Semaine</button><button data-a="per" data-p="1m">Mois</button><button data-a="per" data-p="1y">Année</button><button data-a="per" data-p="all">Tout</button></div>
+      <div class="seg2 per" id="per"><button data-a="tf" data-t="1h">1h</button><button data-a="tf" data-t="4h">4h</button><button data-a="tf" data-t="8h">8h</button><button data-a="tf" data-t="12h">12h</button><button data-a="tf" data-t="1d">1J</button><button data-a="tf" data-t="3d">3J</button><button data-a="tf" data-t="1w">1S</button><button data-a="tf" data-t="1M">1M</button><button data-a="tf" data-t="3M">3M</button><button data-a="tf" data-t="6M">6M</button><button data-a="tf" data-t="12M">1A</button></div>
     </div>
     <div class="set" id="jrn" hidden><div class="sh"><h2>Journal du jour</h2><span class="nm" id="jrd"></span></div><div class="seg2" id="jseg" style="margin:8px 0 4px"><button data-a="jseg" data-k="crypto">Crypto</button><button data-a="jseg" data-k="marches">Marchés financiers</button></div><div class="inw" id="jl"></div></div>
     <button class="bnew" id="bnew" data-a="gobil" hidden></button>
@@ -301,7 +301,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.22.0</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.23.0</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -1212,7 +1212,7 @@ document.addEventListener('click',e=>{
   else if(a==='det')openDetail(s);
   else if(a==='cot'){$('cota').value=b.dataset.k;CFG.cot=b.dataset.k;saveCfg();cotRender();scrollTo({top:0,behavior:'smooth'})}
   else if(a==='cotre'){b.textContent='Actualisation…';cotRefresh(true).then(cotRender)}
-  else if(a==='per'){CFG.per=b.dataset.p;saveCfg();drawLine()}
+  else if(a==='tf'){CFG.tf=b.dataset.t;saveCfg();drawLine()}
   else if(a==='sub')subShow(b.dataset.k);
   else if(a==='gow'){CFG.view=b.dataset.w;saveCfg();render();show('pos');subShow('list')}
   else if(a==='gowatch'){show('home');$('hwl').scrollIntoView({behavior:'smooth'})}
@@ -1367,12 +1367,12 @@ function startTs(){const v=S.settings?.start;if(!v)return 0;const m=v.match(/^(\
 function candleStart(per){const d=new Date(),Y=d.getUTCFullYear(),M=d.getUTCMonth(),D=d.getUTCDate(),w=(d.getUTCDay()+6)%7;return per==='1d'?Date.UTC(Y,M,D):per==='7d'?Date.UTC(Y,M,D-w):per==='1m'?Date.UTC(Y,M,1):per==='1y'?Date.UTC(Y,0,1):0}
 function drawLine(){
   const svg=$('lc');if(!svg)return;const W=svg.clientWidth||600,H=220,P={l:8,r:8,t:14,b:22};
-  for(const b of $('per').children)b.setAttribute('aria-pressed',b.dataset.p===CFG.per);
+  const TFS=['1h','4h','8h','12h','1d','3d','1w','1M','3M','6M','12M'],tf=TFS.includes(CFG.tf)?CFG.tf:'1d',per='cdl';for(const b of $('per').children)b.setAttribute('aria-pressed',b.dataset.t===tf);
   const R=view('all');const now=Date.now();let pts;
-  const cs=candleStart(CFG.per);
+  const cs=candleStart(per);
   {// points enregistrés (appli ouverte) + points reconstruits à partir de l'historique des cours (appli fermée)
     const bf=bfPts(),it=intra(),td=today(),bfd=new Set(bf.map(p=>pParts(p.t).key));
-    const hs=CFG.per==='1d'?[]:Object.entries(S.hist||{}).filter(([d])=>d!==td&&!bfd.has(d)).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u,b:x.b}));
+    const hs=per==='1d'?[]:Object.entries(S.hist||{}).filter(([d])=>d!==td&&!bfd.has(d)).map(([d,x])=>({t:new Date(d+'T12:00').getTime(),v:x.t,u:x.u,b:x.b}));
     pts=hs.concat(bf,it).filter(p=>p.t>=cs).sort((a,b)=>a.t-b.t)}
   if(R.total>0)pts.push({t:now,v:R.total,u:btcUsd(),b:base()});
   // Période qui commence aujourd'hui (jour, ou lundi / 1er du mois) : départ = valeur à l'ouverture de la bougie du jour, exactement comme la variation affichée en haut
@@ -1381,25 +1381,25 @@ function drawLine(){
   const st=startTs(),pStart=cs;
   if(st){pts=pts.filter(p=>p.v>0&&p.t>st);if(pStart<=st&&st<now){const b0=+base().toFixed(8);if(b0>0)pts.unshift({t:st,v:b0,b:b0,u:pts[0]?.u||btcUsd(),cap:1})}}
   else{pts=pts.filter(p=>p.v>0);while(pts.length>2&&pts[0].v<pts[1].v*0.6)pts.shift()}
-  const raw=pts.slice(),tf=CFG.tf||'1d';$('tf').value=tf;$('cho').textContent='';
+  const raw=pts.slice();$('cho').textContent='';
   // Un point par intervalle (dernière valeur de chaque intervalle) : Jour 1 h, Semaine 8 h, Mois 1 jour, Année 1 semaine, Tout 1 semaine puis 1 mois après 2 ans
-  if(pts.length>2){const H1=36e5,span=pts.at(-1).t-pts[0].t;const step={'1d':H1,'7d':8*H1,'1m':24*H1,'1y':168*H1}[CFG.per]||(span<=730*24*H1?168*H1:720*H1);
+  if(pts.length>2){const H1=36e5,span=pts.at(-1).t-pts[0].t;const step={'1d':H1,'7d':8*H1,'1m':24*H1,'1y':168*H1}[per]||(span<=730*24*H1?168*H1:720*H1);
     const o0=pts[0].t,first=pts[0],last=pts.at(-1),m=new Map();for(const p of pts.slice(1,-1))m.set(Math.floor((p.t-o0)/step),p);
     pts=[first,...[...m.values()].filter(p=>Math.floor((p.t-o0)/step)!==Math.floor((last.t-o0)/step)),last]}
   const cv=p=>{const k=RATE();if(k.s==='BTC')return p.v;const u=p.u||btcUsd()||0;return k.s==='USD'?p.v*u:p.v*u/(Q['BINANCE:EURUSDT']?.v||1)};
   // Gain = hausse de valeur moins les BTC ajoutés entre-temps (comme le chiffre du haut)
   const bOf=p=>p.b??base();
   const show=(i)=>{const p=pts[i];const v=cv(p);$('chv').textContent=fmtCur(v);const k=p.v?v/p.v:1;let g,rel;
-    if(CFG.per==='all'){g=p.v-bOf(p);rel=bOf(p)?g/bOf(p):0}else{const p0=pts[0],db=bOf(p)-bOf(p0);g=p.v-p0.v-db;rel=(p0.v+db)?g/(p0.v+db):0}
-    const d=g*k;$('chc').innerHTML=pts.length>1&&i===0?(p.cap?'<span class="nm">Capital de départ</span>':CFG.per!=='all'?'<span class="nm">Point de départ de la période</span>':''):pts.length>1||CFG.per==='all'?`<span class="${cls(d)}">${esc(fmtCur(d,1))} (${esc(pct(rel))})</span>${CFG.per==='all'?' <span class="nm">depuis le début</span>':''}`:'';
-    $('chd').textContent=i===pts.length-1?{'1d':'Aujourd’hui','7d':'Cette semaine','1m':'Ce mois-ci','1y':'Cette année','all':'Depuis le début'}[CFG.per]:new Date(p.t).toLocaleString('fr-FR',CFG.per==='1d'?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'})};
-  if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="ax">${CFG.per==='1d'?'La courbe du jour se remplit au fil de la journée':'La courbe se remplit jour après jour'}</text>`;if(pts.length)show(0);else{$('chv').textContent='—';$('chc').textContent=''}return}
-  if(tf!=='line')return drawCandles(svg,W,H,P,raw,tf,cv,show,p=>{pts=p});
+    if(per==='all'){g=p.v-bOf(p);rel=bOf(p)?g/bOf(p):0}else{const p0=pts[0],db=bOf(p)-bOf(p0);g=p.v-p0.v-db;rel=(p0.v+db)?g/(p0.v+db):0}
+    const d=g*k;$('chc').innerHTML=pts.length>1&&i===0?(p.cap?'<span class="nm">Capital de départ</span>':per!=='all'?'<span class="nm">Point de départ de la période</span>':''):pts.length>1||per==='all'?`<span class="${cls(d)}">${esc(fmtCur(d,1))} (${esc(pct(rel))})</span>${per==='all'?' <span class="nm">depuis le début</span>':''}`:'';
+    $('chd').textContent=i===pts.length-1?{'1d':'Aujourd’hui','7d':'Cette semaine','1m':'Ce mois-ci','1y':'Cette année','all':'Depuis le début','cdl':'Valeur actuelle'}[per]:new Date(p.t).toLocaleString('fr-FR',per==='1d'?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'})};
+  if(pts.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" class="ax">${per==='1d'?'La courbe du jour se remplit au fil de la journée':'La courbe se remplit jour après jour'}</text>`;if(pts.length)show(0);else{$('chv').textContent='—';$('chc').textContent=''}return}
+  return drawCandles(svg,W,H,P,raw,tf,cv,show,p=>{pts=p});
   const vs=pts.map(cv);const vmin=Math.min(...vs),vmax=Math.max(...vs);let lo=vmin,hi=vmax;const mid=(lo+hi)/2;const pad=Math.max((hi-lo)*.15,Math.abs(mid)*.004)||1;lo-=pad;hi+=pad;
   const t0=pts[0].t,t1=pts.at(-1).t;const x=t=>P.l+(t-t0)/((t1-t0)||1)*(W-P.l-P.r),y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b);
   const up=vs.at(-1)>=vs[0],col=up?'#16c784':'#ea3943';
   const line=pts.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+','+y(vs[i]).toFixed(1)).join('');
-  svg.innerHTML=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".25"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><line x1="${P.l}" x2="${W-P.r}" y1="${y(vs[0])}" y2="${y(vs[0])}" stroke="#2c333d" stroke-dasharray="3 4"/><path d="${line}L${x(t1)},${H-P.b}L${x(t0)},${H-P.b}Z" fill="url(#gf)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/><text x="${W-P.r}" y="${y(vmax)-5}" text-anchor="end" class="ax">${esc(fmtCur(vmax))}</text>${vmax!==vmin?`<text x="${W-P.r}" y="${y(vmin)+13}" text-anchor="end" class="ax">${esc(fmtCur(vmin))}</text>`:''}<text x="${P.l}" y="${H-4}" class="ax">${esc(CFG.per==='1d'?new Date(t0).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):new Date(t0).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}</text><text x="${W-P.r}" y="${H-4}" text-anchor="end" class="ax">${CFG.per==='1d'?'maintenant':'aujourd’hui'}</text><line id="cx" y1="${P.t}" y2="${H-P.b}" stroke="#8a919c" stroke-width="1" opacity="0"/><circle id="cd" r="5" fill="${col}" stroke="#07080a" stroke-width="2" cx="${x(t1)}" cy="${y(vs.at(-1))}"/>`;
+  svg.innerHTML=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".25"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><line x1="${P.l}" x2="${W-P.r}" y1="${y(vs[0])}" y2="${y(vs[0])}" stroke="#2c333d" stroke-dasharray="3 4"/><path d="${line}L${x(t1)},${H-P.b}L${x(t0)},${H-P.b}Z" fill="url(#gf)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/><text x="${W-P.r}" y="${y(vmax)-5}" text-anchor="end" class="ax">${esc(fmtCur(vmax))}</text>${vmax!==vmin?`<text x="${W-P.r}" y="${y(vmin)+13}" text-anchor="end" class="ax">${esc(fmtCur(vmin))}</text>`:''}<text x="${P.l}" y="${H-4}" class="ax">${esc(per==='1d'?new Date(t0).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):new Date(t0).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}</text><text x="${W-P.r}" y="${H-4}" text-anchor="end" class="ax">${per==='1d'?'maintenant':'aujourd’hui'}</text><line id="cx" y1="${P.t}" y2="${H-P.b}" stroke="#8a919c" stroke-width="1" opacity="0"/><circle id="cd" r="5" fill="${col}" stroke="#07080a" stroke-width="2" cx="${x(t1)}" cy="${y(vs.at(-1))}"/>`;
   show(pts.length-1);
   const mv=e=>{const r=svg.getBoundingClientRect();const px=(e.touches?e.touches[0].clientX:e.clientX)-r.left;let bi=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(x(p.t)-px);if(d<bd){bd=d;bi=i}});
     const cx=x(pts[bi].t);svg.querySelector('#cx').setAttribute('x1',cx);svg.querySelector('#cx').setAttribute('x2',cx);svg.querySelector('#cx').setAttribute('opacity',1);svg.querySelector('#cd').setAttribute('cx',cx);svg.querySelector('#cd').setAttribute('cy',y(vs[bi]));show(bi)};
@@ -1412,22 +1412,24 @@ function drawCandles(svg,W,H,P,raw,tf,cv,show,setPts){
   let C=[],prev=null;
   for(const p of raw){const [k,t]=tfKey(tf,p.t),v=cv(p);let c=C.at(-1);const o=prev??v;
     if(!c||c.k!==k){c={k,t,o,h:Math.max(o,v),l:Math.min(o,v),c:v,p};C.push(c)}else{c.h=Math.max(c.h,v);c.l=Math.min(c.l,v);c.c=v;c.p=p}prev=v}
-  C=C.slice(-400);
-  const pts=[raw[0],...C.map(c=>c.p)];setPts(pts);
+  const K=60,r0=C.length>K?C[C.length-K-1].p:raw[0];C=C.slice(-K);
+  const pts=[r0,...C.map(c=>c.p)];setPts(pts);
   const n=C.length,N=Math.max(n,12),sw=(W-P.l-P.r)/N,cw=Math.max(1,Math.min(sw*.7,18));
-  const ref=cv(raw[0]);let lo=Math.min(ref,...C.map(c=>c.l)),hi=Math.max(ref,...C.map(c=>c.h));const vmin=Math.min(...C.map(c=>c.l)),vmax=Math.max(...C.map(c=>c.h));
+  const ref=cv(r0);let lo=Math.min(ref,...C.map(c=>c.l)),hi=Math.max(ref,...C.map(c=>c.h));const vmin=Math.min(...C.map(c=>c.l)),vmax=Math.max(...C.map(c=>c.h));
   const pad=Math.max((hi-lo)*.12,Math.abs((hi+lo)/2)*.004)||1;lo-=pad;hi+=pad;
   const cx=i=>P.l+(N-n+i+.5)*sw,y=v=>P.t+(hi-v)/(hi-lo)*(H-P.t-P.b),GR='#16c784',RD='#ea3943';
   const lab=t=>esc(/h$/.test(tf)?new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):/M$/.test(tf)?new Date(t).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}));
   let g='';C.forEach((c,i)=>{const col=c.c>=c.o?GR:RD,x=cx(i),yt=y(Math.max(c.o,c.c)),yb=y(Math.min(c.o,c.c));
     g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y(c.h).toFixed(1)}" y2="${y(c.l).toFixed(1)}" stroke="${col}" stroke-width="1"/><rect x="${(x-cw/2).toFixed(1)}" y="${yt.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(1,yb-yt).toFixed(1)}" fill="${col}"/>`});
-  svg.innerHTML=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(ref)}" y2="${y(ref)}" stroke="#2c333d" stroke-dasharray="3 4"/><rect id="cx" y="${P.t}" height="${H-P.t-P.b}" width="${sw.toFixed(1)}" fill="#8a919c" opacity="0"/>${g}<text x="${W-P.r}" y="${y(vmax)-5}" text-anchor="end" class="ax">${esc(fmtCur(vmax))}</text>${vmax!==vmin?`<text x="${W-P.r}" y="${y(vmin)+13}" text-anchor="end" class="ax">${esc(fmtCur(vmin))}</text>`:''}${cx(0)<W-150?`<text x="${Math.max(P.l,cx(0)-cw/2)}" y="${H-4}" class="ax">${lab(C[0].t)}</text>`:''}<text x="${W-P.r}" y="${H-4}" text-anchor="end" class="ax">maintenant</text>`;
+  svg.innerHTML=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(ref)}" y2="${y(ref)}" stroke="#2c333d" stroke-dasharray="3 4"/>${g}<text x="${W-P.r}" y="${y(vmax)-5}" text-anchor="end" class="ax">${esc(fmtCur(vmax))}</text>${vmax!==vmin?`<text x="${W-P.r}" y="${y(vmin)+13}" text-anchor="end" class="ax">${esc(fmtCur(vmin))}</text>`:''}${cx(0)<W-150?`<text x="${Math.max(P.l,cx(0)-cw/2)}" y="${H-4}" class="ax">${lab(C[0].t)}</text>`:''}<text x="${W-P.r}" y="${H-4}" text-anchor="end" class="ax">maintenant</text><g id="xh" visibility="hidden" style="pointer-events:none"><line id="xv" y1="${P.t-6}" y2="${H-P.b}" stroke="#c9ced6" stroke-dasharray="4 3" stroke-width="1"/><line id="xl" x1="${P.l}" x2="${W-P.r}" stroke="#c9ced6" stroke-dasharray="4 3" stroke-width="1"/><rect id="xpr" height="18" rx="4" fill="#2a2f37" stroke="#4a515c"/><text id="xpt" font-size="11" fill="#eceef1" text-anchor="end"></text><rect id="xdr" height="18" rx="4" fill="#2a2f37" stroke="#4a515c"/><text id="xdt" font-size="11" fill="#eceef1" text-anchor="middle"></text></g>`;
   const f=v=>esc(fmtCur(v).replace(' BTC',''));const sel=i=>{const c=C[i];show(i+1);if(i<n-1)$('chd').textContent=lab(c.t);
     $('cho').innerHTML=`O ${f(c.o)} · H ${f(c.h)} · B ${f(c.l)} · C <span class="${c.c>=c.o?'up':'down'}">${f(c.c)}</span>`};
   sel(n-1);
-  const mv=e=>{const r=svg.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-r.left;const i=Math.max(0,Math.min(n-1,Math.round((px-P.l)/sw-.5-(N-n))));
-    const b=svg.querySelector('#cx');b.setAttribute('x',(cx(i)-sw/2).toFixed(1));b.setAttribute('opacity',.15);sel(i)};
-  const lv=()=>{svg.querySelector('#cx')?.setAttribute('opacity',0);sel(n-1)};
+  const q=id=>svg.querySelector('#'+id),tag=(r,t,txt,cxp,cyp,anchor)=>{t.textContent=txt;const w=t.getComputedTextLength()+10;let x0=anchor==='end'?cxp-w:cxp-w/2;x0=Math.max(0,Math.min(W-w,x0));r.setAttribute('x',x0);r.setAttribute('width',w);r.setAttribute('y',cyp-9);t.setAttribute('x',anchor==='end'?x0+w-5:x0+w/2);t.setAttribute('y',cyp+4)};
+  const mv=e=>{const r=svg.getBoundingClientRect(),pt=e.touches?e.touches[0]:e,px=pt.clientX-r.left,py=Math.max(P.t,Math.min(H-P.b,(pt.clientY-r.top)*H/r.height));const i=Math.max(0,Math.min(n-1,Math.round((px-P.l)/sw-.5-(N-n))));
+    const x=cx(i),v=hi-(py-P.t)/(H-P.t-P.b)*(hi-lo);q('xh').setAttribute('visibility','visible');q('xv').setAttribute('x1',x);q('xv').setAttribute('x2',x);q('xl').setAttribute('y1',py);q('xl').setAttribute('y2',py);
+    tag(q('xpr'),q('xpt'),fmtCur(v),W-P.r,py,'end');tag(q('xdr'),q('xdt'),new Date(C[i].t).toLocaleString('fr-FR',/h$/.test(tf)?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:/M$/.test(tf)?{month:'long',year:'numeric'}:{weekday:'short',day:'numeric',month:'short',year:'2-digit'}),x,H-10,'middle');sel(i)};
+  const lv=()=>{q('xh')?.setAttribute('visibility','hidden');sel(n-1)};
   svg.onpointermove=mv;svg.onpointerdown=mv;svg.onpointerleave=lv;svg.onpointerup=e=>{if(e.pointerType!=='mouse')lv()};svg.ontouchmove=e=>{mv(e)};svg.style.touchAction='pan-y'}
 function drawDonut(){
   if($('v-pos').hidden||$('pfpie').hidden)return;
@@ -1446,7 +1448,6 @@ function drawAlerts(){
   $('alist').innerHTML=l.map(a=>{const L=livePx(formulaOf(a.sym));return `<div class="alrt"><div><b>${esc(a.sym)}</b> ${a.op==='>'?'au-dessus de':'sous'} ${esc(fmtPx(a.px))} BTC<div class="nm">${a.hit?`<span class="ok">Déclenchée le ${esc(new Date(a.hitAt).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span>`:'En attente'}${L.v?' · cours '+esc(fmtPx(L.v)):''}</div></div><span>${a.hit?`<button class="btn" data-a="arearm" data-id="${esc(a.id)}">Réactiver</button> `:''}<button class="btn dan" data-a="adel" data-id="${esc(a.id)}">Supprimer</button></span></div>`}).join('');
   $('notif').textContent='Notification' in window&&Notification.permission==='granted'?'Notifications activées':'Activer les notifications'}
 function drawAna(){if($('v-ana').hidden)return;alertForm();drawAlerts()}
-$('tf').addEventListener('change',e=>{CFG.tf=e.target.value;saveCfg();drawLine()});
 const lro=new ResizeObserver(()=>{if(!$('v-home').hidden)drawLine()});lro.observe($('lc'));
 
 // ---------- sauvegardes ----------
