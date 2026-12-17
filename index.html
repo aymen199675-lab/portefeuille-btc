@@ -301,7 +301,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.23.0</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.23.1</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -1489,6 +1489,10 @@ $('ghon').onclick=()=>{const v=$('ghtok').value.trim();if(!v||v.startsWith('•�
 $('ghoff').onclick=()=>{CFG.ghtok='';CFG.gist='';saveCfg();$('ghtok').value='';sstat('Non connectée. Tes données restent sur cet appareil.')};
 $('ghnow').onclick=()=>syncNow();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
+// Mise à jour automatique : au retour dans l'appli (et toutes les 10 min), si une nouvelle version est en ligne, la page se recharge
+const APPV=(document.body.innerHTML.match(/Version (\d+\.\d+\.\d+)/)||[])[1];let updAt=0;
+async function checkUpdate(){if(!APPV||!navigator.onLine||Date.now()-updAt<6e4)return;updAt=Date.now();try{const t=await (await fetch('./index.html?v='+Date.now(),{cache:'no-store'})).text();const v=(t.match(/Version (\d+\.\d+\.\d+)/)||[])[1];if(v&&v!==APPV&&!document.querySelector('dialog[open]'))location.reload()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setInterval(()=>{if(!document.hidden)checkUpdate()},10*6e4);
 if(CFG.ghtok)sstat('Connectée');
 
 // ---------- tutoriel ----------
