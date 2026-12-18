@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-17",
+ "maj": "2026-12-18",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -168,6 +168,18 @@
      "t": "L’action Coinbase bondit de plus de 11 %",
      "s": "Plus forte hausse depuis septembre : +11,2 % à 109,77 $ en séance (plus haut 111,72 $), après une baisse de 51,5 % depuis le début de l’année.",
      "u": "https://unusualwhales.com/news/coinbase-stock-jumps-biggest-gain-since-september-2026-12-09"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "L’action Coinbase à son plus bas annuel",
+     "s": "Clôture à 90,30 $ (-4,64 %), plus bas sur 52 semaines et environ -60 % depuis janvier ; ARK achète près de 89 700 actions (8,1 M$).",
+     "u": "https://www.briefs.co/news/ark-adds-to-coinbase-and-circle-as-both-stocks-trade-near-ye/"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Coinbase lance 11 jetons liés à des fonds iShares sur Base",
+     "s": "Ces jetons suivent des fonds iShares sans être des parts de fonds et ne sont pas accessibles aux résidents américains. Le lendemain, Brian Armstrong présente Coinbase comme une « entreprise de finance agentique » et l’action gagne 7,3 %.",
+     "u": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-17-2026"
     }
    ]
   },
@@ -233,10 +245,28 @@
      "u": "https://www.morningstar.com/news/business-wire/20261104960710/circle-reports-third-quarter-2026-results"
     },
     {
+     "d": "2026-12-08",
+     "t": "L’USDC et l’EURC autorisés dans le bac à sable britannique",
+     "s": "La Banque d’Angleterre et la FCA acceptent l’USDC et l’EURC comme actifs de règlement dans le Digital Securities Sandbox, au cas par cas, en parallèle d’une feuille de route de 18 chantiers de tokenisation jusqu’en 2029.",
+     "u": "https://circle.com/blog/uk-regulators-allow-usdc-eurc-for-sandbox-settlement"
+    },
+    {
      "d": "2026-12-15",
      "t": "Circle vise des clés résistantes aux ordinateurs quantiques d’ici mars 2027",
      "s": "Les clés d’émission et de conservation de l’USDC, de l’EURC et d’Arc doivent être migrées vers la cryptographie post-quantique avant le 31 mars 2027.",
      "u": "https://theblock.co/news/business/2026-12-15-circle-march-2027-deadline-quantum-safe-455418"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "L’action Circle à son plus bas annuel",
+     "s": "Clôture à 40,77 $ (-5,95 %), plus bas sur 52 semaines et environ -49 % depuis janvier ; ARK en profite pour acheter près de 198 400 actions (8,1 M$).",
+     "u": "https://www.briefs.co/news/ark-adds-to-coinbase-and-circle-as-both-stocks-trade-near-ye/"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "L’action Circle rebondit de plus de 10 %",
+     "s": "Circle gagne 10,3 % en une séance, portée par le rebond des cryptos et une hausse de 4 % du Nasdaq.",
+     "u": "https://www.techflowpost.com/en-US/newsletter/150284/us-stocks-close-dec17-2026-nasdaq-up-nvidia"
     }
    ]
   },
@@ -283,6 +313,12 @@
      "u": "https://www.coingabbar.com/en/biggest-crypto-events-of-2026-full-year-review"
     },
     {
+     "d": "2026-12-08",
+     "t": "L’USDC et l’EURC autorisés dans le bac à sable britannique",
+     "s": "La Banque d’Angleterre et la FCA acceptent l’USDC et l’EURC comme actifs de règlement dans le Digital Securities Sandbox, au cas par cas, en parallèle d’une feuille de route de 18 chantiers de tokenisation jusqu’en 2029.",
+     "u": "https://circle.com/blog/uk-regulators-allow-usdc-eurc-for-sandbox-settlement"
+    },
+    {
      "d": "2026-12-15",
      "t": "Circle vise des clés résistantes aux ordinateurs quantiques d’ici mars 2027",
      "s": "Les clés d’émission et de conservation de l’USDC, de l’EURC et d’Arc doivent être migrées vers la cryptographie post-quantique avant le 31 mars 2027.",
@@ -307,6 +343,12 @@
      "t": "L’EURC dépasse 400 M€ en circulation (+100 % sur un an)",
      "s": "Premier stablecoin en euro du marché. Visa et Mastercard l’intègrent à leurs règlements en stablecoins euro.",
      "u": "https://www.circle.com/blog/eurc-surpasses-eu400-million-in-circulation"
+    },
+    {
+     "d": "2026-12-08",
+     "t": "L’USDC et l’EURC autorisés dans le bac à sable britannique",
+     "s": "La Banque d’Angleterre et la FCA acceptent l’USDC et l’EURC comme actifs de règlement dans le Digital Securities Sandbox, au cas par cas, en parallèle d’une feuille de route de 18 chantiers de tokenisation jusqu’en 2029.",
+     "u": "https://circle.com/blog/uk-regulators-allow-usdc-eurc-for-sandbox-settlement"
     },
     {
      "d": "2026-12-15",
@@ -382,6 +424,12 @@
      "t": "Glamsterdam testée sur le réseau Hoodi",
      "s": "Le test, reporté du 26 octobre, doit précéder la fixation d’une date pour le réseau principal.",
      "u": "https://decrypt.co/resources/whats-on-ethereum-roadmap-glamsterdam-hegota-beyond"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "L’ETH rebondit de 12 % et reprend la 2e place",
+     "s": "L’ETH grimpe de 12,2 % en 24 h vers 1 468 $ (jusqu’à 1 488 $) et repasse devant l’USDT en capitalisation (environ 179 Md$ contre 171,5 Md$).",
+     "u": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-17-2026"
     }
    ]
   },
@@ -398,6 +446,10 @@
    ],
    "dilution": "Inflation programmée : de nouveaux SOL sont créés pour payer les stakers, environ 4 % par an en 2026, en baisse de 15 % chaque année jusqu’à un plancher de 1,5 %. Une partie des frais est brûlée, ce qui compense légèrement.",
    "calendrier": [
+    {
+     "d": "2027-03",
+     "t": "Registre de clés résistantes aux ordinateurs quantiques pour les portefeuilles (objectif 31 mars), finalité post-quantique visée au 1er trimestre."
+    },
     {
      "d": "2027",
      "t": "Aucun déblocage majeur prévu : l’offre augmente surtout par l’inflation de staking (environ 4 % par an, en baisse progressive)."
@@ -427,6 +479,12 @@
      "t": "Le SOL chute de 19 % en une séance, plus bas annuel à 55,50 $",
      "s": "Quatrième séance de baisse d’affilée dans la chute générale du marché ; le SOL est 62 % sous son sommet de 146,75 $.",
      "u": "https://journalarta.com/en/2026/12/05/solana-plunges-19-33-as-its-55-50-floor-comes-under-pressure/"
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Solana dévoile son plan contre la menace quantique",
+     "s": "Anatoly Yakovenko vise une finalité protégée contre les ordinateurs quantiques dès le 1er trimestre 2027 (proposition SIMD-0772) ; un registre de clés de secours pour les portefeuilles est prévu pour le 31 mars 2027.",
+     "u": "https://crypto.news/solana-quantum-resistant-finality-march-2027"
     }
    ]
   },
@@ -702,6 +760,12 @@
      "t": "Rapport trimestriel en retard : faiblesses de contrôle et amendes possibles",
      "s": "Nvidia signale des faiblesses importantes de contrôle interne et des amendes potentiellement « significatives » pour des violations possibles des contrôles à l’export ; le salaire de base de Jensen Huang est ramené à 1 $. L’action perd 5,5 % le lendemain à 125,57 $.",
      "u": "https://finviz.com/news/432103/nvidia-shares-trade-near-flat-as-delayed-quarterly-filing-discloses-potential-export-control-fines-and-financing-risks"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "L’action Nvidia bondit de près de 12 %",
+     "s": "Nvidia gagne environ 11,8 % à 137,77 $ sur un regain de demande de puces IA, avec des informations sur une levée de 17 Md$ d’Anthropic pour acheter ses puces ; le titre reste loin de son plus haut annuel de 243,37 $.",
+     "u": "https://fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-nvidia-jumps-on-renewed-ai-chip-demand-ahead-of-micron-earnings"
     }
    ]
   }
