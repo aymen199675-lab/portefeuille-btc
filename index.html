@@ -301,7 +301,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.23.4</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.23.5</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -965,12 +965,12 @@ async function cotRender(){
   const b=$('cotb'),k=$('cota').value||'BTC',a=COT_A.find(x=>x[0]===k),d=cotData?.A?.[k];
   if(!d||d.N.length<2){b.innerHTML='<p class="nm">Données COT indisponibles pour cet actif pour le moment.</p>';return}
   const i=d.N.length-1,N0=d.N[i],N1=d.N[i-1],np=N1?(N0-N1)/Math.abs(N1)*100:0,dl=d.L[i]-d.L[i-1],dsv=d.S[i]-d.S[i-1];
-  const tile=(wc,l,v,p,dt)=>`<div class="ck ${wc}"><div class="l">${l}</div><div class="r"><div class="v">${v}</div><div class="cp ${cls(p)}">${p>0?'▲ ':p<0?'▼ ':''}${cpc(p)}</div></div><div class="d">${dt}</div></div>`;
+  const tile=(wc,l,v,p,dt,inv)=>`<div class="ck ${wc}"><div class="l">${l}</div><div class="r"><div class="v">${v}</div><div class="cp ${cls(inv?-p:p)}">${p>0?'▲ ':p<0?'▼ ':''}${cpc(p)}</div></div><div class="d">${dt}</div></div>`;
   const gauge=(l,p,col)=>{const [t,w]=ctag(p);return `<div class="cg"><div class="cgh"><span>${l}<span class="ptag ${w}">${t}</span></span><b>${p} %</b></div><div class="pt"><div class="z" style="left:0;width:10%;border-radius:5px 0 0 5px"></div><div class="z" style="left:90%;width:10%;border-radius:0 5px 5px 0"></div><div class="mk" style="left:${p}%;background:${col}"></div></div></div>`};
   const live=cotData.src==='live',last=d.D[i];
   const over=COT_A.map(([kk,nm])=>{const x=cotData.A[kk];if(!x||x.N.length<2)return '';const j=x.N.length-1,dn=x.N[j]-x.N[j-1],[t,w]=ctag(x.PL[j]);return `<button class="cov${kk===k?' on':''}" data-a="cot" data-k="${kk}"><span class="cn">${esc(nm)}</span><span class="cv">${cfv(x.N[j],true)}</span><span class="${cls(dn)||'nm'} cd">${dn>0?'▲':dn<0?'▼':'•'} ${cfv(Math.abs(dn))}</span><span class="ptag ${w}">${x.PL[j]} %</span></button>`}).join('');
   b.innerHTML=`<div class="cothd"><div><div class="eb">${k==='OR'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport publié le</div><div class="cdt">${cdate(last)}</div><div class="eb">${cper(last)} · positions au ${cdm2(last)}</div></div></div>
-  <div class="ckg">${tile('w','Position nette',cfv(N0,true),np,'Rapport préc. : '+cfv(N1,true)+' · variation '+cfv(N0-N1,true))}${tile('','Longs',cfv(d.L[i]),d.L[i-1]?dl/d.L[i-1]*100:0,cfv(dl,true)+' contrats')}${tile('','Shorts',cfv(d.S[i]),d.S[i-1]?dsv/d.S[i-1]*100:0,cfv(dsv,true)+' contrats')}</div>
+  <div class="ckg">${tile('w','Position nette',cfv(N0,true),np,'Rapport préc. : '+cfv(N1,true)+' · variation '+cfv(N0-N1,true))}${tile('','Longs',cfv(d.L[i]),d.L[i-1]?dl/d.L[i-1]*100:0,cfv(dl,true)+' contrats')}${tile('','Shorts',cfv(d.S[i]),d.S[i-1]?dsv/d.S[i-1]*100:0,cfv(dsv,true)+' contrats',true)}</div>
   <p class="cread">${cotRead(d)}</p>
   <div class="card cch"><h3>Position nette</h3><p class="nm">Longs − shorts, en contrats, ${d.N.length} derniers rapports</p><div class="cbox"><canvas id="cc1"></canvas></div></div>
   <div class="card cch"><h3>Longs et shorts</h3><div class="clg"><span><i style="background:#338ced"></i>Longs</span><span><i style="background:#f47230"></i>Shorts (pointillés)</span></div><div class="cbox"><canvas id="cc2"></canvas></div></div>
