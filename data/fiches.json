@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-18",
+ "maj": "2026-12-19",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -420,6 +420,12 @@
      "u": "https://beincrypto.com/bitcoin-crashes-below-50000-since-2024/"
     },
     {
+     "d": "2026-12-06",
+     "t": "Alerte de Vitalik Buterin et de l’Ethereum Foundation sur la cryptographie",
+     "s": "Buterin juge la courbe BLS12-381 des validateurs « plus vraiment sûre » et l’EF déclare la courbe BN254 (Tornado Cash, certains rollups et ponts) non fiable ; plus de 5 000 ETH ont quitté Tornado Cash en trois heures. La couche de base et les portefeuilles classiques ne sont pas menacés selon l’EF.",
+     "u": "https://gizmodo.com/ethereum-founder-says-part-of-the-networks-cryptography-is-no-longer-comfortably-safe-2000849984"
+    },
+    {
      "d": "2026-12-15",
      "t": "Glamsterdam testée sur le réseau Hoodi",
      "s": "Le test, reporté du 26 octobre, doit précéder la fixation d’une date pour le réseau principal.",
@@ -760,6 +766,12 @@
      "t": "Rapport trimestriel en retard : faiblesses de contrôle et amendes possibles",
      "s": "Nvidia signale des faiblesses importantes de contrôle interne et des amendes potentiellement « significatives » pour des violations possibles des contrôles à l’export ; le salaire de base de Jensen Huang est ramené à 1 $. L’action perd 5,5 % le lendemain à 125,57 $.",
      "u": "https://finviz.com/news/432103/nvidia-shares-trade-near-flat-as-delayed-quarterly-filing-discloses-potential-export-control-fines-and-financing-risks"
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Nvidia suspend des livraisons en Chine, plus bas depuis mai 2025",
+     "s": "Selon Reuters, Nvidia a suspendu les livraisons de plusieurs puces d’IA conformes aux règles d’exportation vers ses clients chinois ; l’action a perdu 3,6 % à 119,18 $, sa plus basse clôture depuis mai 2025 (plus bas annuel).",
+     "u": "https://www.wealthprofessional.ca/investments/equity-markets/nvidia-sinks-to-its-lowest-close-since-may-2025-and-pulls-the-dow-into-the-red-for-2026/394265"
     },
     {
      "d": "2026-12-17",
