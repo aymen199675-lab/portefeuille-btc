@@ -65,7 +65,7 @@ header h1{font-size:15px;margin:0;font-weight:600;color:var(--mute);letter-spaci
 #sync{min-width:36px;padding:0}#sync .dot{margin:0;width:9px;height:9px}
 .kpis button{cursor:pointer}.kpis button[aria-expanded=true]{border-color:var(--or)}
 .kpis b{display:block;margin-top:2px;font-size:15px;color:var(--ink);font-family:"Space Grotesk",sans-serif;overflow-wrap:anywhere}
-.kdet{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--mute)}.kdet b{color:var(--ink);font-weight:600}.kdet b.up{color:var(--up)}.kdet b.down{color:var(--down)}
+.kpl{flex-basis:100%;margin-top:6px}.kpl .lst{margin:0}.kdet{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;color:var(--mute)}.kdet b{color:var(--ink);font-weight:600}.kdet b.up{color:var(--up)}.kdet b.down{color:var(--down)}
 .alloc{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:16px;background:var(--line)}
 .alloc i{display:block;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:8px;color:var(--mute)}
@@ -239,7 +239,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     <div>Cash<b class="amt" id="fcash">—</b><span class="amt kg" id="fgain"></span></div>
     <button id="kpos" aria-expanded="false">Positions ›<b class="amt" id="ival">—</b><span class="amt kg" id="igain"></span></button>
   </div>
-  <div class="kdet" id="kdet" hidden><span>Investi <b class="amt" id="inv">—</b></span><span>Gain latent <b class="amt" id="ilat">—</b></span><span>Gains réalisés <b class="amt" id="real">—</b></span><span>Cash vs BTC <b class="amt" id="flat">—</b></span></div>
+  <div class="kdet" id="kdet" hidden><span>Investi <b class="amt" id="inv">—</b></span><span>Gain latent <b class="amt" id="ilat">—</b></span><span>Gains réalisés <b class="amt" id="real">—</b></span><span>Cash vs BTC <b class="amt" id="flat">—</b></span><div class="kpl" id="kpl"></div></div>
 </div></header>
 <nav><div class="wrap" role="tablist">
   <button role="tab" id="t-home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Accueil</span></button>
@@ -713,13 +713,16 @@ let jsym=null;
 function render(){
   const v=CFG.view;const R=view(v);const started=true;
   $('htitle').textContent=v==='all'?'Tous mes portefeuilles':wName(v);
-  {const nv=+R.total.toFixed(8),pv=window.__pt;{const k=RATE();const t=fmtC(R.total);$('total').innerHTML=k.s==='BTC'?esc(fmtB(R.total,4))+' <small>BTC</small>':esc(t.replace(/\s?[$€]|\s?\$US/g,''))+` <small>${k.s==='USD'?'$':'€'}</small>`;$('cur').textContent=k.s==='BTC'?'₿ BTC':k.s==='USD'?'$ USD':'€ EUR';{const c=ch24(R.total,R.ch);$('d24').innerHTML=R.ch||k.s!=='BTC'?`<span class="amt ${cls(c.d)}">${esc(RATE().s==='BTC'?fmtC4(c.d,1):fmtCur(c.d,1))} (${esc(pct(c.p))})</span> <span class="nm">aujourd’hui</span>`:''}}if(pv!=null&&pv!==nv&&v===window.__pv){const el=$('total');el.classList.remove('flash-u','flash-d');void el.offsetWidth;el.classList.add(nv>pv?'flash-u':'flash-d')}window.__pt=nv;window.__pv=v}
+  {const nv=+R.total.toFixed(8),pv=window.__pt;{const k=RATE();const t=fmtC(R.total);$('total').innerHTML=k.s==='BTC'?esc(fmtB(R.total,4))+' <small>BTC</small>':esc(t.replace(/\s?[$€]|\s?\$US/g,''))+` <small>${k.s==='USD'?'$':'€'}</small>`;$('cur').textContent=k.s==='BTC'?'₿ BTC':k.s==='USD'?'$ USD':'€ EUR';{// Gain depuis le début = valeur actuelle moins les BTC apportés (comme « Depuis le début » sur le graphique)
+const ws=v==='all'?wList().map(w=>w.id):[v];const b0=ws.reduce((a,w)=>a+(R.L.dep[w]||0),0),g=R.total-b0;$('d24').innerHTML=b0>0?`<span class="amt ${cls(g)}">${esc(fmtC4(g,1))} (${esc(pct(g/b0))})</span> <span class="nm">depuis le début</span>`:''}}if(pv!=null&&pv!==nv&&v===window.__pv){const el=$('total');el.classList.remove('flash-u','flash-d');void el.offsetWidth;el.classList.add(nv>pv?'flash-u':'flash-d')}window.__pt=nv;window.__pv=v}
   {const inv=S.settings.invEur;const all=view('all').total;const fx=Q['BINANCE:EURUSDT']?.v,bu=btcUsd();const invU=fx?inv*fx:null;const avg=invU&&all>0?invU/all:null;
    $('pm').hidden=!(inv>0);if(inv>0)$('pm').innerHTML=`<span>Prix moyen <b class="amt">${avg?esc(fmtU(avg)):'—'}</b></span>${bu&&avg?`<span>·</span><span class="${cls(bu-avg)}">${esc(pct((bu-avg)/avg))} vs cours</span>`:''}`}
   $('cash').textContent=fmtC4(R.cash);
   {const iv=R.inv-R.fcost,vv=R.val-R.fval,g=vv-iv;$('inv').textContent=fmtC(iv);$('ival').textContent=fmtC4(vv);$('igain').className='amt kg '+cls(g);$('igain').textContent=iv>0?pct(g/iv):'';$('ilat').className='amt '+cls(g);$('ilat').textContent=fmtC(g,1)}$('fcash').textContent=fmtC4(R.fval);{const fg=R.fval-R.fcost;$('fgain').className='amt kg '+cls(fg);$('fgain').textContent=R.fcost>0?pct(fg/R.fcost):'';$('flat').className='amt '+cls(fg);$('flat').textContent=fmtC(fg,1)}
   $('real').textContent=fmtC(R.realized,1);
   const open=Object.values(R.P).filter(p=>p.qty>0).sort((a,b)=>b.value-a.value);
+  // Positions ouvertes (hors cash) dans le détail « Positions › » : variation du jour et plus-value depuis l'achat
+  {const op=open.filter(p=>!isFiat(p.sym));$('kpl').innerHTML=op.length?`<div class="lst">${op.map(p=>{const a=S.assets[p.sym]||{};return `<button class="r2" data-a="det" data-s="${esc(p.sym)}">${logo(p.sym)}<span><b>${esc(a.name||p.sym)}</b><small class="amt">${esc(fmtQ(p.qty))} ${esc(p.sym)} · ${esc(fmtC(p.value))}</small></span><span class="r2v"><b class="${cls(p.chPct)}">${p.chPct!=null?esc(pct(p.chPct))+' <small class="nm">auj.</small>':'—'}</b><small class="amt ${cls(p.unreal)}">${esc(fmtC(p.unreal,1))} (${esc(pct(p.unrealPct))})</small></span></button>`}).join('')}</div>`:'<p class="nm" style="margin:4px 0 0">Aucune position ouverte.</p>'}
   $('syms').innerHTML=Object.keys(S.assets).map(s=>`<option value="${esc(s)}">`).join('');
 
   // barre des portefeuilles
