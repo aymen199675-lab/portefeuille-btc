@@ -302,7 +302,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.24.0</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.25.0</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -333,6 +333,9 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
       <h2>Investissement initial</h2>
       <p>Le montant en euros que tu as investi. Le « prix moyen d’achat » affiché en haut, en dollars, est égal à ce montant converti au taux EUR/USD du moment, divisé par la valeur totale de tes portefeuilles en BTC. Il baisse quand ton nombre de BTC augmente.</p>
       <label for="inveur">Investissement initial en €</label><input id="inveur" type="number" inputmode="decimal" step="any" min="0" placeholder="140000">
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:10px"><input type="checkbox" id="invbtc" checked style="width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--or)"> <span>Ajuster aussi le capital de départ en BTC<br><small class="nm" style="font-weight:400">Si tu enlèves ou ajoutes des euros, les BTC correspondants sont retirés de ton capital de départ en BTC (ou ajoutés). Le montant est pré-rempli au cours BTC/EUR du moment, tu peux le corriger.</small></span></label>
+      <div id="invqw" hidden><label for="invq" id="invql">BTC correspondants</label><input id="invq" type="number" inputmode="decimal" step="any" min="0" placeholder="0.1"></div>
+      <p class="hint" id="invh"></p>
       <div class="fbtn"><button class="btn pri" id="saveInv">Enregistrer</button></div>
     </div>
     <div class="set">
@@ -1262,7 +1265,29 @@ document.addEventListener('click',e=>{
 $('add').onclick=()=>openForm();
 $('inveur').value=S.settings.invEur??'';$('fstart').value=S.settings.start||'';
 $('saveStart').onclick=()=>{S.settings.start=$('fstart').value||'';save();drawLine();toast(S.settings.start?'Début du suivi enregistré':'Début du suivi retiré')};
-$('saveInv').onclick=()=>{const v=num($('inveur').value);if(!(v>=0))return toast('Montant invalide');S.settings.invEur=v;save();toast('Investissement initial enregistré')};
+// Investissement initial : une variation en € retire (ou ajoute) l'équivalent en BTC au cours BTC/EUR du moment
+const btcEur=()=>{const bu=btcUsd(),fx=Q['BINANCE:EURUSDT']?.v;return bu&&fx?bu/fx:null};
+const fEur=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' €';
+function invPlan(){const v=num($('inveur').value),o=+S.settings.invEur||0;if(!(v>=0))return null;const d=v-o;if(!$('invbtc').checked||!o||Math.abs(d)<0.005)return {v,d,q:0};
+  const pe=btcEur(),q=num($('invq').value);if(!(q>0))return {v,d,q:0,err:'Indique les BTC correspondants.'};return {v,d,q:+q.toFixed(8),pe:Math.abs(d)/q}}
+function invHint(e){const h=$('invh'),v=num($('inveur').value),o=+S.settings.invEur||0,d=v>=0?v-o:0,on=$('invbtc').checked&&o>0&&Math.abs(d)>=0.005;
+  $('invqw').hidden=!on;h.classList.remove('err');if(!on){h.textContent='';return}
+  $('invql').textContent=d<0?'BTC retirés du capital de départ':'BTC ajoutés au capital de départ';
+  const pe=btcEur();if(e?.target?.id!=='invq'&&!$('invq').dataset.touched)$('invq').value=pe?(Math.abs(d)/pe).toFixed(8):'';
+  const q=num($('invq').value);h.textContent=q>0?`${d<0?'−':'+'}${fEur(Math.abs(d))} ↔ ${d<0?'−':'+'}${fmtB(q)} BTC (soit ${fEur(Math.abs(d)/q)} / BTC${pe?', cours actuel '+fEur(pe):''})`:'Indique les BTC correspondants.'}
+$('inveur').oninput=invHint;$('invbtc').onchange=invHint;$('invq').oninput=e=>{$('invq').dataset.touched=$('invq').value?'1':'';invHint(e)};
+$('saveInv').onclick=()=>{const p=invPlan();if(!p)return toast('Montant invalide');if(p.err)return toast(p.err);
+  const done=()=>{S.settings.invEur=p.v;save();refresh();$('invq').value='';delete $('invq').dataset.touched;invHint();toast('Investissement initial enregistré')};
+  if(!(p.q>0))return done();
+  const L=ledger(),ws=wList().map(x=>x.id),note=`Ajustement de l’investissement initial (${p.d<0?'−':'+'}${fEur(Math.abs(p.d))} à ${fEur(p.pe)} / BTC)`,ts=new Date().toISOString(),fx=Q['BINANCE:EURUSDT']?.v,usd=fx?p.pe*fx:0;
+  if(p.d>0){const w=CFG.view!=='all'&&S.wallets[CFG.view]?CFG.view:ws[0];
+    return confirmBox(`Ajouter ${fmtB(p.q)} BTC ?`,`${fEur(p.d)} au cours de ${fEur(p.pe)} / BTC, ajoutés au capital de départ dans ${wName(w)}.`,()=>{const id=uid();S.trades[id]={id,side:'dep',w,sym:'BTC',qty:p.q,btc:p.q,...(usd>0?{usd}:{}),date:today(),note,ts};done()},'Ajouter','Annuler')}
+  // retrait : d'abord le portefeuille affiché, sinon ceux qui ont le plus de BTC disponibles
+  const ord=CFG.view!=='all'&&S.wallets[CFG.view]?[CFG.view]:ws.slice().sort((a,b)=>(L.cash[b]||0)-(L.cash[a]||0));
+  const have=ord.reduce((a,w)=>a+Math.max(0,L.cash[w]||0),0);
+  if(p.q>have+1e-12)return toast(`Pas assez de BTC disponibles : ${fmtB(have)} BTC pour ${fmtB(p.q)} BTC à retirer.`);
+  let rest=p.q;const parts=[];for(const w of ord){const t=Math.min(rest,Math.max(0,L.cash[w]||0));if(t>1e-12){parts.push([w,+t.toFixed(8)]);rest-=t}if(rest<=1e-12)break}
+  confirmBox(`Retirer ${fmtB(p.q)} BTC ?`,`${fEur(-p.d)} au cours de ${fEur(p.pe)} / BTC, retirés du capital de départ (${parts.map(([w,q])=>fmtB(q)+' BTC de '+wName(w)).join(', ')}).`,()=>{for(const [w,q] of parts){const id=uid();S.trades[id]={id,side:'wd',w,sym:'BTC',qty:q,btc:q,date:today(),note,ts}}done()},'Retirer','Annuler')};
 $('tdkey').value=CFG.tdkey;$('every').value=String(CFG.every);
 $('saveKey').onclick=()=>{CFG.tdkey=$('tdkey').value.trim();CFG.every=+$('every').value;saveCfg();schedule();refresh();toast('Réglages enregistrés')};
 $('cp').onclick=async()=>{const txt=JSON.stringify(S);$('bk').value=txt;try{await navigator.clipboard.writeText(txt);toast('Sauvegarde copiée')}catch(e){$('bk').select();toast('Sélectionnée : copie-la manuellement')}};
