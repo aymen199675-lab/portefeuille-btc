@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19",
+ "maj": "2026-12-20",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -180,6 +180,12 @@
      "t": "Coinbase lance 11 jetons liés à des fonds iShares sur Base",
      "s": "Ces jetons suivent des fonds iShares sans être des parts de fonds et ne sont pas accessibles aux résidents américains. Le lendemain, Brian Armstrong présente Coinbase comme une « entreprise de finance agentique » et l’action gagne 7,3 %.",
      "u": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-17-2026"
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Coinbase rompt avec AU10TIX après une fuite de données",
+     "s": "Coinbase cesse de travailler avec son prestataire de vérification d’identité AU10TIX, piraté fin novembre, qui a exposé des données d’un petit groupe de clients. Aucun fonds, identifiant de connexion ni coordonnée bancaire n’a été touché selon la plateforme.",
+     "u": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach"
     }
    ]
   },
@@ -323,6 +329,12 @@
      "t": "Circle vise des clés résistantes aux ordinateurs quantiques d’ici mars 2027",
      "s": "Les clés d’émission et de conservation de l’USDC, de l’EURC et d’Arc doivent être migrées vers la cryptographie post-quantique avant le 31 mars 2027.",
      "u": "https://theblock.co/news/business/2026-12-15-circle-march-2027-deadline-quantum-safe-455418"
+    },
+    {
+     "d": "2026-12-18",
+     "t": "L’USDC natif lancé sur le réseau Canton",
+     "s": "Circle émet désormais l’USDC directement sur Canton, la blockchain des institutions financières, qui pouvaient jusque-là utiliser seulement l’USDCx adossé à des réserves sur Ethereum. Le jeton est présenté comme conforme au GENIUS Act américain et au règlement MiCA européen.",
+     "u": "https://crypto.news/canton-network-native-usdc-private-settlement/"
     }
    ]
   },
