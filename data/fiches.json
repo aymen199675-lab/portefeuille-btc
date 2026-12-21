@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-20",
+ "maj": "2026-12-21",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -273,6 +273,12 @@
      "t": "L’action Circle rebondit de plus de 10 %",
      "s": "Circle gagne 10,3 % en une séance, portée par le rebond des cryptos et une hausse de 4 % du Nasdaq.",
      "u": "https://www.techflowpost.com/en-US/newsletter/150284/us-stocks-close-dec17-2026-nasdaq-up-nvidia"
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Circle lance le PQ Registry post-quantique",
+     "s": "Circle ouvre un registre on-chain gratuit (hors frais de gaz) sur environ 27 réseaux EVM, dont Arc, pour associer un portefeuille existant à une clé post-quantique. Il ne rend pas encore l’USDC résistant au quantique.",
+     "u": "https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets"
     }
    ]
   },
@@ -335,6 +341,12 @@
      "t": "L’USDC natif lancé sur le réseau Canton",
      "s": "Circle émet désormais l’USDC directement sur Canton, la blockchain des institutions financières, qui pouvaient jusque-là utiliser seulement l’USDCx adossé à des réserves sur Ethereum. Le jeton est présenté comme conforme au GENIUS Act américain et au règlement MiCA européen.",
      "u": "https://crypto.news/canton-network-native-usdc-private-settlement/"
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Circle lance le PQ Registry post-quantique",
+     "s": "Circle ouvre un registre on-chain gratuit (hors frais de gaz) sur environ 27 réseaux EVM, dont Arc, pour associer un portefeuille existant à une clé post-quantique. Il ne rend pas encore l’USDC résistant au quantique.",
+     "u": "https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets"
     }
    ]
   },
@@ -564,6 +576,18 @@
      "t": "Déblocage mensuel de l’équipe, HYPE vers 60 $",
      "s": "Jusqu’à 9,92 M de HYPE prévus, mais seulement 60 000 HYPE retirés du staking pour la distribution ; le HYPE a touché 56 $ le 26 novembre.",
      "u": "https://coinranking.com/news/hyperliquids-team-unlock-december-6-9-92-million-hype-0-99"
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Hyperliquid restreint les portefeuilles liés à KuCoin",
+     "s": "Après le 22e paquet de sanctions de l’UE, Hyperliquid bloque l’accès à son interface aux portefeuilles ayant échangé des fonds avec KuCoin depuis le 17 décembre, comme Binance et Bybit. Ce n’est pas un gel des fonds.",
+     "u": "https://crypto.news/hyperliquid-restricts-kucoin-wallets-eu-sanctions/"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "Signatures post-quantiques activées sur le testnet HyperCore",
+     "s": "Hyperliquid active les signatures SLH-DSA (norme NIST FIPS 205) sur le testnet HyperCore ; une proposition technique formelle est attendue au 1er trimestre 2027. Le HYPE cotait vers 65,7 $ après un plus bas de 59,1 $ dans la semaine.",
+     "u": "https://blockonomi.com/hyperliquid-enables-post-quantum-signatures-on-hypercore-testnet/"
     }
    ]
   },
