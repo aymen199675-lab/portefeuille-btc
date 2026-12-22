@@ -302,7 +302,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.25.0</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.25.1</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -909,6 +909,7 @@ const COT_A=[
  ['NDX','Nasdaq 100','tff',"cftc_contract_market_code='209742'"],
  ['VIX','VIX','tff',"cftc_contract_market_code='1170E1'"],
  ['OR','Or','dis',"cftc_contract_market_code='088691'"],
+ ['WTI','Pétrole WTI','dis',"cftc_contract_market_code='067651'"],
  ['DXY','Indice du dollar','tff',"cftc_contract_market_code='098662'"]];
 const COT_DS={tff:'gpe5-46if',dis:'72hh-3qpy'};
 // Instantané embarqué (rapport du 8 déc. 2026) : utilisé hors ligne ou si la CFTC ne répond pas
@@ -988,14 +989,14 @@ async function cotRender(){
   const tile=(wc,l,v,p,dt,inv)=>`<div class="ck ${wc}"><div class="l">${l}</div><div class="r"><div class="v">${v}</div><div class="cp ${cls(inv?-p:p)}">${p>0?'▲ ':p<0?'▼ ':''}${cpc(p)}</div></div><div class="d">${dt}</div></div>`;
   const gauge=(l,p,col)=>{const [t,w]=ctag(p);return `<div class="cg"><div class="cgh"><span>${l}<span class="ptag ${w}">${t}</span></span><b>${p} %</b></div><div class="pt"><div class="z" style="left:0;width:10%;border-radius:5px 0 0 5px"></div><div class="z" style="left:90%;width:10%;border-radius:0 5px 5px 0"></div><div class="mk" style="left:${p}%;background:${col}"></div></div></div>`};
   const live=cotData.src==='live',last=d.D[i];
-  b.innerHTML=`<div class="cothd"><div><div class="eb">${k==='OR'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport publié le</div><div class="cdt">${cdate(last)}</div><div class="eb">${cper(last)} · positions au ${cdm2(last)}</div></div></div>
+  b.innerHTML=`<div class="cothd"><div><div class="eb">${a[2]==='dis'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport publié le</div><div class="cdt">${cdate(last)}</div><div class="eb">${cper(last)} · positions au ${cdm2(last)}</div></div></div>
   <div class="ckg">${tile('w','Position nette',cfv(N0,true),np,'Rapport préc. : '+cfv(N1,true)+' · variation '+cfv(N0-N1,true))}${tile('','Longs',cfv(d.L[i]),d.L[i-1]?dl/d.L[i-1]*100:0,cfv(dl,true)+' contrats')}${tile('','Shorts',cfv(d.S[i]),d.S[i-1]?dsv/d.S[i-1]*100:0,cfv(dsv,true)+' contrats',true)}</div>
   <p class="cread">${cotRead(d)}</p>
   <div class="card cch"><h3>Position nette</h3><p class="nm">Longs − shorts, en contrats, ${d.N.length} derniers rapports</p><div class="cbox"><canvas id="cc1"></canvas></div></div>
   <div class="card cch"><h3>Longs et shorts</h3><div class="clg"><span><i style="background:#338ced"></i>Longs</span><span><i style="background:#f47230"></i>Shorts (pointillés)</span></div><div class="cbox"><canvas id="cc2"></canvas></div></div>
   <div class="card cch"><h3>Percentiles sur 1 an</h3><p class="nm">0 = plus bas de l'année, 100 = plus haut. Zones grisées : extrêmes.</p>${gauge('Longs',d.PL[i],'#338ced')}${gauge('Shorts',d.PS[i],'#f47230')}<div class="csc"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><div class="cbox"><canvas id="cc0"></canvas></div></div>
   <div class="card"><h3>Analyse du positionnement</h3><p class="nm">Mon sentiment sur le positionnement des gérants, actif par actif : structure, dernier rapport, dernier mois et extrêmes sur un an.</p><div class="canl">${COT_A.map(([kk,nm])=>{const x=cotData.A[kk];if(!x||x.N.length<2)return '';const z=cotAnal(x);return `<button class="can${kk===k?' on':''}" data-a="cot" data-k="${kk}"><div class="canh"><b class="cn">${esc(nm)}</b><span class="cst ${z.v[0]}">${z.v[1]}</span></div><p>${z.t}</p></button>`}).join('')}</div></div>
-  <p class="nm csrc">Source : CFTC, Commitments of Traders (${k==='OR'?'Disaggregated, Managed Money':'Traders in Financial Futures, Asset Managers'}), futures seuls. ${live?`Données officielles, actualisées automatiquement (publication le mercredi pour les positions du lundi, et le vendredi pour celles du mercredi). Dernière vérification : ${new Date(cotData.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}.`:'CFTC injoignable : instantané embarqué affiché. Il sera remplacé dès la prochaine connexion.'} <button class="lnk" data-a="cotre">Actualiser</button></p>`;
+  <p class="nm csrc">Source : CFTC, Commitments of Traders (${a[2]==='dis'?'Disaggregated, Managed Money':'Traders in Financial Futures, Asset Managers'}), futures seuls. ${live?`Données officielles, actualisées automatiquement (publication le mercredi pour les positions du lundi, et le vendredi pour celles du mercredi). Dernière vérification : ${new Date(cotData.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}.`:'CFTC injoignable : instantané embarqué affiché. Il sera remplacé dès la prochaine connexion.'} <button class="lnk" data-a="cotre">Actualiser</button></p>`;
   try{await loadChart()}catch(e){for(const id of ['cc0','cc1','cc2'])$(id).parentNode.innerHTML='<p class="nm">Graphiques indisponibles hors ligne.</p>';return}
   if($('cota').value!==k)return;
   const tick='#8a919c',grid='#1b2027',axis='#2c333d',B='#338ced',O='#f47230',R='#ea3943',surf='#111418',labels=d.D.map(cdm),last_=d.N.length-1;
