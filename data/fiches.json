@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-21",
+ "maj": "2026-12-22",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -97,6 +97,18 @@
      "t": "Plus de 1 Md$ de sorties des ETF bitcoin en cinq séances",
      "s": "Les ETF bitcoin au comptant américains enregistrent 1,06 Md$ de sorties nettes du 10 au 16 décembre, dont 281,6 M$ le 16 ; le BTC oscille autour de 44 000 à 45 000 $.",
      "u": "https://crypto.news/bitcoin-price-45000-etf-outflows-40000-risk"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "Strategy achète 1 500 BTC et en détient 855 000",
+     "s": "Achat de 68,3 M$ entre le 14 et le 20 décembre, à 45 551 $ en moyenne, financé par des ventes d’actions. Le prix moyen de ses 855 000 BTC est de 75 340 $, bien au-dessus du cours actuel.",
+     "u": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "Les ETF bitcoin vers leur première année de sorties nettes",
+     "s": "Les ETF bitcoin au comptant américains ont perdu 216,7 M$ le 21 décembre, ce qui porte les sorties nettes de 2026 à 7,67 Md$, après plus de 56 Md$ d’entrées en 2024 et 2025.",
+     "u": "https://crypto.news/bitcoin-price-historic-annual-loss-etf-outflows"
     }
    ]
   },
@@ -186,6 +198,18 @@
      "t": "Coinbase rompt avec AU10TIX après une fuite de données",
      "s": "Coinbase cesse de travailler avec son prestataire de vérification d’identité AU10TIX, piraté fin novembre, qui a exposé des données d’un petit groupe de clients. Aucun fonds, identifiant de connexion ni coordonnée bancaire n’a été touché selon la plateforme.",
      "u": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "Coinbase et Kakao Pay étudient un stablecoin en won",
+     "s": "Les deux groupes vont explorer un stablecoin adossé au won sud-coréen et son usage à l’international. Aucune date de lancement n’est annoncée et la loi coréenne sur les actifs numériques est encore à l’état de projet.",
+     "u": "https://www.theblock.co/news/business/2026-12-21-kakao-pay-coinbase-won-stablecoin-456255"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "92 % des bitcoins conservés par Coinbase protégés du quantique",
+     "s": "Coinbase indique que 92 % des bitcoins stockés chez lui, et 76 % de l’ensemble des actifs en conservation, résistent désormais aux attaques quantiques connues. La migration du bitcoin doit finir le 19 janvier 2027, le reste le 28 février.",
+     "u": "https://news.bitcoin.com/security/coinbase-says-92-of-stored-bitcoin-resists-quantum-attacks"
     }
    ]
   },
@@ -279,6 +303,12 @@
      "t": "Circle lance le PQ Registry post-quantique",
      "s": "Circle ouvre un registre on-chain gratuit (hors frais de gaz) sur environ 27 réseaux EVM, dont Arc, pour associer un portefeuille existant à une clé post-quantique. Il ne rend pas encore l’USDC résistant au quantique.",
      "u": "https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "L’USDC accepté en garantie sur les contrats à terme crypto d’ICE",
+     "s": "Depuis le 21 décembre, la règle d’ICE Futures U.S. (groupe propriétaire du NYSE) permet aux courtiers d’accepter l’USDC comme marge de leurs clients, avec une décote de 2 %. La chambre de compensation, elle, ne détient pas de stablecoins.",
+     "u": "https://startupfortune.com/ice-futures-us-lets-brokers-take-circles-usdc-as-crypto-futures-margin-today/"
     }
    ]
   },
@@ -347,6 +377,12 @@
      "t": "Circle lance le PQ Registry post-quantique",
      "s": "Circle ouvre un registre on-chain gratuit (hors frais de gaz) sur environ 27 réseaux EVM, dont Arc, pour associer un portefeuille existant à une clé post-quantique. Il ne rend pas encore l’USDC résistant au quantique.",
      "u": "https://www.circle.com/blog/introducing-pq-registry-a-post-quantum-key-record-for-existing-wallets"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "L’USDC accepté en garantie sur les contrats à terme crypto d’ICE",
+     "s": "Depuis le 21 décembre, la règle d’ICE Futures U.S. (groupe propriétaire du NYSE) permet aux courtiers d’accepter l’USDC comme marge de leurs clients, avec une décote de 2 %. La chambre de compensation, elle, ne détient pas de stablecoins.",
+     "u": "https://startupfortune.com/ice-futures-us-lets-brokers-take-circles-usdc-as-crypto-futures-margin-today/"
     }
    ]
   },
@@ -396,8 +432,12 @@
    "dilution": "Pas d’offre maximale : de nouveaux ETH sont créés pour payer les validateurs (environ 1 M d’ETH par an), mais une partie des frais est brûlée. L’offre augmente actuellement d’environ 0,5 à 0,8 % par an selon l’activité du réseau.",
    "calendrier": [
     {
+     "d": "2027-01",
+     "t": "Mise à jour Glamsterdam sur le réseau principal, prévue le 26 janvier."
+    },
+    {
      "d": "2027",
-     "t": "Mise à jour Glamsterdam sur le réseau principal (date pas encore fixée), puis Hegotá prévue vers le 2e trimestre 2027. Aucune émission programmée en dehors des récompenses de staking."
+     "t": "Mise à jour Hegotá, centrée sur la protection post-quantique (date pas encore fixée). Aucune émission programmée en dehors des récompenses de staking."
     }
    ],
    "news": [
@@ -460,6 +500,18 @@
      "t": "L’ETH rebondit de 12 % et reprend la 2e place",
      "s": "L’ETH grimpe de 12,2 % en 24 h vers 1 468 $ (jusqu’à 1 488 $) et repasse devant l’USDT en capitalisation (environ 179 Md$ contre 171,5 Md$).",
      "u": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-17-2026"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Glamsterdam fixée au 26 janvier 2027 sur le réseau principal",
+     "s": "Après l’essai sur Hoodi, les développeurs d’Ethereum confirment la date du 26 janvier 2027. La mise à jour sépare la proposition et la construction des blocs (ePBS) et prépare le traitement des transactions en parallèle.",
+     "u": "https://trendandticker.com/news/technology/2026-12-18/ethereum-glamsterdam-mainnet-january-26-confirmed"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "Bitmine arrête ses achats d’ETH après 76 semaines",
+     "s": "La société achète 6 548 derniers ETH et atteint 6 115 953 ETH, environ 5 % de l’offre. Sa perte latente est estimée à 11 Md$ ; un gros acheteur régulier disparaît du marché.",
+     "u": "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss"
     }
    ]
   },
@@ -477,8 +529,8 @@
    "dilution": "Inflation programmée : de nouveaux SOL sont créés pour payer les stakers, environ 4 % par an en 2026, en baisse de 15 % chaque année jusqu’à un plancher de 1,5 %. Une partie des frais est brûlée, ce qui compense légèrement.",
    "calendrier": [
     {
-     "d": "2027-03",
-     "t": "Registre de clés résistantes aux ordinateurs quantiques pour les portefeuilles (objectif 31 mars), finalité post-quantique visée au 1er trimestre."
+     "d": "2027-02",
+     "t": "Signatures et consensus résistants aux ordinateurs quantiques sur le réseau principal (objectif avancé de mars à février)."
     },
     {
      "d": "2027",
@@ -515,6 +567,12 @@
      "t": "Solana dévoile son plan contre la menace quantique",
      "s": "Anatoly Yakovenko vise une finalité protégée contre les ordinateurs quantiques dès le 1er trimestre 2027 (proposition SIMD-0772) ; un registre de clés de secours pour les portefeuilles est prévu pour le 31 mars 2027.",
      "u": "https://crypto.news/solana-quantum-resistant-finality-march-2027"
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Protection post-quantique avancée à février 2027",
+     "s": "La Fondation Solana vise désormais février 2027, au lieu du 31 mars, pour les signatures post-quantiques (ML-DSA-44) et la protection du consensus (SIMD-0772) sur le réseau principal. C’est un objectif, pas encore un déploiement.",
+     "u": "https://financefeeds.com/solana-targets-february-2027-for-quantum-safe-assets-and-consensus-on-mainnet/"
     }
    ]
   },
@@ -650,6 +708,18 @@
      "t": "Mise à jour Jenner sur la BNB Smart Chain",
      "s": "Elle ajoute une voie dédiée aux paiements (Payment Lane) et des horodatages à la milliseconde.",
      "u": "https://blockchain.news/news/20261202-price-prediction-bnb-56678-holds-near-pivot-as-dec"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "Hooke activée sur le réseau de test de la BNB Smart Chain",
+     "s": "Cette mise à jour ajoute la vérification de signatures post-quantiques (ML-DSA-65 et SLH-DSA) pour les comptes intelligents. Elle est facultative et aucune date n’est annoncée pour le réseau principal.",
+     "u": "https://panews.io/articles/01a297be-8009-7176-ba2c-ebe12fdef926"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "Arbitrum rend 20,5 M$ à Binance après le piratage d’octobre",
+     "s": "Binance récupère 8 426 ETH et 74,56 M d’ARB gelés après l’attaque du 29 octobre, à la suite d’un vote des détenteurs d’ARB. C’est une petite part des 6,3 Md$ volés.",
+     "u": "https://www.tokenpost.com/news/technology/80026"
     }
    ]
   },
@@ -682,6 +752,12 @@
      "t": "Chute de 16 % jusqu’à 0,043 $, niveau de février 2021",
      "s": "Liquidations en chaîne après la chute du bitcoin sous 42 000 $.",
      "u": "https://coinstats.app/news/7691a3d28501450db61d57f24fb750893266fd2a2fddcd530b7955ad42c88f38_Dogecoin-price-drops-to-February-2021-levels-as-liquidations-and-ETF-outflows-hit/"
+    },
+    {
+     "d": "2026-12-20",
+     "t": "Le pont doge.gay piraté : environ 4,9 M$ de pertes",
+     "s": "Un attaquant a créé de faux DOGE « enveloppés » sur Ethereum et BNB Chain, puis retiré 40 M de vrais DOGE (environ 2 M$) des réserves du pont. Le réseau Dogecoin lui-même n’est pas touché.",
+     "u": "https://www.theblock.co/news/defi/2026-12-20-attacker-mints-two-septillion-fake-doge-on-doge-gay-bridge-walks-off-with-5-million-456245"
     }
    ]
   },
@@ -726,6 +802,12 @@
      "t": "Les données boursières du NYSE diffusées sur plus de 70 blockchains",
      "s": "Trois flux de données en temps réel du NYSE sont en production via Chainlink DataLink, couvrant plus de 30 000 Md$ d’actions et d’ETF américains.",
      "u": "https://bsc.news/news/chainlink-link-nyse-stock-data-live"
+    },
+    {
+     "d": "2026-12-18",
+     "t": "USD.AI quitte LayerZero pour Chainlink CCIP",
+     "s": "USD.AI choisit CCIP comme seule infrastructure entre blockchains pour ses jetons, soit plus d’1 Md$ d’actifs selon la société, sur Ethereum, Solana, Base, Arc et Plasma.",
+     "u": "https://defiprime.com/usd-ai-migrates-cross-chain-transfers-to-ccip"
     }
    ]
   },
@@ -814,6 +896,12 @@
      "t": "L’action Nvidia bondit de près de 12 %",
      "s": "Nvidia gagne environ 11,8 % à 137,77 $ sur un regain de demande de puces IA, avec des informations sur une levée de 17 Md$ d’Anthropic pour acheter ses puces ; le titre reste loin de son plus haut annuel de 243,37 $.",
      "u": "https://fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-nvidia-jumps-on-renewed-ai-chip-demand-ahead-of-micron-earnings"
+    },
+    {
+     "d": "2026-12-21",
+     "t": "Le Congrès américain durcit l’exportation des puces d’IA",
+     "s": "La Chambre adopte par 331 voix contre 0 un texte déjà voté par le Sénat : contrôle du Congrès sur les exportations de puces avancées et suivi obligatoire des puces contre la contrebande. Il reste à signer par Donald Trump, dont la position n’est pas connue.",
+     "u": "https://www.cp24.com/news/world/2026/12/21/us-senate-house-approve-chips-export-control-legislation-send-bill-to-trump/"
     }
    ]
   }
