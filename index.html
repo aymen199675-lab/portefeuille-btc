@@ -191,6 +191,7 @@ tr[data-a]{cursor:pointer}
 }
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.cnext{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;background:var(--card2);border-radius:10px;padding:9px 12px;margin:-4px 0 12px;font-size:13px}.cnext b{color:var(--or);font-weight:600}
 .cothd{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.eb{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.cnm{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:600;line-height:1.15}.cdt{font-weight:600;font-size:15px}
 .cread{font-size:14px;color:var(--ink);background:var(--card2);border-left:3px solid var(--or);border-radius:8px;padding:10px 12px;margin:12px 0}
 .cch h3,.covl+h3{margin:0 0 2px}.cbox{position:relative;height:200px;margin-top:8px}.clg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:4px 0}.clg span{display:flex;align-items:center;gap:5px}.clg i{width:10px;height:10px;border-radius:2px;display:inline-block}
@@ -302,7 +303,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.25.1</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.25.2</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -947,6 +948,12 @@ function ctag(p){return p<=10?['Extrême bas','w']:p>=90?['Extrême haut','w']:p
 // Date de publication CFTC à partir de la date des positions : depuis le 16/12/2026, positions du lundi publiées le mercredi
 // et positions du mercredi publiées le vendredi ; avant, positions du mardi publiées le vendredi. Reports connus (jours fériés) dans COT_PUB.
 const COT_PUB={'2026-12-30':'2027-01-04'};
+// positions jamais publiées (rapport supprimé pour jour férié, ex. vendredi 25 déc. 2026)
+const COT_SKIP=new Set(['2026-12-23']);
+// prochain rapport attendu après les positions du `last` : positions suivantes (lundi ou mercredi) et date de sortie, à 15 h 30 heure de New York
+function cotNext(last){const x=new Date(last+'T12:00:00Z');let d;do{x.setUTCDate(x.getUTCDate()+1);const w=x.getUTCDay();d=x.toISOString().slice(0,10);if((w===1||w===3)&&!COT_SKIP.has(d))break}while(1);
+  const pub=cPub(d),ny=+new Date(pub+'T12:00:00Z').toLocaleString('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false});
+  return {d,pub,at:new Date(Date.parse(pub+'T15:30:00Z')+(12-ny)*36e5)}}
 const cPub=d=>{if(COT_PUB[d])return COT_PUB[d];const x=new Date(d+'T12:00:00Z'),w=x.getUTCDay();x.setUTCDate(x.getUTCDate()+(w===1||w===3?2:(5-w+7)%7||7));return x.toISOString().slice(0,10)};
 const cdate=d=>new Date(cPub(d)+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
 const cper=d=>{const a=new Date(d+'T12:00:00Z'),b=new Date(cPub(d)+'T12:00:00Z'),o={day:'numeric',month:'short'};
@@ -989,7 +996,7 @@ async function cotRender(){
   const tile=(wc,l,v,p,dt,inv)=>`<div class="ck ${wc}"><div class="l">${l}</div><div class="r"><div class="v">${v}</div><div class="cp ${cls(inv?-p:p)}">${p>0?'▲ ':p<0?'▼ ':''}${cpc(p)}</div></div><div class="d">${dt}</div></div>`;
   const gauge=(l,p,col)=>{const [t,w]=ctag(p);return `<div class="cg"><div class="cgh"><span>${l}<span class="ptag ${w}">${t}</span></span><b>${p} %</b></div><div class="pt"><div class="z" style="left:0;width:10%;border-radius:5px 0 0 5px"></div><div class="z" style="left:90%;width:10%;border-radius:0 5px 5px 0"></div><div class="mk" style="left:${p}%;background:${col}"></div></div></div>`};
   const live=cotData.src==='live',last=d.D[i];
-  b.innerHTML=`<div class="cothd"><div><div class="eb">${a[2]==='dis'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport publié le</div><div class="cdt">${cdate(last)}</div><div class="eb">${cper(last)} · positions au ${cdm2(last)}</div></div></div>
+  b.innerHTML=`<div class="cothd"><div><div class="eb">${a[2]==='dis'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport publié le</div><div class="cdt">${cdate(last)}</div><div class="eb">${cper(last)} · positions au ${cdm2(last)}</div></div></div>${(()=>{const n=cotNext(last),late=Date.now()>n.at;return `<div class="cnext"><span class="nm">${late?'Rapport attendu':'Prochaine actualisation'}</span><b>${esc(n.at.toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}</b><span class="nm">positions au ${cdm2(n.d)}${late?' · publication en cours de récupération':''}</span></div>`})()}
   <div class="ckg">${tile('w','Position nette',cfv(N0,true),np,'Rapport préc. : '+cfv(N1,true)+' · variation '+cfv(N0-N1,true))}${tile('','Longs',cfv(d.L[i]),d.L[i-1]?dl/d.L[i-1]*100:0,cfv(dl,true)+' contrats')}${tile('','Shorts',cfv(d.S[i]),d.S[i-1]?dsv/d.S[i-1]*100:0,cfv(dsv,true)+' contrats',true)}</div>
   <p class="cread">${cotRead(d)}</p>
   <div class="card cch"><h3>Position nette</h3><p class="nm">Longs − shorts, en contrats, ${d.N.length} derniers rapports</p><div class="cbox"><canvas id="cc1"></canvas></div></div>
