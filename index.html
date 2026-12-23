@@ -303,7 +303,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.25.2</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.25.3</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -922,7 +922,7 @@ function pctl(arr,i,D){const t=Date.parse(D[i])-365*864e5;let j=i;while(j>0&&Dat
 async function cotFetchOne(a){
   const [k,,ds,where]=a,since=new Date(Date.now()-75*7*864e5).toISOString().slice(0,10);
   const q=new URLSearchParams({'$where':`(${where}) AND report_date_as_yyyy_mm_dd >= '${since}T00:00:00'`,'$order':'report_date_as_yyyy_mm_dd ASC','$limit':'3000'});
-  const r=await fetch(`https://publicreporting.cftc.gov/resource/${COT_DS[ds]}.json?${q}`);if(!r.ok)throw new Error('CFTC '+r.status);
+  const r=await fetch(`https://publicreporting.cftc.gov/resource/${COT_DS[ds]}.json?${q}`,{cache:'no-store'});if(!r.ok)throw new Error('CFTC '+r.status);
   const rows=await r.json();if(!Array.isArray(rows)||!rows.length)throw new Error('vide');
   const kl=ds==='dis'?/^m_money_positions_long/:/^asset_mgr_positions_long/,ks=ds==='dis'?/^m_money_positions_short/:/^asset_mgr_positions_short/;
   const f0=Object.keys(rows[0]),fl=f0.find(x=>kl.test(x)),fs=f0.find(x=>ks.test(x));if(!fl||!fs)throw new Error('champs');
@@ -934,7 +934,7 @@ async function cotFetchOne(a){
   return {D:cut(D),L:cut(L),S:cut(S),N:cut(N),PL:cut(PL),PS:cut(PS),name:best[0].market_and_exchange_names||''}}
 async function cotRefresh(force){
   const c=cotLoadCache();
-  if(c&&!force&&Date.now()-c.at<6*36e5){cotData=c;return}
+  if(c&&!force&&Date.now()-c.at<6*36e5&&!(cotDue(c)&&Date.now()-c.at>5*6e4)){cotData=c;return}
   if(c)cotData=c;
   const res=await Promise.allSettled(COT_A.map(cotFetchOne)),A={};let ok=0;
   res.forEach((r,i)=>{const k=COT_A[i][0];if(r.status==='fulfilled'){A[k]=r.value;ok++}else if(c?.A?.[k])A[k]=c.A[k]});
@@ -965,6 +965,8 @@ function cotRead(d){const i=d.N.length-1,pl=d.PL[i],ps=d.PS[i],dn=d.N[i]-d.N[i-1
   if(pl<=10)s+=' Longs au plus bas sur un an.';else if(pl>=90)s+=' Longs au plus haut sur un an.';
   if(ps<=10)s+=' Shorts au plus bas sur un an.';else if(ps>=90)s+=' Shorts au plus haut sur un an.';return s}
 function cotLast(d){return (d?.A?.BTC?.D||[]).at(-1)||''}
+// vrai quand l'heure de sortie du rapport suivant les données `d` est passée (nouveau rapport attendu)
+function cotDue(d){const l=cotLast(d);return !!l&&Date.now()>cotNext(l).at}
 function cotSeenSet(d){if(d&&d>(CFG.cotSeen||'')){CFG.cotSeen=d}if(CFG.cotNew&&CFG.cotNew<=CFG.cotSeen)CFG.cotNew='';saveCfg();cotBadge()}
 function cotFound(d){if(!d)return;if(!CFG.cotSeen){CFG.cotSeen=d;saveCfg();return}
   if(d>CFG.cotSeen&&d!==CFG.cotNew){CFG.cotNew=d;saveCfg();cotBadge();notify('Rapport COT','nouveau rapport publié le '+cdate(d)+' ('+cper(d)+') disponible')}}
@@ -972,8 +974,11 @@ function cotBadge(){try{cotBadge0()}catch(e){}}
 function cotBadge0(){const d=CFG.cotNew,on=!!d&&$('v-cot').hidden;$('t-cot').classList.toggle('nw',on);$('cnew').hidden=!on;
   if(on)$('cnew').innerHTML=`<span class="bdot"></span><span><b>Nouveau rapport COT</b><small>Publié le ${esc(cdate(d))} · ${esc(cper(d))}</small></span><span class="nm">Voir ›</span>`}
 async function cotCheck(){try{if(document.hidden)return;const q=new URLSearchParams({'$select':'report_date_as_yyyy_mm_dd','$where':"cftc_contract_market_code='133741'",'$order':'report_date_as_yyyy_mm_dd DESC','$limit':'1'});
-  const r=await fetch(`https://publicreporting.cftc.gov/resource/gpe5-46if.json?${q}`);if(!r.ok)return;const j=await r.json();cotFound(String(j?.[0]?.report_date_as_yyyy_mm_dd||'').slice(0,10))}catch(e){}}
-setTimeout(cotCheck,8000);setInterval(cotCheck,2*36e5);
+  const r=await fetch(`https://publicreporting.cftc.gov/resource/gpe5-46if.json?${q}`,{cache:'no-store'});if(!r.ok)return;const j=await r.json(),d=String(j?.[0]?.report_date_as_yyyy_mm_dd||'').slice(0,10);cotFound(d);
+  // nouveau rapport plus récent que les données en mémoire : on recharge, et on réaffiche si la page COT est ouverte
+  if(d&&cotData&&d>cotLast(cotData)&&!cotBusy){cotBusy=cotRefresh(true).finally(()=>{cotBusy=null});await cotBusy;if(!$('v-cot').hidden){cotRender();cotSeenSet(cotLast(cotData))}}}catch(e){}}
+setTimeout(cotCheck,8000);let cotT0=Date.now();setInterval(()=>{const due=cotDue(cotData||cotLoadCache());if(due||Date.now()-cotT0>2*36e5){cotT0=Date.now();cotCheck()}},5*6e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cotDue(cotData||cotLoadCache()))cotCheck()});
 async function cotInit(){
   const sel=$('cota');
   if(!sel.options.length){for(const a of COT_A){const o=document.createElement('option');o.value=a[0];o.textContent=a[1];sel.appendChild(o)}sel.value=CFG.cot||'BTC';sel.onchange=()=>{CFG.cot=sel.value;saveCfg();cotRender()}}
