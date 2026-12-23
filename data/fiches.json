@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-22",
+ "maj": "2026-12-23",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -99,6 +99,12 @@
      "u": "https://crypto.news/bitcoin-price-45000-etf-outflows-40000-risk"
     },
     {
+     "d": "2026-12-17",
+     "t": "Waystone : nouvelle proposition contre la menace quantique",
+     "s": "Pieter Wuille, développeur de Bitcoin Core, présente un nouveau type d’adresse Bitcoin combinant plusieurs signatures, dont une résistante aux ordinateurs quantiques. Le mécanisme d’arrêt d’urgence « Tripwire » est abandonné ; aucune date d’activation n’est fixée.",
+     "u": "https://en.coin-turk.com/bitcoin-developers-propose-waystone-upgrade-as-etf-outflows-continue/"
+    },
+    {
      "d": "2026-12-21",
      "t": "Strategy achète 1 500 BTC et en détient 855 000",
      "s": "Achat de 68,3 M$ entre le 14 et le 20 décembre, à 45 551 $ en moyenne, financé par des ventes d’actions. Le prix moyen de ses 855 000 BTC est de 75 340 $, bien au-dessus du cours actuel.",
@@ -109,6 +115,12 @@
      "t": "Les ETF bitcoin vers leur première année de sorties nettes",
      "s": "Les ETF bitcoin au comptant américains ont perdu 216,7 M$ le 21 décembre, ce qui porte les sorties nettes de 2026 à 7,67 Md$, après plus de 56 Md$ d’entrées en 2024 et 2025.",
      "u": "https://crypto.news/bitcoin-price-historic-annual-loss-etf-outflows"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Le bitcoin rebondit de 6,6 % et clôture vers 48 000 $",
+     "s": "Clôture à 47 978 $ après la publication par Anthropic de notes de recherche sur la sécurité quantique de Bitcoin, un lien avancé par la presse mais non confirmé. Environ 362 M$ de positions vendeuses ont été liquidées en 12 h, tandis que les ETF américains perdaient encore 77,4 M$.",
+     "u": "https://crypto.news/why-is-bitcoin-price-up-today-anthropic-quantum/"
     }
    ]
   },
@@ -226,7 +238,7 @@
     "Introduite en Bourse en juin 2025, Circle diversifie ses activités : Arc, sa propre blockchain lancée en septembre 2026 avec BlackRock, Visa et Mastercard comme validateurs (et son jeton ARC), le réseau de paiements CPN, une banque fiduciaire nationale agréée par l’OCC, et des outils de paiement pour agents IA.",
     "Principaux risques : la baisse des taux d’intérêt, la concurrence (Tether, stablecoins des banques), la dépendance à Coinbase et la régulation."
    ],
-   "dilution": "Les blocages liés à l’introduction en Bourse sont terminés depuis fin 2025. Le nombre d’actions augmente surtout avec la rémunération en actions (environ +6 % entre fin 2025 et septembre 2026) et l’entrée de Binance au capital.",
+   "dilution": "Les blocages liés à l’introduction en Bourse sont terminés depuis fin 2025. Le nombre d’actions augmente surtout avec la rémunération en actions (environ +6 % entre fin 2025 et septembre 2026) et l’entrée de Binance au capital. L’accord Variational du 22/12/2026 peut ajouter jusqu’à 200 M$ de nouvelles actions Circle, si le groupe ne paie pas cette part en numéraire.",
    "calendrier": [
     {
      "d": "2028-09",
@@ -309,6 +321,12 @@
      "t": "L’USDC accepté en garantie sur les contrats à terme crypto d’ICE",
      "s": "Depuis le 21 décembre, la règle d’ICE Futures U.S. (groupe propriétaire du NYSE) permet aux courtiers d’accepter l’USDC comme marge de leurs clients, avec une décote de 2 %. La chambre de compensation, elle, ne détient pas de stablecoins.",
      "u": "https://startupfortune.com/ice-futures-us-lets-brokers-take-circles-usdc-as-crypto-futures-margin-today/"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Circle engage 300 M$ avec Variational pour attirer les dérivés sur Arc",
+     "s": "Circle investit 100 M$ en numéraire dans Variational et jusqu’à 200 M$, en actions Circle ou en numéraire, dans une coentreprise de trading institutionnel. La plateforme Omni (plus de 550 Md$ échangés depuis début 2025) passera sur la blockchain Arc, avec plus de 200 M$ de dépôts en USDC attendus.",
+     "u": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000331/crcl-20261222.htm"
     }
    ]
   },
@@ -383,6 +401,12 @@
      "t": "L’USDC accepté en garantie sur les contrats à terme crypto d’ICE",
      "s": "Depuis le 21 décembre, la règle d’ICE Futures U.S. (groupe propriétaire du NYSE) permet aux courtiers d’accepter l’USDC comme marge de leurs clients, avec une décote de 2 %. La chambre de compensation, elle, ne détient pas de stablecoins.",
      "u": "https://startupfortune.com/ice-futures-us-lets-brokers-take-circles-usdc-as-crypto-futures-margin-today/"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "L’USDC dépasse 115 000 Md$ de transactions cumulées",
+     "s": "Selon le bilan annuel de Circle, l’USDC représentait 79 % du volume des stablecoins au 3e trimestre (66 % un an plus tôt). Sa capitalisation est de 69,0 Md$ au 22 décembre ; la loi américaine GENIUS Act entre en vigueur le 18 janvier 2027.",
+     "u": "https://crypto.news/circle-usdc-volume-115-trillion-genius-act/"
     }
    ]
   },
@@ -512,6 +536,12 @@
      "t": "Bitmine arrête ses achats d’ETH après 76 semaines",
      "s": "La société achète 6 548 derniers ETH et atteint 6 115 953 ETH, environ 5 % de l’offre. Sa perte latente est estimée à 11 Md$ ; un gros acheteur régulier disparaît du marché.",
      "u": "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Bitmine, Coinbase, BNY et Kraken s’allient contre la menace quantique",
+     "s": "Neuf acteurs, dont aussi BitGo, Fireblocks et Anchorage Digital, créent la Post-Quantum Institutional Alliance pour préparer les plateformes de conservation à des validateurs Ethereum dotés de clés résistantes aux ordinateurs quantiques.",
+     "u": "https://coinmarketcap.com/academy/article/ethereum-post-quantum-institutional-alliance-bitmine-coinbase-bny-kraken"
     }
    ]
   },
@@ -646,6 +676,12 @@
      "t": "Signatures post-quantiques activées sur le testnet HyperCore",
      "s": "Hyperliquid active les signatures SLH-DSA (norme NIST FIPS 205) sur le testnet HyperCore ; une proposition technique formelle est attendue au 1er trimestre 2027. Le HYPE cotait vers 65,7 $ après un plus bas de 59,1 $ dans la semaine.",
      "u": "https://blockonomi.com/hyperliquid-enables-post-quantum-signatures-on-hypercore-testnet/"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "12,6 M de HYPE rachetés depuis janvier",
+     "s": "Les rachats nets de 2026 atteignent environ 12,6 M de HYPE au 21 décembre (environ 644 M$ au cours actuel), dont 2,85 M au 4e trimestre, soit 40 % de plus qu’au 3e trimestre.",
+     "u": "https://www.tokenpost.com/news/investing/80232"
     }
    ]
   },
@@ -664,6 +700,10 @@
     {
      "d": "2027-01",
      "t": "38e destruction trimestrielle de BNB (auto-burn), environ 1,6 M de BNB attendus."
+    },
+    {
+     "d": "2027-01",
+     "t": "Mise à jour Hooke sur le réseau principal, visée pour mi à fin janvier (signatures post-quantiques facultatives, sans effet sur l’émission)."
     }
    ],
    "news": [
@@ -712,7 +752,7 @@
     {
      "d": "2026-12-21",
      "t": "Hooke activée sur le réseau de test de la BNB Smart Chain",
-     "s": "Cette mise à jour ajoute la vérification de signatures post-quantiques (ML-DSA-65 et SLH-DSA) pour les comptes intelligents. Elle est facultative et aucune date n’est annoncée pour le réseau principal.",
+     "s": "Cette mise à jour ajoute la vérification de signatures post-quantiques (ML-DSA-65 et SLH-DSA) pour les comptes intelligents. Elle est facultative et le réseau principal est visé pour mi à fin janvier 2027, date exacte à confirmer.",
      "u": "https://panews.io/articles/01a297be-8009-7176-ba2c-ebe12fdef926"
     },
     {
@@ -746,6 +786,12 @@
      "t": "Plus bas depuis quatre ans à 0,051 $",
      "s": "Le DOGE perd plus de 50 % depuis janvier ; les ETF Dogecoin enregistrent leur pire mois de sorties.",
      "u": "https://www.fxstreet.com/cryptocurrencies/news/decoding-the-death-of-dogecoin-will-doge-survive-its-90-crash-202611301441"
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Première phase post-quantique active sur Dogecoin",
+     "s": "Le réseau principal peut désormais enregistrer des empreintes de signatures post-quantiques, sans changer les règles de consensus. C’est encore expérimental : les DOGE ne sont pas protégés pour autant, et la phase 2 (vérification directe des signatures) n’a pas de date.",
+     "u": "https://crypto.news/dogecoin-quantum-mainnet-tests-phase-two/"
     },
     {
      "d": "2026-12-05",
@@ -796,6 +842,12 @@
      "t": "Le LINK chute de 11 % vers 7,20 $",
      "s": "Liquidations en chaîne après la chute du bitcoin sous 42 000 $.",
      "u": "https://pro.edgex.exchange/en-US/news/article/chainlink-link-price-drops-liquidations"
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Chainlink prépare sa protection post-quantique pour 2027",
+     "s": "Chainlink commence à adapter sa plateforme d’oracles avec une approche hybride (cryptographie actuelle et algorithmes normalisés par le NIST). Le déploiement est visé pour 2027, sans calendrier détaillé pour les flux de prix ou CCIP.",
+     "u": "https://cryptonews.net/news/security/33865577/"
     },
     {
      "d": "2026-12-15",
@@ -902,6 +954,12 @@
      "t": "Le Congrès américain durcit l’exportation des puces d’IA",
      "s": "La Chambre adopte par 331 voix contre 0 un texte déjà voté par le Sénat : contrôle du Congrès sur les exportations de puces avancées et suivi obligatoire des puces contre la contrebande. Il reste à signer par Donald Trump, dont la position n’est pas connue.",
      "u": "https://www.cp24.com/news/world/2026/12/21/us-senate-house-approve-chips-export-control-legislation-send-bill-to-trump/"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "S&P abaisse la note de Nvidia à AA-, l’action perd 4,6 %",
+     "s": "S&P Global Ratings passe la note de AA à AA-, avec perspective négative, en raison des faiblesses de contrôle interne et des enquêtes sur les exportations. L’action clôture à 134,93 $, pénalisée surtout par le texte du Congrès sur les puces, que Donald Trump dit encore examiner.",
+     "u": "https://www.gurufocus.com/news/9268208/nvda-slides-46-as-chip-curbs-sp-downgrade-weigh"
     }
    ]
   }
