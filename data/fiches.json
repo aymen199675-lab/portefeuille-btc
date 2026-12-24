@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23",
+ "maj": "2026-12-24",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -121,6 +121,12 @@
      "t": "Le bitcoin rebondit de 6,6 % et clôture vers 48 000 $",
      "s": "Clôture à 47 978 $ après la publication par Anthropic de notes de recherche sur la sécurité quantique de Bitcoin, un lien avancé par la presse mais non confirmé. Environ 362 M$ de positions vendeuses ont été liquidées en 12 h, tandis que les ETF américains perdaient encore 77,4 M$.",
      "u": "https://crypto.news/why-is-bitcoin-price-up-today-anthropic-quantum/"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Environ 9 Md$ d’options bitcoin expirent le jour de Noël",
+     "s": "Près de 195 900 BTC d’options, soit 41 % des positions ouvertes sur Deribit, arrivent à échéance le 25 décembre. Le bitcoin est repassé sous 47 000 $ en séance le 23 décembre, après sa pointe à plus de 49 500 $ la veille.",
+     "u": "https://www.tipranks.com/news/bitcoin-confronts-9-billion-in-expiring-deribit-options-on-christmas-as-btc-etf-outflows-near-8-billion"
     }
    ]
   },
@@ -222,6 +228,12 @@
      "t": "92 % des bitcoins conservés par Coinbase protégés du quantique",
      "s": "Coinbase indique que 92 % des bitcoins stockés chez lui, et 76 % de l’ensemble des actifs en conservation, résistent désormais aux attaques quantiques connues. La migration du bitcoin doit finir le 19 janvier 2027, le reste le 28 février.",
      "u": "https://news.bitcoin.com/security/coinbase-says-92-of-stored-bitcoin-resists-quantum-attacks"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "KBW dégrade Coinbase et abaisse son objectif à 104 $",
+     "s": "Le courtier passe de « surperformance » à « performance de marché » et réduit son objectif de cours de 221 à 104 $, en citant l’incertitude sur la cryptographie du bitcoin. L’action a perdu jusqu’à 3,8 % en séance avant de clôturer à 97,08 $.",
+     "u": "https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on"
     }
    ]
   },
@@ -462,6 +474,10 @@
     {
      "d": "2027",
      "t": "Mise à jour Hegotá, centrée sur la protection post-quantique (date pas encore fixée). Aucune émission programmée en dehors des récompenses de staking."
+    },
+    {
+     "d": "2027",
+     "t": "Mise à jour Izar avec PQ-Orbit, votes des validateurs résistants aux ordinateurs quantiques (pas de date fixée, fin avril ou début mai évoqués)."
     }
    ],
    "news": [
@@ -542,6 +558,12 @@
      "t": "Bitmine, Coinbase, BNY et Kraken s’allient contre la menace quantique",
      "s": "Neuf acteurs, dont aussi BitGo, Fireblocks et Anchorage Digital, créent la Post-Quantum Institutional Alliance pour préparer les plateformes de conservation à des validateurs Ethereum dotés de clés résistantes aux ordinateurs quantiques.",
      "u": "https://coinmarketcap.com/academy/article/ethereum-post-quantum-institutional-alliance-bitmine-coinbase-bny-kraken"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "PQ-Orbit choisi comme élément central de la mise à jour Izar",
+     "s": "Les développeurs retiennent ce système de votes des validateurs résistant aux ordinateurs quantiques (EIP-8558), solution provisoire où seule une partie des validateurs compte pour la finalité. Aucune date n’est fixée : plusieurs équipes jugent fin avril ou début mai 2027 plus réaliste que le 1er trimestre.",
+     "u": "https://ethereum-magicians.org/t/all-core-devs-consensus-acdc-194-december-22-2026/30736"
     }
    ]
   },
@@ -558,6 +580,10 @@
    ],
    "dilution": "Inflation programmée : de nouveaux SOL sont créés pour payer les stakers, environ 4 % par an en 2026, en baisse de 15 % chaque année jusqu’à un plancher de 1,5 %. Une partie des frais est brûlée, ce qui compense légèrement.",
    "calendrier": [
+    {
+     "d": "2027-01",
+     "t": "Logiciel Agave v5.0 recommandé à tous les validateurs le 25 janvier (date provisoire), premières activations le 1er février."
+    },
     {
      "d": "2027-02",
      "t": "Signatures et consensus résistants aux ordinateurs quantiques sur le réseau principal (objectif avancé de mars à février)."
@@ -603,6 +629,12 @@
      "t": "Protection post-quantique avancée à février 2027",
      "s": "La Fondation Solana vise désormais février 2027, au lieu du 31 mars, pour les signatures post-quantiques (ML-DSA-44) et la protection du consensus (SIMD-0772) sur le réseau principal. C’est un objectif, pas encore un déploiement.",
      "u": "https://financefeeds.com/solana-targets-february-2027-for-quantum-safe-assets-and-consensus-on-mainnet/"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Agave v5.0 attendu sur le réseau principal fin janvier",
+     "s": "Anza publie la version bêta de son logiciel pour validateurs. Le calendrier provisoire prévoit une adoption générale le 25 janvier 2027 et les premières activations de fonctions le 1er février ; plusieurs requêtes de données très utilisées par les applications seront supprimées.",
+     "u": "https://solanacompass.com/news/anza-schedules-agave-v50-for-solana-mainnet-in-january-removing-getprogramaccounts-and-other-rpc-account-scans"
     }
    ]
   },
@@ -682,6 +714,12 @@
      "t": "12,6 M de HYPE rachetés depuis janvier",
      "s": "Les rachats nets de 2026 atteignent environ 12,6 M de HYPE au 21 décembre (environ 644 M$ au cours actuel), dont 2,85 M au 4e trimestre, soit 40 % de plus qu’au 3e trimestre.",
      "u": "https://www.tokenpost.com/news/investing/80232"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Hyperliquid Strategy retire du staking 370 000 HYPE",
+     "s": "La société de trésorerie a débloqué environ 24,2 M$ de HYPE en quatre jours, selon Onchain Lens. Ces jetons peuvent désormais être vendus, mais aucune vente n’est confirmée.",
+     "u": "https://en.bloomingbit.io/feed/news/127217"
     }
    ]
   },
@@ -750,6 +788,12 @@
      "u": "https://blockchain.news/news/20261202-price-prediction-bnb-56678-holds-near-pivot-as-dec"
     },
     {
+     "d": "2026-12-18",
+     "t": "Binance fixe ses échéances contre la menace quantique",
+     "s": "La plateforme vise le 31 janvier 2027 pour ses systèmes internes (environ 80 % déjà faits) et fin mars pour des portefeuilles froids à adresses à usage unique. Elle engage au moins 10 M$ pour aider les projets à migrer.",
+     "u": "https://www.crypto-reporter.com/news/binance-sets-january-and-q1-2027-post-quantum-deadlines-commits-10-million-to-protocol-upgrades-134595/"
+    },
+    {
      "d": "2026-12-21",
      "t": "Hooke activée sur le réseau de test de la BNB Smart Chain",
      "s": "Cette mise à jour ajoute la vérification de signatures post-quantiques (ML-DSA-65 et SLH-DSA) pour les comptes intelligents. Elle est facultative et le réseau principal est visé pour mi à fin janvier 2027, date exacte à confirmer.",
@@ -760,6 +804,12 @@
      "t": "Arbitrum rend 20,5 M$ à Binance après le piratage d’octobre",
      "s": "Binance récupère 8 426 ETH et 74,56 M d’ARB gelés après l’attaque du 29 octobre, à la suite d’un vote des détenteurs d’ARB. C’est une petite part des 6,3 Md$ volés.",
      "u": "https://www.tokenpost.com/news/technology/80026"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Accord avec le groupe taïwanais KGI Financial",
+     "s": "Binance, BNB Chain et KGI Financial signent un protocole d’accord pour étudier la tokenisation d’actifs, les stablecoins et les paiements internationaux. Ni montant ni calendrier ne sont annoncés.",
+     "u": "https://www.prnewswire.com/apac/news-releases/binance-kgi-financial-and-bnb-chain-sign-mou-to-explore-tokenization-and-digital-asset-solutions-302973730.html"
     }
    ]
   },
@@ -817,7 +867,7 @@
     "Le LINK sert à payer les opérateurs de nœuds et à les engager par le staking. Chainlink constitue depuis 2025 une « réserve stratégique » : une partie des revenus des services est convertie en LINK et mise de côté (environ 6 M de LINK en 2026).",
     "Risques principaux : la valeur du LINK dépend de la capacité à transformer l’usage du réseau en demande pour le jeton, concurrence d’autres oracles (Pyth, Chronicle) et une part de l’offre encore détenue par l’équipe, vendue progressivement."
    ],
-   "dilution": "Offre maximale de 1 milliard de LINK, dont environ 680 M en circulation. Le reste, détenu par Chainlink Labs, est libéré progressivement (transferts réguliers vers les plateformes d’échange), sans calendrier officiel publié.",
+   "dilution": "Offre maximale de 1 milliard de LINK, dont environ 778 M en circulation (décembre 2026). Le reste, détenu par Chainlink Labs, est libéré progressivement (transferts vers les plateformes d’échange), au rythme d’environ 7 % de l’offre maximale par an, soit 70 M de LINK, sans calendrier détaillé publié.",
    "calendrier": [
     {
      "d": "2027",
@@ -860,6 +910,12 @@
      "t": "USD.AI quitte LayerZero pour Chainlink CCIP",
      "s": "USD.AI choisit CCIP comme seule infrastructure entre blockchains pour ses jetons, soit plus d’1 Md$ d’actifs selon la société, sur Ethereum, Solana, Base, Arc et Plasma.",
      "u": "https://defiprime.com/usd-ai-migrates-cross-chain-transfers-to-ccip"
+    },
+    {
+     "d": "2026-12-19",
+     "t": "4 M de LINK envoyés vers Coinbase par un portefeuille lié à l’équipe",
+     "s": "Le transfert vaut environ 31 M$ et le portefeuille garde 25,4 M de LINK. Aucune vente n’est confirmée ; environ 778,1 M de LINK sont maintenant en circulation.",
+     "u": "https://www.kriptofoni.com/en/chainlink-coinbase-4-million-link-transfer/"
     }
    ]
   },
@@ -879,10 +935,6 @@
    ],
    "dilution": "Pas de dilution nette : les rachats d’actions (plus de 20 Md$ par trimestre, 227 Md$ d’autorisation restante) dépassent les actions émises pour rémunérer les salariés, ce qui fait baisser lentement le nombre d’actions.",
    "calendrier": [
-    {
-     "d": "2026-12",
-     "t": "Versement du dividende trimestriel de 0,25 $ par action le 23 décembre."
-    },
     {
      "d": "2027-02",
      "t": "Résultats du 4e trimestre de l’exercice 2027 (prévision : 130 Md$ de chiffre d’affaires)."
@@ -960,6 +1012,12 @@
      "t": "S&P abaisse la note de Nvidia à AA-, l’action perd 4,6 %",
      "s": "S&P Global Ratings passe la note de AA à AA-, avec perspective négative, en raison des faiblesses de contrôle interne et des enquêtes sur les exportations. L’action clôture à 134,93 $, pénalisée surtout par le texte du Congrès sur les puces, que Donald Trump dit encore examiner.",
      "u": "https://www.gurufocus.com/news/9268208/nvda-slides-46-as-chip-curbs-sp-downgrade-weigh"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "SpaceX achèterait 250 Md$ de puces Nvidia en 2027",
+     "s": "Selon le New York Times, SpaceX deviendrait ainsi le premier client de Nvidia, avec plus d’un tiers de ses ventes annuelles prévues ; la commande n’est pas confirmée officiellement. L’action gagne 4,4 % à 140,81 $, aidée aussi par les hésitations de Donald Trump à signer le texte sur les puces.",
+     "u": "https://tribune.com.pk/story/2647097/spacex-on-track-to-buy-250b-worth-of-nvidia-chips-in-2027-report"
     }
    ]
   }
