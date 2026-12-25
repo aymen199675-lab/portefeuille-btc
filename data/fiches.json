@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-24",
+ "maj": "2026-12-25",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -127,6 +127,12 @@
      "t": "Environ 9 Md$ d’options bitcoin expirent le jour de Noël",
      "s": "Près de 195 900 BTC d’options, soit 41 % des positions ouvertes sur Deribit, arrivent à échéance le 25 décembre. Le bitcoin est repassé sous 47 000 $ en séance le 23 décembre, après sa pointe à plus de 49 500 $ la veille.",
      "u": "https://www.tipranks.com/news/bitcoin-confronts-9-billion-in-expiring-deribit-options-on-christmas-as-btc-etf-outflows-near-8-billion"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "Le bitcoin frôle 50 000 $, les ETF reprennent 281,7 M$",
+     "s": "Le bitcoin a touché environ 49 800 $ en séance le 24 décembre. Les ETF américains au comptant ont reçu 281,7 M$ ce jour-là, ce qui rend la semaine tout juste positive (+7,6 M$) après 902 M$ de sorties la semaine précédente.",
+     "u": "https://www.newsbtc.com/bitcoin-news/bitcoin-etfs-christmas-eve-inflows"
     }
    ]
   },
@@ -234,6 +240,12 @@
      "t": "KBW dégrade Coinbase et abaisse son objectif à 104 $",
      "s": "Le courtier passe de « surperformance » à « performance de marché » et réduit son objectif de cours de 221 à 104 $, en citant l’incertitude sur la cryptographie du bitcoin. L’action a perdu jusqu’à 3,8 % en séance avant de clôturer à 97,08 $.",
      "u": "https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Coinbase réduit de 60 % sa prévision sur les stablecoins",
+     "s": "Coinbase attend désormais un marché d’environ 480 Md$ fin 2028, contre 1 200 Md$ prévus un an plus tôt, car les bons du Trésor américain rapportent davantage. L’enjeu est direct : les stablecoins lui ont apporté 307 M$ de revenus au 3e trimestre.",
+     "u": "https://theinference.org/article/coinbase-cuts-its-2028-stablecoin-forecast-by-720-billion"
     }
    ]
   },
@@ -339,6 +351,12 @@
      "t": "Circle engage 300 M$ avec Variational pour attirer les dérivés sur Arc",
      "s": "Circle investit 100 M$ en numéraire dans Variational et jusqu’à 200 M$, en actions Circle ou en numéraire, dans une coentreprise de trading institutionnel. La plateforme Omni (plus de 550 Md$ échangés depuis début 2025) passera sur la blockchain Arc, avec plus de 200 M$ de dépôts en USDC attendus.",
      "u": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000331/crcl-20261222.htm"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "L’OCC pourrait alléger les réserves exigées des émetteurs",
+     "s": "Le régulateur bancaire américain étudiera au cas par cas des assouplissements de la règle imposant aux émetteurs de stablecoins 12 mois de dépenses en actifs liquides. Cela libérerait du capital pour des émetteurs comme Circle ; rien n’est encore accordé.",
+     "u": "https://finance.yahoo.com/markets/crypto/articles/occ-weighs-softer-stablecoin-rules-142400903.html"
     }
    ]
   },
@@ -419,6 +437,12 @@
      "t": "L’USDC dépasse 115 000 Md$ de transactions cumulées",
      "s": "Selon le bilan annuel de Circle, l’USDC représentait 79 % du volume des stablecoins au 3e trimestre (66 % un an plus tôt). Sa capitalisation est de 69,0 Md$ au 22 décembre ; la loi américaine GENIUS Act entre en vigueur le 18 janvier 2027.",
      "u": "https://crypto.news/circle-usdc-volume-115-trillion-genius-act/"
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Les règles américaines sur les stablecoins pourraient être assouplies",
+     "s": "L’OCC examinera au cas par cas les demandes d’allègement du coussin de 12 mois de dépenses en actifs liquides, exigé en plus des réserves qui garantissent les jetons. Le GENIUS Act entre en vigueur le 18 janvier 2027.",
+     "u": "https://finance.yahoo.com/markets/crypto/articles/occ-weighs-softer-stablecoin-rules-142400903.html"
     }
    ]
   },
@@ -467,6 +491,10 @@
    ],
    "dilution": "Pas d’offre maximale : de nouveaux ETH sont créés pour payer les validateurs (environ 1 M d’ETH par an), mais une partie des frais est brûlée. L’offre augmente actuellement d’environ 0,5 à 0,8 % par an selon l’activité du réseau.",
    "calendrier": [
+    {
+     "d": "2027-01",
+     "t": "Suspension temporaire de la pénalité pour votes contradictoires des validateurs (EIP-8560), prévue le 7 janvier."
+    },
     {
      "d": "2027-01",
      "t": "Mise à jour Glamsterdam sur le réseau principal, prévue le 26 janvier."
@@ -564,6 +592,12 @@
      "t": "PQ-Orbit choisi comme élément central de la mise à jour Izar",
      "s": "Les développeurs retiennent ce système de votes des validateurs résistant aux ordinateurs quantiques (EIP-8558), solution provisoire où seule une partie des validateurs compte pour la finalité. Aucune date n’est fixée : plusieurs équipes jugent fin avril ou début mai 2027 plus réaliste que le 1er trimestre.",
      "u": "https://ethereum-magicians.org/t/all-core-devs-consensus-acdc-194-december-22-2026/30736"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Une sanction des validateurs suspendue dès le 7 janvier",
+     "s": "Les équipes d’Ethereum vont suspendre la pénalité pour votes contradictoires (EIP-8560), car une clé cassée par un ordinateur quantique pourrait faire punir à tort jusqu’à 131 072 validateurs par bloc. La pénalité pour blocs contradictoires reste en place ; le retour est prévu avec la mise à jour Izar.",
+     "u": "https://www.tokenpost.com/news/technology/81623"
     }
    ]
   },
@@ -635,6 +669,12 @@
      "t": "Agave v5.0 attendu sur le réseau principal fin janvier",
      "s": "Anza publie la version bêta de son logiciel pour validateurs. Le calendrier provisoire prévoit une adoption générale le 25 janvier 2027 et les premières activations de fonctions le 1er février ; plusieurs requêtes de données très utilisées par les applications seront supprimées.",
      "u": "https://solanacompass.com/news/anza-schedules-agave-v50-for-solana-mainnet-in-january-removing-getprogramaccounts-and-other-rpc-account-scans"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "SOL Strategies a vendu 35 % de ses SOL pour rembourser ses dettes",
+     "s": "La société de trésorerie cotée passe de 464 635 SOL fin septembre à environ 302 000 (près de 18 M$). Environ 208 000 SOL garantissent encore un prêt de 7,4 M$, avec un risque de liquidation forcée vers 44 $ selon CoinDesk.",
+     "u": "https://www.coindesk.com/markets/2026/12/24/sol-strategies-has-sold-35-of-its-solana-tokens-since-september-to-keep-its-lenders-paid"
     }
    ]
   },
@@ -653,7 +693,7 @@
    "calendrier": [
     {
      "d": "2027-01",
-     "t": "Déblocage mensuel des jetons de l’équipe le 6 (jusqu’à environ 9,9 M de HYPE, montant réellement distribué souvent bien plus faible)."
+     "t": "Distribution de 226 376 HYPE à l’équipe le 6 (environ 15,7 M$), pour un plafond mensuel d’environ 9,9 M de HYPE."
     },
     {
      "d": "2027-02",
@@ -712,7 +752,7 @@
     {
      "d": "2026-12-22",
      "t": "12,6 M de HYPE rachetés depuis janvier",
-     "s": "Les rachats nets de 2026 atteignent environ 12,6 M de HYPE au 21 décembre (environ 644 M$ au cours actuel), dont 2,85 M au 4e trimestre, soit 40 % de plus qu’au 3e trimestre.",
+     "s": "Les rachats nets de 2026 atteignent environ 12,6 M de HYPE au 21 décembre (environ 644 M$ aux cours des jours d’achat), dont 2,85 M au 4e trimestre, soit 40 % de plus qu’au 3e trimestre.",
      "u": "https://www.tokenpost.com/news/investing/80232"
     },
     {
@@ -720,6 +760,18 @@
      "t": "Hyperliquid Strategy retire du staking 370 000 HYPE",
      "s": "La société de trésorerie a débloqué environ 24,2 M$ de HYPE en quatre jours, selon Onchain Lens. Ces jetons peuvent désormais être vendus, mais aucune vente n’est confirmée.",
      "u": "https://en.bloomingbit.io/feed/news/127217"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "L’équipe ne distribuera que 226 376 HYPE le 6 janvier",
+     "s": "Hyperliquid Labs a lancé le retrait du staking de ces jetons (environ 15,7 M$), très loin du plafond mensuel de 9,9 M de HYPE. Ils seront transférables le 31 décembre, puis distribués à l’équipe le 6 janvier 2027.",
+     "u": "https://www.ad-hoc-news.de/boerse/news/marktberichte/hyperliquid-price-labs-schedules-226-376-hype-team-distribution/70699830"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "Hyperliquid Strategies retire du staking 903 730 HYPE",
+     "s": "La société de trésorerie a retiré ces jetons, environ 62,3 M$, depuis cinq portefeuilles. Ils pourront être vendus, mais aucune vente n’est confirmée.",
+     "u": "https://tokenpost.com/news/business/81939"
     }
    ]
   },
@@ -810,6 +862,12 @@
      "t": "Accord avec le groupe taïwanais KGI Financial",
      "s": "Binance, BNB Chain et KGI Financial signent un protocole d’accord pour étudier la tokenisation d’actifs, les stablecoins et les paiements internationaux. Ni montant ni calendrier ne sont annoncés.",
      "u": "https://www.prnewswire.com/apac/news-releases/binance-kgi-financial-and-bnb-chain-sign-mou-to-explore-tokenization-and-digital-asset-solutions-302973730.html"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "Binance accepte 105 actions tokenisées en garantie de prêts",
+     "s": "Les bStocks, émises par une société liée à Binance, peuvent désormais garantir les prêts des clients VIP 3 et plus. Elles forment le premier ensemble du secteur avec 1,12 Md$, soit 31,9 % du marché au 13 décembre.",
+     "u": "https://bsc.news/news/binance-bstocks-vip-loans-105-tokenized-stocks"
     }
    ]
   },
@@ -1018,6 +1076,18 @@
      "t": "SpaceX achèterait 250 Md$ de puces Nvidia en 2027",
      "s": "Selon le New York Times, SpaceX deviendrait ainsi le premier client de Nvidia, avec plus d’un tiers de ses ventes annuelles prévues ; la commande n’est pas confirmée officiellement. L’action gagne 4,4 % à 140,81 $, aidée aussi par les hésitations de Donald Trump à signer le texte sur les puces.",
      "u": "https://tribune.com.pk/story/2647097/spacex-on-track-to-buy-250b-worth-of-nvidia-chips-in-2027-report"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "Donald Trump annonce qu’il signera la loi sur les puces d’IA",
+     "s": "Le texte interdit l’exportation vers les entreprises chinoises des puces avancées comme Blackwell ; les plus anciennes, comme la H200, resteraient possibles avec un préavis de 15 jours au Congrès. L’action clôture malgré tout en hausse de 0,7 % à 141,83 $.",
+     "u": "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+    },
+    {
+     "d": "2026-12-24",
+     "t": "Trêve commerciale États-Unis–Chine prolongée jusqu’au 10 juillet 2027",
+     "s": "Les deux pays prolongent de six mois l’accord qui expirait le 10 janvier : les droits de douane actuels restent en place et la Chine doit continuer à livrer ses terres rares. La loi américaine sur les puces pourrait toutefois raviver les tensions.",
+     "u": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions"
     }
    ]
   }
