@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-25",
+ "maj": "2026-12-26",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -133,6 +133,12 @@
      "t": "Le bitcoin frôle 50 000 $, les ETF reprennent 281,7 M$",
      "s": "Le bitcoin a touché environ 49 800 $ en séance le 24 décembre. Les ETF américains au comptant ont reçu 281,7 M$ ce jour-là, ce qui rend la semaine tout juste positive (+7,6 M$) après 902 M$ de sorties la semaine précédente.",
      "u": "https://www.newsbtc.com/bitcoin-news/bitcoin-etfs-christmas-eve-inflows"
+    },
+    {
+     "d": "2026-12-25",
+     "t": "Le bitcoin repasse 50 000 $ le jour de Noël",
+     "s": "Première fois depuis le 10 décembre : pointe vers 50 200 $, puis retour autour de 49 400 $. Environ 9,66 Md$ d’options ont expiré sur Deribit à un prix de règlement de 49 697 $, et 244 M$ de positions ont été liquidées en 24 h, surtout vendeuses.",
+     "u": "https://thecryptobasic.com/2026/12/25/tcb-daily-edition-what-happened-in-crypto-on-december-25-2026/"
     }
    ]
   },
@@ -246,6 +252,12 @@
      "t": "Coinbase réduit de 60 % sa prévision sur les stablecoins",
      "s": "Coinbase attend désormais un marché d’environ 480 Md$ fin 2028, contre 1 200 Md$ prévus un an plus tôt, car les bons du Trésor américain rapportent davantage. L’enjeu est direct : les stablecoins lui ont apporté 307 M$ de revenus au 3e trimestre.",
      "u": "https://theinference.org/article/coinbase-cuts-its-2028-stablecoin-forecast-by-720-billion"
+    },
+    {
+     "d": "2026-12-25",
+     "t": "Coinbase piraté : environ 80 à 86 M$ volés à l’entreprise",
+     "s": "Un bug dans le traitement des dépôts a permis de voler des fonds propres de Coinbase, surtout en USDC. La plateforme parle d’un « petit montant » sans le chiffrer, les 80 à 86 M$ étant des estimations d’analystes ; le bug est corrigé et les fonds des clients ne sont pas touchés.",
+     "u": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
     }
    ]
   },
@@ -598,6 +610,12 @@
      "t": "Une sanction des validateurs suspendue dès le 7 janvier",
      "s": "Les équipes d’Ethereum vont suspendre la pénalité pour votes contradictoires (EIP-8560), car une clé cassée par un ordinateur quantique pourrait faire punir à tort jusqu’à 131 072 validateurs par bloc. La pénalité pour blocs contradictoires reste en place ; le retour est prévu avec la mise à jour Izar.",
      "u": "https://www.tokenpost.com/news/technology/81623"
+    },
+    {
+     "d": "2026-12-25",
+     "t": "Lido retire tous les validateurs de Launchnodes après une intrusion",
+     "s": "Les 1 164 validateurs de cet opérateur, soit environ 185 300 ETH (1,9 % des dépôts de Lido), étaient hors ligne depuis le 22 décembre, pour au moins 48 ETH de pertes. Lido ne voit aucun signe de vol des clés ; le transfert vers d’autres opérateurs doit prendre environ 20 jours.",
+     "u": "https://www.tokenpost.com/news/technology/82407"
     }
    ]
   },
@@ -772,6 +790,12 @@
      "t": "Hyperliquid Strategies retire du staking 903 730 HYPE",
      "s": "La société de trésorerie a retiré ces jetons, environ 62,3 M$, depuis cinq portefeuilles. Ils pourront être vendus, mais aucune vente n’est confirmée.",
      "u": "https://tokenpost.com/news/business/81939"
+    },
+    {
+     "d": "2026-12-26",
+     "t": "764 Md$ échangés sur Hyperliquid au 4e trimestre",
+     "s": "C’est le plus gros volume trimestriel de contrats perpétuels de la plateforme depuis les 998 Md$ du 3e trimestre 2025. Le HYPE est repassé au-dessus de 70 $ le 25 décembre, soit environ +176 % depuis janvier.",
+     "u": "https://cryptonews.net/news/analytics/33949280/"
     }
    ]
   },
@@ -868,6 +892,12 @@
      "t": "Binance accepte 105 actions tokenisées en garantie de prêts",
      "s": "Les bStocks, émises par une société liée à Binance, peuvent désormais garantir les prêts des clients VIP 3 et plus. Elles forment le premier ensemble du secteur avec 1,12 Md$, soit 31,9 % du marché au 13 décembre.",
      "u": "https://bsc.news/news/binance-bstocks-vip-loans-105-tokenized-stocks"
+    },
+    {
+     "d": "2026-12-25",
+     "t": "Binance Wallet crée un fonds de 1 M$ contre les piratages de ponts",
+     "s": "Ce budget peut indemniser les utilisateurs victimes d’une attaque sur un pont entre blockchains intégré au portefeuille, sans garantie de remboursement complet. L’annonce suit le piratage de Butter Network, estimé à environ 3,2 M$.",
+     "u": "https://crypto.news/binance-wallet-1m-bridge-protection-plan/"
     }
    ]
   },
@@ -994,6 +1024,10 @@
    "dilution": "Pas de dilution nette : les rachats d’actions (plus de 20 Md$ par trimestre, 227 Md$ d’autorisation restante) dépassent les actions émises pour rémunérer les salariés, ce qui fait baisser lentement le nombre d’actions.",
    "calendrier": [
     {
+     "d": "2027-01",
+     "t": "Date limite le 1er janvier pour la signature ou le veto de la loi américaine limitant l’exportation des puces d’IA."
+    },
+    {
      "d": "2027-02",
      "t": "Résultats du 4e trimestre de l’exercice 2027 (prévision : 130 Md$ de chiffre d’affaires)."
     }
@@ -1088,6 +1122,12 @@
      "t": "Trêve commerciale États-Unis–Chine prolongée jusqu’au 10 juillet 2027",
      "s": "Les deux pays prolongent de six mois l’accord qui expirait le 10 janvier : les droits de douane actuels restent en place et la Chine doit continuer à livrer ses terres rares. La loi américaine sur les puces pourrait toutefois raviver les tensions.",
      "u": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions"
+    },
+    {
+     "d": "2026-12-25",
+     "t": "La Chine menace de riposter à la loi américaine sur les puces",
+     "s": "Pékin promet des « contre-mesures résolues » si le texte aboutit, et l’association chinoise des semi-conducteurs demande des sanctions. Donald Trump a jusqu’au 1er janvier pour signer ou opposer son veto.",
+     "u": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
     }
    ]
   }
