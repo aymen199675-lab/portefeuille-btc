@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-26",
+ "maj": "2026-12-27",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -258,6 +258,12 @@
      "t": "Coinbase piraté : environ 80 à 86 M$ volés à l’entreprise",
      "s": "Un bug dans le traitement des dépôts a permis de voler des fonds propres de Coinbase, surtout en USDC. La plateforme parle d’un « petit montant » sans le chiffrer, les 80 à 86 M$ étant des estimations d’analystes ; le bug est corrigé et les fonds des clients ne sont pas touchés.",
      "u": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million"
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Piratage de Coinbase : seulement 0,6 M$ gelés chez Bybit",
+     "s": "Selon un enquêteur on-chain, Bybit a gelé environ 604 000 USDC liés à l’attaque, soit 0,7 % des 85,6 M$ estimés. Le reste a surtout été converti en ETH (environ 42 450) et en DAI (18,7 M), difficiles à bloquer ; ni Coinbase ni Bybit n’ont confirmé ce gel.",
+     "u": "https://www.cryptopolitan.com/bybit-helps-freeze-coinbase-exploit-funds/"
     }
    ]
   },
@@ -616,6 +622,12 @@
      "t": "Lido retire tous les validateurs de Launchnodes après une intrusion",
      "s": "Les 1 164 validateurs de cet opérateur, soit environ 185 300 ETH (1,9 % des dépôts de Lido), étaient hors ligne depuis le 22 décembre, pour au moins 48 ETH de pertes. Lido ne voit aucun signe de vol des clés ; le transfert vers d’autres opérateurs doit prendre environ 20 jours.",
      "u": "https://www.tokenpost.com/news/technology/82407"
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Lido : la panne de Launchnodes coûterait environ 421 ETH",
+     "s": "Lido revoit ses chiffres : 1 144 validateurs portant 259 596 ETH vont être retirés, dont 182 897 ETH actuellement hors ligne. La perte est estimée à environ 421 ETH si rien ne redémarre avant la fin du transfert, prévu en 17 jours environ ; Launchnodes devrait la rembourser.",
+     "u": "https://theindustryspread.com/lido-says-launchnodes-is-exiting-validators/"
     }
    ]
   },
@@ -898,6 +910,12 @@
      "t": "Binance Wallet crée un fonds de 1 M$ contre les piratages de ponts",
      "s": "Ce budget peut indemniser les utilisateurs victimes d’une attaque sur un pont entre blockchains intégré au portefeuille, sans garantie de remboursement complet. L’annonce suit le piratage de Butter Network, estimé à environ 3,2 M$.",
      "u": "https://crypto.news/binance-wallet-1m-bridge-protection-plan/"
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Binance transfère des clients vers une société au Bhoutan",
+     "s": "Dès le 1er janvier 2027, les comptes concernés, jusque-là rattachés à Abou Dhabi, passent sous contrat avec Binance Asia, enregistrée à Gelephu ; continuer à utiliser la plateforme vaut accord. Binance n’a annoncé qu’un accord de principe du régulateur local, pas une licence complète, et ne précise pas les pays concernés.",
+     "u": "https://bsc.news/news/binance-bhutan-users-move-binance-asia"
     }
    ]
   },
