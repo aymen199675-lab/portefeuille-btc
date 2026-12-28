@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27",
+ "maj": "2026-12-28",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -139,6 +139,12 @@
      "t": "Le bitcoin repasse 50 000 $ le jour de Noël",
      "s": "Première fois depuis le 10 décembre : pointe vers 50 200 $, puis retour autour de 49 400 $. Environ 9,66 Md$ d’options ont expiré sur Deribit à un prix de règlement de 49 697 $, et 244 M$ de positions ont été liquidées en 24 h, surtout vendeuses.",
      "u": "https://thecryptobasic.com/2026/12/25/tcb-daily-edition-what-happened-in-crypto-on-december-25-2026/"
+    },
+    {
+     "d": "2026-12-27",
+     "t": "La difficulté de minage baisse de 5,9 %, première année de recul",
+     "s": "Elle passe de 134,68 à 126,67 T, soit 14,6 % de moins qu’au 1er janvier : 2026 serait la première année de baisse de l’histoire de Bitcoin. La puissance de calcul recule d’environ 20 % sur un an, et dix grands mineurs auraient vendu environ 17 000 BTC du 1er au 22 décembre.",
+     "u": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880"
     }
    ]
   },
@@ -375,6 +381,12 @@
      "t": "L’OCC pourrait alléger les réserves exigées des émetteurs",
      "s": "Le régulateur bancaire américain étudiera au cas par cas des assouplissements de la règle imposant aux émetteurs de stablecoins 12 mois de dépenses en actifs liquides. Cela libérerait du capital pour des émetteurs comme Circle ; rien n’est encore accordé.",
      "u": "https://finance.yahoo.com/markets/crypto/articles/occ-weighs-softer-stablecoin-rules-142400903.html"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Le Trésor américain fixe les règles des stablecoins gérés par les États",
+     "s": "Les émetteurs jusqu’à 10 Md$ pourront choisir la supervision d’un État américain, avec une transition de 12 mois maximum à partir du 18 janvier 2027. Circle, avec environ 69 Md$ d’USDC, dépasse largement ce seuil, réservé aux émetteurs plus petits.",
+     "u": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight"
     }
    ]
   },
@@ -461,6 +473,12 @@
      "t": "Les règles américaines sur les stablecoins pourraient être assouplies",
      "s": "L’OCC examinera au cas par cas les demandes d’allègement du coussin de 12 mois de dépenses en actifs liquides, exigé en plus des réserves qui garantissent les jetons. Le GENIUS Act entre en vigueur le 18 janvier 2027.",
      "u": "https://finance.yahoo.com/markets/crypto/articles/occ-weighs-softer-stablecoin-rules-142400903.html"
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Le Trésor américain fixe les règles des stablecoins gérés par les États",
+     "s": "Les émetteurs jusqu’à 10 Md$ pourront choisir la supervision d’un État américain, avec une transition de 12 mois maximum à partir du 18 janvier 2027. Avec environ 69 Md$ en circulation, l’USDC dépasse largement ce seuil.",
+     "u": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight"
     }
    ]
   },
@@ -628,6 +646,12 @@
      "t": "Lido : la panne de Launchnodes coûterait environ 421 ETH",
      "s": "Lido revoit ses chiffres : 1 144 validateurs portant 259 596 ETH vont être retirés, dont 182 897 ETH actuellement hors ligne. La perte est estimée à environ 421 ETH si rien ne redémarre avant la fin du transfert, prévu en 17 jours environ ; Launchnodes devrait la rembourser.",
      "u": "https://theindustryspread.com/lido-says-launchnodes-is-exiting-validators/"
+    },
+    {
+     "d": "2026-12-27",
+     "t": "Près de 1,19 M d’ETH attendent de sortir du staking",
+     "s": "La file de sortie (environ 1,87 Md$) est près de dix fois plus longue que la file d’entrée, avec environ 21,5 jours d’attente. Elle recule de 22 % depuis son pic du 17 décembre ; environ 44,6 M d’ETH, soit 36 % de l’offre, restent en staking.",
+     "u": "https://bsc.news/news/ethereum-eth-exit-queue-10x-entry"
     }
    ]
   },
@@ -705,6 +729,12 @@
      "t": "SOL Strategies a vendu 35 % de ses SOL pour rembourser ses dettes",
      "s": "La société de trésorerie cotée passe de 464 635 SOL fin septembre à environ 302 000 (près de 18 M$). Environ 208 000 SOL garantissent encore un prêt de 7,4 M$, avec un risque de liquidation forcée vers 44 $ selon CoinDesk.",
      "u": "https://www.coindesk.com/markets/2026/12/24/sol-strategies-has-sold-35-of-its-solana-tokens-since-september-to-keep-its-lenders-paid"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Les validateurs invités à installer vite Agave v4.5.2",
+     "s": "Anza demande aux validateurs du réseau principal de faire cette mise à jour dès que possible. Elle corrige un défaut du planificateur de transactions, potentiellement lié à une fuite de mémoire.",
+     "u": "https://www.tokenpost.com/news/technology/82848"
     }
    ]
   },
@@ -916,6 +946,12 @@
      "t": "Binance transfère des clients vers une société au Bhoutan",
      "s": "Dès le 1er janvier 2027, les comptes concernés, jusque-là rattachés à Abou Dhabi, passent sous contrat avec Binance Asia, enregistrée à Gelephu ; continuer à utiliser la plateforme vaut accord. Binance n’a annoncé qu’un accord de principe du régulateur local, pas une licence complète, et ne précise pas les pays concernés.",
      "u": "https://bsc.news/news/binance-bhutan-users-move-binance-asia"
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Cinq employés de Binance espionnés avant le piratage d’octobre",
+     "s": "Selon le Wall Street Journal, des pirates nord-coréens ont compromis les ordinateurs d’au moins cinq employés, dont deux dirigeants, depuis près d’un an. Il s’agirait d’un autre groupe que celui du vol de 6,3 Md$, et aucun lien entre les deux n’est établi.",
+     "u": "https://thecryptobasic.com/2026/12/26/north-korean-hackers-breached-computers-of-five-binance-employees-before-6-3-billion-crypto-theft-wsj/"
     }
    ]
   },
@@ -1043,7 +1079,7 @@
    "calendrier": [
     {
      "d": "2027-01",
-     "t": "Date limite le 1er janvier pour la signature ou le veto de la loi américaine limitant l’exportation des puces d’IA."
+     "t": "Entrée en vigueur prévue le 1er janvier, sans la signature de Donald Trump, de la loi américaine limitant l’exportation des puces d’IA."
     },
     {
      "d": "2027-02",
@@ -1146,6 +1182,12 @@
      "t": "La Chine menace de riposter à la loi américaine sur les puces",
      "s": "Pékin promet des « contre-mesures résolues » si le texte aboutit, et l’association chinoise des semi-conducteurs demande des sanctions. Donald Trump a jusqu’au 1er janvier pour signer ou opposer son veto.",
      "u": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
+    },
+    {
+     "d": "2026-12-27",
+     "t": "Donald Trump ne signera pas la loi sur les puces, qui s’appliquera quand même",
+     "s": "Revenant sur son annonce du 24 décembre, il laisse le texte entrer en vigueur sans sa signature, le 1er janvier 2027 selon PBS. La vente de puces Blackwell à la Chine sera interdite et les puces avancées exportées devront intégrer une vérification de leur localisation.",
+     "u": "https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him"
     }
    ]
   }
