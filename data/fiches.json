@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28",
+ "maj": "2026-12-29",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -18,6 +18,10 @@
    ],
    "dilution": "Offre plafonnée à 21 millions. L’émission restante est très faible (moins de 1 % par an) et baisse à chaque halving.",
    "calendrier": [
+    {
+     "d": "2027-10",
+     "t": "Date limite des remboursements de Mt. Gox (31 octobre) : jusqu’à environ 34 400 BTC restent à distribuer."
+    },
     {
      "d": "2028-04",
      "t": "5e halving (estimé) : la récompense passe de 3,125 à 1,5625 BTC par bloc, l’émission annuelle tombe vers 0,4 %."
@@ -145,6 +149,18 @@
      "t": "La difficulté de minage baisse de 5,9 %, première année de recul",
      "s": "Elle passe de 134,68 à 126,67 T, soit 14,6 % de moins qu’au 1er janvier : 2026 serait la première année de baisse de l’histoire de Bitcoin. La puissance de calcul recule d’environ 20 % sur un an, et dix grands mineurs auraient vendu environ 17 000 BTC du 1er au 22 décembre.",
      "u": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Mt. Gox déplace 34 358 BTC après six mois de pause",
+     "s": "Environ 1,66 Md$ sont partis vers de nouvelles adresses non identifiées, premier mouvement depuis le 2 juin. Aucune vente n’est confirmée : ces adresses peuvent encore appartenir à Mt. Gox, dont les remboursements doivent finir au plus tard le 31 octobre 2027.",
+     "u": "https://www.theblock.co/news/business/2026-12-28-mt-gox-moves-bitcoin-to-fresh-wallets-457896"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Strategy suspend ses achats de bitcoins",
+     "s": "Aucun BTC acheté ni vendu du 21 au 27 décembre : la société garde 855 000 BTC, payés 75 340 $ en moyenne. Sur 300 M$ d’actions vendues, 242,6 M$ ont servi à racheter ses actions préférentielles STRC.",
+     "u": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm"
     }
    ]
   },
@@ -270,6 +286,12 @@
      "t": "Piratage de Coinbase : seulement 0,6 M$ gelés chez Bybit",
      "s": "Selon un enquêteur on-chain, Bybit a gelé environ 604 000 USDC liés à l’attaque, soit 0,7 % des 85,6 M$ estimés. Le reste a surtout été converti en ETH (environ 42 450) et en DAI (18,7 M), difficiles à bloquer ; ni Coinbase ni Bybit n’ont confirmé ce gel.",
      "u": "https://www.cryptopolitan.com/bybit-helps-freeze-coinbase-exploit-funds/"
+    },
+    {
+     "d": "2026-12-29",
+     "t": "Piratage de Coinbase : 87,6 M$ volés en 66 minutes selon BitOK",
+     "s": "La société d’analyse BitOK estime que l’attaquant a recyclé 409 000 USDC en des centaines de faux dépôts, après 19 mois de préparation et au moins 57 comptes Coinbase. Coinbase ne confirme pas ce montant et parle toujours d’une petite somme prise sur ses fonds propres.",
+     "u": "https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack"
     }
    ]
   },
@@ -541,7 +563,7 @@
     },
     {
      "d": "2027",
-     "t": "Mise à jour Izar avec PQ-Orbit, votes des validateurs résistants aux ordinateurs quantiques (pas de date fixée, fin avril ou début mai évoqués)."
+     "t": "Mise à jour Izar avec PQ-Orbit, votes des validateurs résistants aux ordinateurs quantiques (visée au premier semestre, date pas encore fixée)."
     }
    ],
    "news": [
@@ -652,6 +674,24 @@
      "t": "Près de 1,19 M d’ETH attendent de sortir du staking",
      "s": "La file de sortie (environ 1,87 Md$) est près de dix fois plus longue que la file d’entrée, avec environ 21,5 jours d’attente. Elle recule de 22 % depuis son pic du 17 décembre ; environ 44,6 M d’ETH, soit 36 % de l’offre, restent en staking.",
      "u": "https://bsc.news/news/ethereum-eth-exit-queue-10x-entry"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Un nouveau réseau de test post-quantique lancé",
+     "s": "Le réseau orb-devnet-1 réunit 8 logiciels de consensus, 51 nœuds et 45 216 validateurs, avec 22,8 M d’ETH simulés. Il sert à régler PQ-Orbit avant la mise à jour Izar, visée pour le premier semestre 2027.",
+     "u": "https://coinedition.com/crypto-live-news/ethereum-tests-quantum-resistant-security-with-new/"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Lido propose de passer ses validateurs à des clés post-quantiques",
+     "s": "Un premier vote est prévu à partir du 11 janvier 2027. Lors de la mise à jour Izar, un validateur sans nouvelle clé enregistrée serait sorti du réseau et ses ETH bloqués environ 73 jours sans récompense.",
+     "u": "https://research.lido.fi/t/lido-core-staking-pqai-plan/12348"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Bitmine ajoute encore 1 106 ETH et rachète ses actions",
+     "s": "La société détient 6 117 059 ETH, environ 5 % de l’offre, une semaine après avoir annoncé la fin de ses achats réguliers. Elle a aussi racheté environ 2 M de ses propres actions pour 27 M$.",
+     "u": "https://chainwire.org/2026/12/28/bitmine-immersion-technologies-bmnr-announces-eth-holdings-reach-6-117-million-tokens-and-total-crypto-and-total-cash-marketable-securities-holdings-of-10-1-billion/"
     }
    ]
   },
@@ -735,6 +775,12 @@
      "t": "Les validateurs invités à installer vite Agave v4.5.2",
      "s": "Anza demande aux validateurs du réseau principal de faire cette mise à jour dès que possible. Elle corrige un défaut du planificateur de transactions, potentiellement lié à une fuite de mémoire.",
      "u": "https://www.tokenpost.com/news/technology/82848"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Record de 21,87 Md$ d’emprunts en stablecoins sur 30 jours",
+     "s": "Solana a concentré 92 % des emprunts en stablecoins suivis par Visa du 21 au 27 décembre, contre 40 % plus tôt dans le mois. Ce total compte aussi les prêts déjà remboursés, ce n’est donc pas la dette en cours.",
+     "u": "https://crypto.news/stablecoin-borrowing-on-solana-hits-record-21-87b-in-30-days"
     }
    ]
   },
@@ -838,6 +884,12 @@
      "t": "764 Md$ échangés sur Hyperliquid au 4e trimestre",
      "s": "C’est le plus gros volume trimestriel de contrats perpétuels de la plateforme depuis les 998 Md$ du 3e trimestre 2025. Le HYPE est repassé au-dessus de 70 $ le 25 décembre, soit environ +176 % depuis janvier.",
      "u": "https://cryptonews.net/news/analytics/33949280/"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "21Shares ferme son ETF Hyperliquid à effet de levier",
+     "s": "Le TXXH, qui visait deux fois la variation quotidienne du HYPE, s’échange jusqu’au 4 janvier 2027 et doit être liquidé vers le 8 janvier. L’ETF au comptant THYP n’est pas concerné.",
+     "u": "https://cryptoslate.com/21shares-pulls-the-plug-on-leveraged-dogecoin-sui-and-hyperliquid-etfs/"
     }
    ]
   },
@@ -996,6 +1048,12 @@
      "t": "Le pont doge.gay piraté : environ 4,9 M$ de pertes",
      "s": "Un attaquant a créé de faux DOGE « enveloppés » sur Ethereum et BNB Chain, puis retiré 40 M de vrais DOGE (environ 2 M$) des réserves du pont. Le réseau Dogecoin lui-même n’est pas touché.",
      "u": "https://www.theblock.co/news/defi/2026-12-20-attacker-mints-two-septillion-fake-doge-on-doge-gay-bridge-walks-off-with-5-million-456245"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "21Shares ferme son ETF Dogecoin à effet de levier",
+     "s": "Le TXXD, qui visait deux fois la variation quotidienne du DOGE, s’échange jusqu’au 4 janvier 2027 et doit être liquidé vers le 8 janvier. L’ETF au comptant TDOG n’est pas concerné.",
+     "u": "https://cryptoslate.com/21shares-pulls-the-plug-on-leveraged-dogecoin-sui-and-hyperliquid-etfs/"
     }
    ]
   },
@@ -1058,6 +1116,12 @@
      "t": "4 M de LINK envoyés vers Coinbase par un portefeuille lié à l’équipe",
      "s": "Le transfert vaut environ 31 M$ et le portefeuille garde 25,4 M de LINK. Aucune vente n’est confirmée ; environ 778,1 M de LINK sont maintenant en circulation.",
      "u": "https://www.kriptofoni.com/en/chainlink-coinbase-4-million-link-transfer/"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "La réserve Chainlink atteint 7,51 M de LINK",
+     "s": "Elle a reçu 580 463 LINK en décembre, 28 % de plus qu’en novembre, dont 142 067 LINK le 24 décembre. Elle vaut environ 55,9 M$, avec un LINK vers 7,47 $.",
+     "u": "https://newsbtc.com/altcoin-news/chainlink-price-five-failed-breakouts"
     }
    ]
   },
