@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-29",
+ "maj": "2026-12-30",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -161,6 +161,12 @@
      "t": "Strategy suspend ses achats de bitcoins",
      "s": "Aucun BTC acheté ni vendu du 21 au 27 décembre : la société garde 855 000 BTC, payés 75 340 $ en moyenne. Sur 300 M$ d’actions vendues, 242,6 M$ ont servi à racheter ses actions préférentielles STRC.",
      "u": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm"
+    },
+    {
+     "d": "2026-12-29",
+     "t": "Les ETF bitcoin reprennent 449,4 M$ en trois séances",
+     "s": "Dont 147,9 M$ le 28 décembre et 281,7 M$ le 24. Cela ne compense pas les 1,55 Md$ sortis en décembre ni les 6,2 Md$ de novembre, un record : le bilan 2026 reste négatif d’environ 7,4 Md$.",
+     "u": "https://finscans.com/news/2026/12/29/bitcoin-etfs-log-449m-inflows-as-btc-price-recovers-to-48789"
     }
    ]
   },
@@ -292,6 +298,12 @@
      "t": "Piratage de Coinbase : 87,6 M$ volés en 66 minutes selon BitOK",
      "s": "La société d’analyse BitOK estime que l’attaquant a recyclé 409 000 USDC en des centaines de faux dépôts, après 19 mois de préparation et au moins 57 comptes Coinbase. Coinbase ne confirme pas ce montant et parle toujours d’une petite somme prise sur ses fonds propres.",
      "u": "https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack"
+    },
+    {
+     "d": "2026-12-29",
+     "t": "Un juge bloque les contrats perpétuels sur actions de Coinbase",
+     "s": "La justice new-yorkaise suspend, le temps du procès, l’autorisation donnée par la CFTC à Coinbase, Kalshi et Bitnomial. Coinbase proposait ces contrats depuis le 15 décembre seulement ; la CFTC a sept jours pour appliquer la décision et compte la contester en appel.",
+     "u": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial"
     }
    ]
   },
@@ -692,6 +704,18 @@
      "t": "Bitmine ajoute encore 1 106 ETH et rachète ses actions",
      "s": "La société détient 6 117 059 ETH, environ 5 % de l’offre, une semaine après avoir annoncé la fin de ses achats réguliers. Elle a aussi racheté environ 2 M de ses propres actions pour 27 M$.",
      "u": "https://chainwire.org/2026/12/28/bitmine-immersion-technologies-bmnr-announces-eth-holdings-reach-6-117-million-tokens-and-total-crypto-and-total-cash-marketable-securities-holdings-of-10-1-billion/"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Huit logiciels Ethereum prêts pour Glamsterdam",
+     "s": "Huit équipes, dont Geth, Besu et Lighthouse, ont publié entre le 21 et le 27 décembre leurs versions pour la mise à jour. L’activation sur le réseau principal reste visée le 26 janvier 2027 à 14 h 40 UTC.",
+     "u": "https://crypto.news/ethereum-glamsterdam-upgrade-quantum-security-2027/"
+    },
+    {
+     "d": "2026-12-29",
+     "t": "21Shares va fermer son ETF Ethereum avec staking",
+     "s": "Le TETH s’échange jusqu’au 28 janvier 2027, puis les derniers porteurs seront remboursés en numéraire le 4 février. Il ne gérait qu’environ 11,9 M$ ; 21Shares ferme neuf ETF crypto américains en janvier, après un examen présenté comme habituel.",
+     "u": "https://www.cryptotimes.io/2026/12/30/21shares-to-close-ethereum-solana-and-dogecoin-etfs-in-2027/"
     }
    ]
   },
@@ -781,6 +805,18 @@
      "t": "Record de 21,87 Md$ d’emprunts en stablecoins sur 30 jours",
      "s": "Solana a concentré 92 % des emprunts en stablecoins suivis par Visa du 21 au 27 décembre, contre 40 % plus tôt dans le mois. Ce total compte aussi les prêts déjà remboursés, ce n’est donc pas la dette en cours.",
      "u": "https://crypto.news/stablecoin-borrowing-on-solana-hits-record-21-87b-in-30-days"
+    },
+    {
+     "d": "2026-12-29",
+     "t": "21Shares va fermer son ETF Solana avec staking",
+     "s": "Le TSOL s’échange jusqu’au 28 janvier 2027, puis les derniers porteurs seront remboursés en numéraire le 4 février. Il ne gérait qu’environ 3 M$ ; 21Shares ferme neuf ETF crypto américains en janvier, après un examen présenté comme habituel.",
+     "u": "https://www.cryptotimes.io/2026/12/30/21shares-to-close-ethereum-solana-and-dogecoin-etfs-in-2027/"
+    },
+    {
+     "d": "2026-12-29",
+     "t": "Le protocole de prêt Save (ex-Solend) ferme",
+     "s": "Les emprunts doivent être remboursés avant le 12 janvier 2027 et le site fermera le 1er mars. Save, qui détenait encore environ 49,2 M$, juge que l’IA rend les piratages plus rapides et moins chers ; il venait de perdre environ 10 000 $ dans une attaque le 28 décembre.",
+     "u": "https://solanacompass.com/news/solana-lender-save-formerly-solend-is-shutting-down-saying-ai-has-made-exploits-faster-and-cheaper"
     }
    ]
   },
@@ -890,6 +926,12 @@
      "t": "21Shares ferme son ETF Hyperliquid à effet de levier",
      "s": "Le TXXH, qui visait deux fois la variation quotidienne du HYPE, s’échange jusqu’au 4 janvier 2027 et doit être liquidé vers le 8 janvier. L’ETF au comptant THYP n’est pas concerné.",
      "u": "https://cryptoslate.com/21shares-pulls-the-plug-on-leveraged-dogecoin-sui-and-hyperliquid-etfs/"
+    },
+    {
+     "d": "2026-12-29",
+     "t": "Le HYPE recule après une décision contre les perpétuels sur actions",
+     "s": "Il passe de 68,35 à 64,53 $ après qu’un juge américain a suspendu les autorisations de Coinbase, Kalshi et Bitnomial. Hyperliquid n’est pas visé et ses marchés restent ouverts hors des États-Unis, mais son accès aux clients américains pourrait être retardé.",
+     "u": "https://en.cryptonomist.ch/2026/12/29/hyperliquid-court-ruling/"
     }
    ]
   },
@@ -1004,6 +1046,12 @@
      "t": "Cinq employés de Binance espionnés avant le piratage d’octobre",
      "s": "Selon le Wall Street Journal, des pirates nord-coréens ont compromis les ordinateurs d’au moins cinq employés, dont deux dirigeants, depuis près d’un an. Il s’agirait d’un autre groupe que celui du vol de 6,3 Md$, et aucun lien entre les deux n’est établi.",
      "u": "https://thecryptobasic.com/2026/12/26/north-korean-hackers-breached-computers-of-five-binance-employees-before-6-3-billion-crypto-theft-wsj/"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Le standard de jetons CAS20 activé sur BNB Smart Chain",
+     "s": "Il ajoute au réseau des formats intégrés pour les stablecoins et les actifs tokenisés, avec des règles de contrôle communes, sans remplacer le BEP-20. Aucun jeton CAS20 en circulation n’est encore confirmé.",
+     "u": "https://bsc.news/news/bnb-chain-cas20-stablecoin-token-standard-live"
     }
    ]
   },
@@ -1052,8 +1100,14 @@
     {
      "d": "2026-12-28",
      "t": "21Shares ferme son ETF Dogecoin à effet de levier",
-     "s": "Le TXXD, qui visait deux fois la variation quotidienne du DOGE, s’échange jusqu’au 4 janvier 2027 et doit être liquidé vers le 8 janvier. L’ETF au comptant TDOG n’est pas concerné.",
+     "s": "Le TXXD, qui visait deux fois la variation quotidienne du DOGE, s’échange jusqu’au 4 janvier 2027 et doit être liquidé vers le 8 janvier. L’ETF au comptant TDOG n’était pas concerné par cette annonce.",
      "u": "https://cryptoslate.com/21shares-pulls-the-plug-on-leveraged-dogecoin-sui-and-hyperliquid-etfs/"
+    },
+    {
+     "d": "2026-12-29",
+     "t": "21Shares va fermer son ETF Dogecoin au comptant",
+     "s": "Le TDOG s’échange jusqu’au 28 janvier 2027, puis les derniers porteurs seront remboursés en numéraire le 4 février. Il ne gérait qu’environ 1,2 M$ ; 21Shares ferme neuf ETF crypto américains en janvier, après un examen présenté comme habituel.",
+     "u": "https://www.cryptotimes.io/2026/12/30/21shares-to-close-ethereum-solana-and-dogecoin-etfs-in-2027/"
     }
    ]
   },
@@ -1252,6 +1306,12 @@
      "t": "Donald Trump ne signera pas la loi sur les puces, qui s’appliquera quand même",
      "s": "Revenant sur son annonce du 24 décembre, il laisse le texte entrer en vigueur sans sa signature, le 1er janvier 2027 selon PBS. La vente de puces Blackwell à la Chine sera interdite et les puces avancées exportées devront intégrer une vérification de leur localisation.",
      "u": "https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him"
+    },
+    {
+     "d": "2026-12-28",
+     "t": "Singapour inculpe Megaspeed pour 576 serveurs à puces Nvidia",
+     "s": "La société est accusée d’avoir participé au transfert illégal de serveurs valant environ 162 M$. Megaspeed fait aussi l’objet d’une enquête américaine ; Nvidia n’est pas présenté comme inculpé dans cette affaire.",
+     "u": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/"
     }
    ]
   }
