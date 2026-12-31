@@ -1,10 +1,10 @@
-"""Données des rubriques de l'onglet Marché : data/marche/{etf,cycle,exces,macro,inities}.json.
+"""Données des rubriques de l'onglet Marché : data/marche/{cycle,exces,macro,inities}.json.
 
 Uniquement des sources publiques et gratuites, sans clé. Chaque rubrique est indépendante :
 en cas d'échec, l'ancien fichier est gardé et sa date « maj » montre qu'il n'est plus à jour.
 Lancé par .github/workflows/marche.yml.
 """
-import csv, datetime as dt, io, json, os, re, sys, time, urllib.parse, urllib.request
+import csv, datetime as dt, io, json, os, subprocess, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -31,66 +31,29 @@ def jour(ts):
     return dt.datetime.fromtimestamp(ts, UTC).strftime('%Y-%m-%d')
 
 
-# ---------- flux des ETF (DefiLlama) ----------
-def etf():
-    noms = {'bitcoin': 'BTC', 'ethereum': 'ETH', 'solana': 'SOL', 'ripple': 'XRP', 'hyperliquid': 'HYPE',
-            'dogecoin': 'DOGE', 'chainlink': 'LINK', 'binancecoin': 'BNB'}
-    brut = json.loads(get('https://etfs.llama.fi/flows'))
-    lignes = brut if isinstance(brut, list) else brut.get('data') or brut.get('flows') or list(brut.values())
-    if not lignes or not isinstance(lignes[0], dict):
-        raise ValueError('format inattendu : ' + json.dumps(brut)[:300])
-    ks = list(lignes[0])
-    kf = next((k for k in ks if 'flow' in k.lower()), None)
-    kd = next((k for k in ks if k.lower() in ('day', 'date', 'timestamp')), None)
-    ka = next((k for k in ks if k.lower() in ('gecko_id', 'asset', 'symbol', 'chain', 'coin')), None)
-    if not (kf and kd and ka):
-        raise ValueError('champs inattendus : ' + json.dumps(lignes[:2])[:300])
-    par = {}
-    for x in lignes:
-        if x[kf] is None:
-            continue
-        d = x[kd]
-        d = jour(d if d < 1e11 else d / 1000) if isinstance(d, (int, float)) else str(d)[:10]
-        a = noms.get(str(x[ka]).lower(), str(x[ka]).upper())
-        par.setdefault(a, {})[d] = round(float(x[kf]) / 1e6, 1)
-    a = {k: {'d': sorted(v), 'f': [v[d] for d in sorted(v)]} for k, v in par.items() if len(v) >= 20}
-    if 'BTC' not in a:
-        raise ValueError('pas de flux BTC : ' + ', '.join(par))
-    return {'src': 'DefiLlama', 'unite': 'M$', 'a': a}
-
-
-# ---------- cycle du bitcoin (blockchain.com) ----------
-def graphe(nom):
-    j = json.loads(get(f'https://api.blockchain.info/charts/{nom}?timespan=all&format=json&sampled=false'))
-    return {jour(p['x']): float(p['y']) for p in j['values'] if p.get('y')}
-
-
+# ---------- cycle du bitcoin (Bitstamp, une clôture par semaine depuis 2011) ----------
 def cycle():
-    prix = graphe('market-price')
-    mvrv = graphe('mvrv')
+    prix, debut = {}, int(dt.datetime(2011, 9, 1, tzinfo=UTC).timestamp())
+    while debut < time.time():
+        o = json.loads(get(f'https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=86400&limit=1000&start={debut}'))['data']['ohlc']
+        if not o:
+            break
+        prix.update({jour(int(x['timestamp'])): float(x['close']) for x in o})
+        fin = int(o[-1]['timestamp']) + 86400
+        if fin <= debut:
+            break
+        debut = fin
+        time.sleep(.5)
     js = sorted(prix)
-    if len(js) < 2500 or len(mvrv) < 500:
-        raise ValueError(f'{len(js)} prix et {len(mvrv)} mvrv seulement')
-    v = [prix[d] for d in js]
-    cum = [0]
-    for x in v:
-        cum.append(cum[-1] + x)
-    dm, dernier = sorted(mvrv), None
-    out, im = {'d': [], 'p': [], 'm': [], 'r': []}, 0
-    for i, d in enumerate(js):
-        while im < len(dm) and dm[im] <= d:
-            dernier = dm[im]
-            im += 1
-        if not (i == len(js) - 1 or dt.date.fromisoformat(d).weekday() == 6) or d < '2011-01-01':
-            continue
-        out['d'].append(d)
-        out['p'].append(float(f'{v[i]:.6g}'))
-        ecart = (dt.date.fromisoformat(d) - dt.date.fromisoformat(dernier)).days if dernier else 99
-        # moyenne sur 200 semaines = 1 400 jours
-        out['m'].append(float(f'{(cum[i + 1] - cum[i + 1 - 1400]) / 1400:.6g}') if i >= 1399 else None)
-        # prix d'achat moyen du marché = prix ÷ MVRV
-        out['r'].append(float(f'{prix[dernier] / mvrv[dernier]:.6g}') if ecart <= 7 and dernier in prix else None)
-    return {'src': 'Blockchain.com', **out}
+    if len(js) < 5000:
+        raise ValueError(f'{len(js)} jours seulement')
+    # clôtures du dimanche, plus la dernière connue ; moyenne sur les 200 dernières semaines
+    sem = [d for d in js if dt.date.fromisoformat(d).weekday() == 6]
+    if js[-1] != sem[-1]:
+        sem.append(js[-1])
+    v = [prix[d] for d in sem]
+    m = [round(sum(v[i - 199:i + 1]) / 200, 2) if i >= 199 else None for i in range(len(v))]
+    return {'src': 'Bitstamp', 'd': sem, 'p': [round(x, 2) for x in v], 'm': m}
 
 
 # ---------- excès : peur et avidité (Alternative.me) ----------
@@ -104,9 +67,14 @@ def exces():
 
 
 # ---------- macro (Réserve fédérale de Saint-Louis) ----------
+def curl(url):
+    # FRED fait attendre les clients Python plusieurs minutes, pas curl
+    return subprocess.run(['curl', '-sSfL', '--max-time', '40', url], capture_output=True, text=True, check=True).stdout
+
+
 def fred(serie, debut='2015-01-01'):
     rows = {}
-    for r in csv.reader(io.StringIO(get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}&cosd={debut}', 120))):
+    for r in csv.reader(io.StringIO(curl(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}&cosd={debut}'))):
         try:
             rows[str(dt.date.fromisoformat(r[0]))] = float(r[1])
         except (IndexError, ValueError):
@@ -218,7 +186,7 @@ def inities():
 
 def main():
     os.makedirs(DOSSIER, exist_ok=True)
-    tout = {'etf': etf, 'cycle': cycle, 'exces': exces, 'macro': macro, 'inities': inities}
+    tout = {'cycle': cycle, 'exces': exces, 'macro': macro, 'inities': inities}
     ok = 0
     for nom in sys.argv[1:] or tout:
         try:
