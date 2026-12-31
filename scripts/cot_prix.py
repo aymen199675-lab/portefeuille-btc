@@ -18,7 +18,7 @@ ACTIFS = {
     'RUT': [('yahoo', '^RUT'), ('stooq', '^rut')],
     'VIX': [('yahoo', '^VIX'), ('fred', 'VIXCLS')],
     # or : PAX Gold (jeton adossé à l'or physique) si les contrats à terme sont injoignables
-    'OR': [('yahoo', 'GC=F'), ('coinbase', 'PAXG-USD'), ('bitstamp', 'paxgusd')],
+    'OR': [('yahoo', 'GC=F'), ('bitstamp', 'paxgusd'), ('coinbase', 'PAXG-USD')],
     'AG': [('yahoo', 'SI=F'), ('stooq', 'xagusd')],
     'CU': [('yahoo', 'HG=F'), ('stooq', 'hg.f')],
     'WTI': [('yahoo', 'CL=F'), ('fred', 'DCOILWTICO')],
@@ -34,9 +34,9 @@ DOSSIER = os.path.join(os.path.dirname(__file__), '..', 'data', 'cotpx')
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 
 
-def get(url, accept='application/json'):
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': accept})
-    with urllib.request.urlopen(req, timeout=30) as r:
+def get(url, accept='application/json', ua=UA, timeout=30):
+    req = urllib.request.Request(url, headers={'User-Agent': ua, 'Accept': accept})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode('utf-8', 'replace')
 
 
@@ -98,7 +98,7 @@ def yahoo(sym):
 
 
 def fred(serie):
-    txt = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}&cosd={DEBUT:%Y-%m-%d}', 'text/csv')
+    txt = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}&cosd={DEBUT:%Y-%m-%d}', '*/*', 'curl/8.5.0', 120)
     rows = {}
     for r in csv.reader(io.StringIO(txt)):
         try:
@@ -146,7 +146,7 @@ SOURCES = {'bitstamp': bitstamp, 'coinbase': coinbase, 'stooq': stooq, 'yahoo': 
 
 
 def charger(srcs):
-    errs = []
+    errs, best = [], None
     for s in srcs:
         typ, sym, inv = s[0], s[1], (s[2] if len(s) > 2 else False)
         try:
@@ -163,9 +163,14 @@ def charger(srcs):
                 out['j'].append(j)
                 for k, v in zip('ohlc', (o, h, l, c)):
                     out[k].append(float(f'{v:.6g}'))
-            return out
+            if best is None or len(out['j']) > len(best['j']):
+                best = out
+            if out['j'][0] <= jour(dt.datetime(2018, 4, 10, tzinfo=dt.timezone.utc).timestamp()):
+                return out  # couvre tout l'historique COT : inutile d'essayer les autres
         except Exception as e:
             errs.append(f'{typ}:{sym} → {e}')
+    if best:
+        return best
     raise RuntimeError(' | '.join(errs))
 
 

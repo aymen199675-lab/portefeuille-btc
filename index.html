@@ -305,7 +305,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.28.1</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.28.2</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -1027,13 +1027,19 @@ function loadLwc(){return window.LightweightCharts?Promise.resolve():(cotC.l??=n
 // historique de prix quotidien (data/cotpx/<actif>.json, mis à jour chaque nuit par l'action « Prix pour le rapport COT »)
 const cotPx={};
 async function cotPrice(k){const m=cotPx[k];if(m&&Date.now()-m.t<36e5)return m.v;
-  try{const r=await fetch('./data/cotpx/'+k+'.json?t='+Math.floor(Date.now()/36e5),{cache:'no-store'});if(r.ok){const j=await r.json();const v={d:j.j.map(x=>new Date(x*864e5).toISOString().slice(0,10)),o:j.o,h:j.h,l:j.l,c:j.c,src:(j.src||'').replace(/^[a-z]+:/,'').replace(/^\^/,'').replace(' (inverse)','').toUpperCase(),maj:j.maj,ligne:!!j.ligne};cotPx[k]={t:Date.now(),v};return v}}catch(e){}
-  const bs={BTC:'BTCUSDT',ETH:'ETHUSDT',SOL:'SOLUSDT',XRP:'XRPUSDT'}[k];
+  try{const r=await fetch('./data/cotpx/'+k+'.json?t='+Math.floor(Date.now()/36e5),{cache:'no-store'});if(r.ok){const j=await r.json();const v={d:j.j.map(x=>new Date(x*864e5).toISOString().slice(0,10)),o:j.o,h:j.h,l:j.l,c:j.c,src:(j.src||'').replace(/^[a-z]+:/,'').replace(/^\^/,'').replace(' (inverse)','').toUpperCase(),maj:j.maj,ligne:!!j.ligne};cotPx[k]={t:Date.now(),v};return await cotPxAlt(k,v)||v}}catch(e){}
+  return await cotPxAlt(k,m?.v)||m?.v||null}
+// secours dans le navigateur : Binance (cryptos, or via PAX Gold) puis Twelve Data avec la clé de l'appli, si le fichier manque ou est court
+async function cotPxAlt(k,cur){if(cur&&cur.d.length>=1500)return null;
+  const bs={BTC:'BTCUSDT',ETH:'ETHUSDT',SOL:'SOLUSDT',XRP:'XRPUSDT',OR:'PAXGUSDT'}[k];
   if(bs)try{const v={d:[],o:[],h:[],l:[],c:[],src:'Binance '+bs};let st=Date.UTC(2018,0,1);
     for(let n=0;n<6&&st<Date.now();n++){const r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${bs}&interval=1d&startTime=${st}&limit=1000`);if(!r.ok)break;const a=await r.json();if(!a.length)break;
       for(const x of a){v.d.push(new Date(x[0]).toISOString().slice(0,10));v.o.push(+x[1]);v.h.push(+x[2]);v.l.push(+x[3]);v.c.push(+x[4])}st=a.at(-1)[0]+864e5}
-    if(v.d.length>50){cotPx[k]={t:Date.now(),v};return v}}catch(e){}
-  return m?.v||null}
+    if(v.d.length>50&&v.d.length>(cur?.d.length||0)){cotPx[k]={t:Date.now(),v};return v}}catch(e){}
+  const td={SP500:'SPX',NDX:'NDX',RUT:'RUT',VIX:'VIX',OR:'XAU/USD',AG:'XAG/USD',CU:'XCU/USD',WTI:'WTI/USD'}[k];
+  if(td&&CFG.tdkey)try{const j=await (await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(td)}&interval=1day&start_date=2018-01-01&outputsize=5000&order=ASC&timezone=UTC&apikey=${encodeURIComponent(CFG.tdkey)}`)).json();
+    if(Array.isArray(j.values)&&j.values.length>50&&j.values.length>(cur?.d.length||0)){const v={d:[],o:[],h:[],l:[],c:[],src:td};for(const x of j.values){v.d.push(x.datetime.slice(0,10));v.o.push(+x.open);v.h.push(+x.high);v.l.push(+x.low);v.c.push(+x.close)}cotPx[k]={t:Date.now(),v};return v}}catch(e){}
+  return null}
 // premier index du tableau trié `a` dont la valeur est >= x
 function bsGe(a,x){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<x)lo=m+1;else hi=m}return lo}
 const fdl=x=>new Date(x+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
