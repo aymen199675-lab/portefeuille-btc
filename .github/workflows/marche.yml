@@ -1,7 +1,7 @@
 name: Données de l'onglet Marché
 on:
   schedule:
-    # après la clôture américaine, puis le matin (les flux des ETF arrivent dans la nuit) et après les statistiques de 8 h 30 à New York
+    # après la clôture américaine, puis le matin et après les statistiques de 8 h 30 à New York
     - cron: '47 22 * * *'
     - cron: '52 5 * * *'
     - cron: '23 14 * * 1-5'
