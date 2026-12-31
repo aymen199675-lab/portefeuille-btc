@@ -1,68 +1,141 @@
 """Historique de prix quotidien (OHLC) des actifs du rapport COT, depuis 2018.
 
-Source : Yahoo Finance (API chart). Un fichier par actif : data/cotpx/<clé>.json
-{maj, src, j (jours depuis le 1/1/1970), o, h, l, c}. Lancé chaque jour par
-.github/workflows/cot-prix.yml ; un actif en échec garde son ancien fichier.
+Un fichier par actif : data/cotpx/<clé>.json {maj, src, j (jours depuis le 1/1/1970), o, h, l, c}.
+Lancé chaque nuit par .github/workflows/cot-prix.yml ; un actif en échec garde son ancien fichier.
+Sources essayées dans l'ordre : Bitstamp puis Coinbase (cryptos), Stooq, puis Yahoo Finance.
 """
-import json, os, sys, time, urllib.parse, urllib.request, datetime as dt
+import csv, io, json, os, sys, time, urllib.parse, urllib.request, datetime as dt
 
+# clé : liste de sources (type, symbole, inverse ?). « inverse » : le contrat CFTC cote l'inverse (yen, franc suisse en dollars).
 ACTIFS = {
-    'BTC': 'BTC-USD', 'ETH': 'ETH-USD', 'SOL': 'SOL-USD', 'XRP': 'XRP-USD',
-    'SP500': '^GSPC', 'NDX': '^NDX', 'VIX': '^VIX',
-    'OR': 'GC=F', 'WTI': 'CL=F', 'DXY': 'DX-Y.NYB',
+    'BTC': [('bitstamp', 'btcusd'), ('coinbase', 'BTC-USD'), ('yahoo', 'BTC-USD')],
+    'ETH': [('bitstamp', 'ethusd'), ('coinbase', 'ETH-USD'), ('yahoo', 'ETH-USD')],
+    'SOL': [('bitstamp', 'solusd'), ('coinbase', 'SOL-USD'), ('yahoo', 'SOL-USD')],
+    'XRP': [('bitstamp', 'xrpusd'), ('coinbase', 'XRP-USD'), ('yahoo', 'XRP-USD')],
+    'SP500': [('stooq', '^spx'), ('yahoo', '^GSPC')],
+    'NDX': [('stooq', '^ndx'), ('yahoo', '^NDX')],
+    'RUT': [('stooq', '^rut'), ('yahoo', '^RUT'), ('stooq', 'iwm.us')],
+    'VIX': [('stooq', '^vix'), ('yahoo', '^VIX')],
+    'OR': [('stooq', 'gc.f'), ('yahoo', 'GC=F'), ('stooq', 'xauusd')],
+    'AG': [('stooq', 'si.f'), ('yahoo', 'SI=F'), ('stooq', 'xagusd')],
+    'CU': [('stooq', 'hg.f'), ('yahoo', 'HG=F')],
+    'WTI': [('stooq', 'cl.f'), ('yahoo', 'CL=F')],
+    'DXY': [('stooq', 'dx.f'), ('yahoo', 'DX-Y.NYB')],
+    'EUR': [('stooq', 'eurusd'), ('yahoo', 'EURUSD=X')],
+    'GBP': [('stooq', 'gbpusd'), ('yahoo', 'GBPUSD=X')],
+    'JPY': [('stooq', 'usdjpy', True), ('yahoo', 'JPY=X', True)],
+    'CHF': [('stooq', 'usdchf', True), ('yahoo', 'CHF=X', True)],
 }
-DEBUT = int(dt.datetime(2018, 1, 1, tzinfo=dt.timezone.utc).timestamp())
+DEBUT = dt.datetime(2018, 1, 1, tzinfo=dt.timezone.utc)
 DOSSIER = os.path.join(os.path.dirname(__file__), '..', 'data', 'cotpx')
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 
 
-def charger(sym):
-    fin = int(time.time()) + 86400
-    err = None
-    for hote in ('query1', 'query2', 'query1'):
-        url = (f'https://{hote}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}'
-               f'?period1={DEBUT}&period2={fin}&interval=1d&events=history')
+def get(url, accept='application/json'):
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': accept})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode('utf-8', 'replace')
+
+
+def jour(ts):
+    return int(ts // 86400)
+
+
+def bitstamp(pair):
+    rows, start, fin = {}, int(DEBUT.timestamp()), time.time()
+    while start < fin:
+        j = json.loads(get(f'https://www.bitstamp.net/api/v2/ohlc/{pair}/?step=86400&limit=1000&start={start}'))
+        data = j.get('data', {}).get('ohlc', [])
+        if not data:
+            break
+        for x in data:
+            rows[jour(int(x['timestamp']))] = tuple(float(x[k]) for k in ('open', 'high', 'low', 'close'))
+        last = int(data[-1]['timestamp'])
+        if last + 86400 <= start:
+            break
+        start = last + 86400
+        time.sleep(.5)
+    return rows
+
+
+def coinbase(sym):
+    rows, t, fin = {}, DEBUT, dt.datetime.now(dt.timezone.utc)
+    while t < fin:
+        t2 = min(t + dt.timedelta(days=299), fin)
+        j = json.loads(get(f'https://api.exchange.coinbase.com/products/{sym}/candles?granularity=86400&start={t.isoformat()}&end={t2.isoformat()}'))
+        for ts, lo, hi, op, cl, _v in j:  # [time, low, high, open, close, volume]
+            rows[jour(ts)] = (op, hi, lo, cl)
+        t = t2
+        time.sleep(.4)
+    return rows
+
+
+def stooq(sym):
+    d1, d2 = DEBUT.strftime('%Y%m%d'), (dt.date.today() + dt.timedelta(days=1)).strftime('%Y%m%d')
+    txt = get(f'https://stooq.com/q/d/l/?s={urllib.parse.quote(sym)}&d1={d1}&d2={d2}&i=d', 'text/csv')
+    rows = {}
+    for r in csv.DictReader(io.StringIO(txt)):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json'})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                res = json.load(r)['chart']['result'][0]
-            q = res['indicators']['quote'][0]
-            out = {'j': [], 'o': [], 'h': [], 'l': [], 'c': []}
-            for t, o, h, l, c in zip(res['timestamp'], q['open'], q['high'], q['low'], q['close']):
-                if None in (o, h, l, c):
-                    continue
-                j = int(t // 86400)
-                if out['j'] and out['j'][-1] == j:  # doublon (bougie du jour en cours)
-                    for k in 'ohlc':
-                        out[k].pop()
-                    out['j'].pop()
+            d = dt.datetime.strptime(r['Date'], '%Y-%m-%d').replace(tzinfo=dt.timezone.utc)
+            rows[jour(d.timestamp())] = tuple(float(r[k]) for k in ('Open', 'High', 'Low', 'Close'))
+        except (KeyError, ValueError):
+            continue
+    return rows
+
+
+def yahoo(sym):
+    fin = int(time.time()) + 86400
+    res = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}'
+                         f'?period1={int(DEBUT.timestamp())}&period2={fin}&interval=1d'))['chart']['result'][0]
+    q, rows = res['indicators']['quote'][0], {}
+    for t, o, h, l, c in zip(res['timestamp'], q['open'], q['high'], q['low'], q['close']):
+        if None not in (o, h, l, c):
+            rows[jour(t)] = (o, h, l, c)
+    return rows
+
+
+SOURCES = {'bitstamp': bitstamp, 'coinbase': coinbase, 'stooq': stooq, 'yahoo': yahoo}
+
+
+def charger(srcs):
+    errs = []
+    for s in srcs:
+        typ, sym, inv = s[0], s[1], (s[2] if len(s) > 2 else False)
+        try:
+            rows = SOURCES[typ](sym)
+            if len(rows) < 50:
+                raise ValueError(f'{len(rows)} jours seulement')
+            out = {'src': f'{typ}:{sym}' + (' (inverse)' if inv else ''), 'j': [], 'o': [], 'h': [], 'l': [], 'c': []}
+            for j in sorted(rows):
+                o, h, l, c = rows[j]
+                if inv:  # 1/x : le haut devient le bas
+                    o, h, l, c = 1 / o, 1 / l, 1 / h, 1 / c
                 out['j'].append(j)
                 for k, v in zip('ohlc', (o, h, l, c)):
                     out[k].append(float(f'{v:.6g}'))
-            if len(out['j']) < 50:
-                raise ValueError('trop peu de données')
             return out
-        except Exception as e:  # on réessaie sur l'autre serveur
-            err = e
-            time.sleep(3)
-    raise RuntimeError(f'{sym} : {err}')
+        except Exception as e:
+            errs.append(f'{typ}:{sym} → {e}')
+    raise RuntimeError(' | '.join(errs))
 
 
 def main():
     os.makedirs(DOSSIER, exist_ok=True)
+    seules = sys.argv[1:]
     ok = 0
-    for cle, sym in ACTIFS.items():
-        try:
-            d = charger(sym)
-        except Exception as e:
-            print('ÉCHEC', e, file=sys.stderr)
+    for cle, srcs in ACTIFS.items():
+        if seules and cle not in seules:
             continue
-        d = {'maj': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'src': sym, **d}
+        try:
+            d = charger(srcs)
+        except Exception as e:
+            print('ÉCHEC', cle, e, file=sys.stderr)
+            continue
+        d = {'maj': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), **d}
         with open(os.path.join(DOSSIER, cle + '.json'), 'w') as f:
             json.dump(d, f, separators=(',', ':'))
         ok += 1
-        print(cle, sym, len(d['j']), 'jours')
-        time.sleep(1)
+        print(cle, d['src'], len(d['j']), 'jours')
     if not ok:
         sys.exit(1)
 
