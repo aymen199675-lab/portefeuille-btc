@@ -12,19 +12,22 @@ ACTIFS = {
     'ETH': [('bitstamp', 'ethusd'), ('coinbase', 'ETH-USD'), ('yahoo', 'ETH-USD')],
     'SOL': [('bitstamp', 'solusd'), ('coinbase', 'SOL-USD'), ('yahoo', 'SOL-USD')],
     'XRP': [('bitstamp', 'xrpusd'), ('coinbase', 'XRP-USD'), ('yahoo', 'XRP-USD')],
-    'SP500': [('stooq', '^spx'), ('yahoo', '^GSPC')],
-    'NDX': [('stooq', '^ndx'), ('yahoo', '^NDX')],
-    'RUT': [('stooq', '^rut'), ('yahoo', '^RUT'), ('stooq', 'iwm.us')],
-    'VIX': [('stooq', '^vix'), ('yahoo', '^VIX')],
-    'OR': [('stooq', 'gc.f'), ('yahoo', 'GC=F'), ('stooq', 'xauusd')],
-    'AG': [('stooq', 'si.f'), ('yahoo', 'SI=F'), ('stooq', 'xagusd')],
-    'CU': [('stooq', 'hg.f'), ('yahoo', 'HG=F')],
-    'WTI': [('stooq', 'cl.f'), ('yahoo', 'CL=F')],
-    'DXY': [('stooq', 'dx.f'), ('yahoo', 'DX-Y.NYB')],
-    'EUR': [('stooq', 'eurusd'), ('yahoo', 'EURUSD=X')],
-    'GBP': [('stooq', 'gbpusd'), ('yahoo', 'GBPUSD=X')],
-    'JPY': [('stooq', 'usdjpy', True), ('yahoo', 'JPY=X', True)],
-    'CHF': [('stooq', 'usdchf', True), ('yahoo', 'CHF=X', True)],
+    # FRED (Réserve fédérale de Saint-Louis) : clôtures quotidiennes, sans clé
+    'SP500': [('yahoo', '^GSPC'), ('fred', 'SP500')],
+    'NDX': [('yahoo', '^NDX'), ('fred', 'NASDAQ100')],
+    'RUT': [('yahoo', '^RUT'), ('stooq', '^rut')],
+    'VIX': [('yahoo', '^VIX'), ('fred', 'VIXCLS')],
+    # or : PAX Gold (jeton adossé à l'or physique) si les contrats à terme sont injoignables
+    'OR': [('yahoo', 'GC=F'), ('coinbase', 'PAXG-USD'), ('bitstamp', 'paxgusd')],
+    'AG': [('yahoo', 'SI=F'), ('stooq', 'xagusd')],
+    'CU': [('yahoo', 'HG=F'), ('stooq', 'hg.f')],
+    'WTI': [('yahoo', 'CL=F'), ('fred', 'DCOILWTICO')],
+    # devises : taux de référence de la BCE (Frankfurter), indice du dollar recalculé avec sa formule officielle
+    'DXY': [('yahoo', 'DX-Y.NYB'), ('frank', 'DXY')],
+    'EUR': [('yahoo', 'EURUSD=X'), ('frank', 'EUR', True)],
+    'GBP': [('yahoo', 'GBPUSD=X'), ('frank', 'GBP', True)],
+    'JPY': [('yahoo', 'JPY=X', True), ('frank', 'JPY', True)],
+    'CHF': [('yahoo', 'CHF=X', True), ('frank', 'CHF', True)],
 }
 DEBUT = dt.datetime(2018, 1, 1, tzinfo=dt.timezone.utc)
 DOSSIER = os.path.join(os.path.dirname(__file__), '..', 'data', 'cotpx')
@@ -94,7 +97,52 @@ def yahoo(sym):
     return rows
 
 
-SOURCES = {'bitstamp': bitstamp, 'coinbase': coinbase, 'stooq': stooq, 'yahoo': yahoo}
+def fred(serie):
+    txt = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}&cosd={DEBUT:%Y-%m-%d}', 'text/csv')
+    rows = {}
+    for r in csv.reader(io.StringIO(txt)):
+        try:
+            d = dt.datetime.strptime(r[0], '%Y-%m-%d').replace(tzinfo=dt.timezone.utc)
+            v = float(r[1])
+        except (IndexError, ValueError):
+            continue
+        rows[jour(d.timestamp())] = (v, v, v, v)
+    return rows
+
+
+_FX = {}
+
+
+def taux_usd():
+    """Taux BCE : unités de devise pour 1 dollar, par jour (EUR, JPY, GBP, CHF, CAD, SEK)."""
+    if _FX:
+        return _FX
+    for an in range(DEBUT.year, dt.date.today().year + 1):
+        j = json.loads(get(f'https://api.frankfurter.dev/v1/{an}-01-01..{an}-12-31?base=USD&symbols=EUR,JPY,GBP,CHF,CAD,SEK'))
+        for d, r in j.get('rates', {}).items():
+            _FX[jour(dt.datetime.strptime(d, '%Y-%m-%d').replace(tzinfo=dt.timezone.utc).timestamp())] = r
+        time.sleep(.3)
+    return _FX
+
+
+def frank(dev):
+    rows = {}
+    for j, r in taux_usd().items():
+        if dev == 'DXY':
+            try:
+                v = (50.14348112 * (1 / r['EUR']) ** -0.576 * r['JPY'] ** 0.136 * (1 / r['GBP']) ** -0.119
+                     * r['CAD'] ** 0.091 * r['SEK'] ** 0.042 * r['CHF'] ** 0.036)
+            except KeyError:
+                continue
+        elif dev in r:
+            v = r[dev]
+        else:
+            continue
+        rows[j] = (v, v, v, v)
+    return rows
+
+
+SOURCES = {'bitstamp': bitstamp, 'coinbase': coinbase, 'stooq': stooq, 'yahoo': yahoo, 'fred': fred, 'frank': frank}
 
 
 def charger(srcs):
@@ -106,6 +154,8 @@ def charger(srcs):
             if len(rows) < 50:
                 raise ValueError(f'{len(rows)} jours seulement')
             out = {'src': f'{typ}:{sym}' + (' (inverse)' if inv else ''), 'j': [], 'o': [], 'h': [], 'l': [], 'c': []}
+            if typ in ('fred', 'frank'):
+                out['ligne'] = 1  # clôtures seules : affichées en ligne
             for j in sorted(rows):
                 o, h, l, c = rows[j]
                 if inv:  # 1/x : le haut devient le bas
