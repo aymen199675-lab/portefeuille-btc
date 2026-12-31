@@ -1,0 +1,20 @@
+name: Prix pour le rapport COT
+on:
+  schedule:
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger l'historique de prix
+        run: python3 scripts/cot_prix.py
+      - name: Enregistrer si les prix ont changé
+        run: |
+          git add data/cotpx
+          if git diff --cached --quiet; then echo "Prix inchangés"; exit 0; fi
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Prix du rapport COT : $(date -u +%F)"
+          git pull --rebase -q && git push
