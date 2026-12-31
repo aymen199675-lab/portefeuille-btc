@@ -305,7 +305,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.28.3</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.28.4</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -1064,7 +1064,7 @@ function cotTV(d,px){const L=LightweightCharts,el=$('ctv');cotTVc?.remove();cotT
     if(px.ligne){S.px=ch.addSeries(L.LineSeries,{color:'#eceef1',lineWidth:1.5,priceFormat:pfm},p);S.px.setData(px.d.map((t,i)=>({time:t,value:px.c[i]})))}
     else{S.px=ch.addSeries(L.CandlestickSeries,{upColor:G,downColor:Rd,borderVisible:false,wickUpColor:G,wickDownColor:Rd,priceFormat:pfm,title:''},p);S.px.setData(px.d.map((t,i)=>({time:t,open:px.o[i],high:px.h[i],low:px.l[i],close:px.c[i]})))}p++}
   const cf={priceFormat:{type:'custom',formatter:ax,minMove:1}},sd=(arr)=>d.D.map((t,i)=>({time:t,value:arr[i]}));
-  S.net=ch.addSeries(L.BaselineSeries,{...cf,baseValue:{type:'price',price:0},topLineColor:B,topFillColor1:'rgba(51,140,237,.30)',topFillColor2:'rgba(51,140,237,.04)',bottomLineColor:Rd,bottomFillColor1:'rgba(234,57,67,.04)',bottomFillColor2:'rgba(234,57,67,.30)',lineWidth:2,title:'Net'},p);S.net.setData(sd(d.N));
+  S.net=ch.addSeries(L.BaselineSeries,{...cf,crosshairMarkerRadius:5,baseValue:{type:'price',price:0},topLineColor:B,topFillColor1:'rgba(51,140,237,.30)',topFillColor2:'rgba(51,140,237,.04)',bottomLineColor:Rd,bottomFillColor1:'rgba(234,57,67,.04)',bottomFillColor2:'rgba(234,57,67,.30)',lineWidth:2,title:'Net'},p);S.net.setData(sd(d.N));
   S.net.createPriceLine({price:0,color:'rgba(236,238,241,.35)',lineWidth:1,lineStyle:0,axisLabelVisible:false});p++;
   S.L=ch.addSeries(L.LineSeries,{...cf,color:B,lineWidth:2,title:'Longs'},p);S.L.setData(sd(d.L));
   S.S=ch.addSeries(L.LineSeries,{...cf,color:O,lineWidth:2,lineStyle:2,title:'Shorts'},p);S.S.setData(sd(d.S));p++;
@@ -1080,7 +1080,16 @@ function cotTV(d,px){const L=LightweightCharts,el=$('ctv');cotTVc?.remove();cotT
     if(hasPx){let q=bsGe(px.d,day);if(q>=px.d.length||px.d[q]>day)q--;if(q>=0&&px.ligne)h+=` <span class="nm">${esc(px.src||'')}</span> clôture <b>${fpx(px.c[q])}</b>`;else if(q>=0){const up=px.c[q]>=px.o[q];h+=` <span class="nm">${esc(px.src||'')}</span> O <b>${fpx(px.o[q])}</b> H <b>${fpx(px.h[q])}</b> B <b>${fpx(px.l[q])}</b> C <b class="${up?'up':'down'}">${fpx(px.c[q])}</b>`}}
     h+=`<br><span class="nm">COT au ${esc(fdl(D[j]))}</span> Net <b class="${d.N[j]>=0?'':'down'}" style="color:${d.N[j]>=0?B:Rd}">${cfv(d.N[j],true)}</b> Longs <b style="color:${B}">${cfv(d.L[j])}</b> Shorts <b style="color:${O}">${cfv(d.S[j])}</b> <span class="nm">percentiles</span> ${d.PL[j]} % / ${d.PS[j]} %`;
     $('ctvl').innerHTML=h};
-  leg(null);ch.subscribeCrosshairMove(e=>leg(e.time&&typeof e.time==='string'?e.time:e.time?new Date((typeof e.time==='number'?e.time*1e3:Date.UTC(e.time.year,e.time.month-1,e.time.day))).toISOString().slice(0,10):null));
+  // réticule accroché au rapport COT le plus proche (un cran par rapport), avec un point sur chaque courbe
+  const tsStr=x=>typeof x==='string'?x:typeof x==='number'?new Date(x*1e3).toISOString().slice(0,10):x?`${x.year}-${String(x.month).padStart(2,'0')}-${String(x.day).padStart(2,'0')}`:null;
+  let snapping=false;
+  leg(null);ch.subscribeCrosshairMove(e=>{if(snapping)return;const t=tsStr(e.time);if(!t||!e.point){leg(null);return}
+    const D=d.D;let j=bsGe(D,t);if(j>=D.length)j=D.length-1;else if(j>0&&Date.parse(t)-Date.parse(D[j-1])<Date.parse(D[j])-Date.parse(t))j--;
+    if(D[j]!==t){snapping=true;try{ch.setCrosshairPosition(d.N[j],D[j],S.net)}catch(x){}snapping=false}
+    leg(D[j])});
+  // points visibles sur chaque rapport quand le zoom le permet (moins de ~90 rapports à l'écran)
+  const cotS=[S.net,S.L,S.S,S.PL,S.PS];let mk=null;
+  ch.timeScale().subscribeVisibleTimeRangeChange(r=>{if(!r)return;const f=tsStr(r.from),t=tsStr(r.to),D=d.D,n=bsGe(D,t+'~')-bsGe(D,f),on=n<=90;if(on===mk)return;mk=on;for(const x of cotS)x.applyOptions({pointMarkersVisible:on,pointMarkersRadius:n<=30?3:2})});
   ch.timeScale().subscribeVisibleTimeRangeChange(r=>{if(!r||!$('cspan'))return;const ts=x=>typeof x==='string'?x:typeof x==='number'?new Date(x*1e3).toISOString().slice(0,10):`${x.year}-${String(x.month).padStart(2,'0')}-${String(x.day).padStart(2,'0')}`;$('cspan').textContent=`du ${fdl(ts(r.from))} au ${fdl(ts(r.to))}`});
   el.addEventListener('dblclick',e=>{const w=ch.priceScale('right').width(),r=el.getBoundingClientRect();if(e.clientX>r.right-w)return;cotRange()});
   const r0=$('cr0'),r1=$('cr1'),D=d.D;if(r0){r0.min=r1.min=D[0];r0.max=r1.max=D.at(-1);r0.value=CFG.cotR?.[0]||D[Math.max(0,D.length-27)];r1.value=CFG.cotR?.[1]||D.at(-1);r0.onchange=r1.onchange=()=>{CFG.cotR=[r0.value,r1.value];saveCfg();cotRange()}}
