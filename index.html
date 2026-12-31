@@ -305,7 +305,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.28.4</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.28.5</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -482,6 +482,8 @@ $('fcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
 
 // ---------- stockage local ----------
 const LS='pfbtc_v1',LSC='pfbtc_cfg';
+// BASE = dernier état commun avec la copie en ligne. Rangée dans le même enregistrement que S pour ne jamais être décalée
+let BASE=null;
 let S={settings:{startBtc:null,startWallet:'main'},wallets:{main:{id:'main',name:'Principal',ord:0}},trades:{},assets:{},hist:{},alerts:{},watch:{},_at:0};
 let CFG={tdkey:'',every:1,view:'all',pie:'asset',ghtok:'',gist:'',cur:'BTC',priv:false,per:'1m',tf:'1d',sub:'list',sort:'value',tab:'home',cot:'BTC',bil:'w'};
 function normalize(){
@@ -497,15 +499,16 @@ function normalize(){
   // ancien « capital de départ » converti en ajout de BTC
   if(S.settings.startBtc>0&&!S.trades.start){const ds=Object.values(S.trades).map(t=>t.date).filter(Boolean).sort();S.trades.start={id:'start',side:'dep',sym:'BTC',qty:+S.settings.startBtc,btc:+S.settings.startBtc,w:S.settings.startWallet,date:ds[0]||new Date().toLocaleDateString('sv'),note:'Ancien capital de départ',ts:''}}
   S.settings.startBtc=null}
-try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.settings={...S.settings,...(v.settings||{})};S.trades=v.trades||{};S.assets=v.assets||{};if(v.wallets)S.wallets=v.wallets;S.hist=v.hist||{};S.alerts=v.alerts||{};S.watch=v.watch||{};S._at=v._at||0;for(const k of Object.keys(v))if(!(k in S))S[k]=v[k]}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.settings={...S.settings,...(v.settings||{})};S.trades=v.trades||{};S.assets=v.assets||{};if(v.wallets)S.wallets=v.wallets;S.hist=v.hist||{};S.alerts=v.alerts||{};S.watch=v.watch||{};S._at=v._at||0;BASE=v._base||null;delete v._base;for(const k of Object.keys(v))if(!(k in S))S[k]=v[k]}}catch(e){}
 try{Object.assign(CFG,JSON.parse(localStorage.getItem(LSC)||'{}'))}catch(e){}
 if(!CFG.rt){if(CFG.every===60||CFG.every===30)CFG.every=1;CFG.rt=1}
 const saveCfg=()=>{try{localStorage.setItem(LSC,JSON.stringify(CFG))}catch(e){}};
-const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const store=()=>localStorage.setItem(LS,JSON.stringify(BASE?{...S,_base:BASE}:S));
+const persist=()=>{try{store()}catch(e){}};
 const BK='pfbtc_bk';
 const bkList=()=>{try{return JSON.parse(localStorage.getItem(BK)||'[]')}catch(e){return []}};
 function snapshot(why){try{const l=bkList();const d=new Date().toLocaleDateString('sv');if(why==='jour'&&l[0]?.d===d&&l[0]?.why==='jour')l.shift();l.unshift({d,at:Date.now(),why,s:JSON.stringify(S)});localStorage.setItem(BK,JSON.stringify(l.slice(0,16)))}catch(e){}}
-const save=()=>{try{setTimeout(()=>backfill(true),1500);clearTimeout(window.__pa);window.__pa=setTimeout(()=>pushActifs(),4000)}catch(e){}try{navigator.vibrate?.(12)}catch(e){}normalize();S._at=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Impossible d’enregistrer sur cet appareil')}snapshot('jour');pushSoon();render()};
+const save=()=>{try{setTimeout(()=>backfill(true),1500);clearTimeout(window.__pa);window.__pa=setTimeout(()=>pushActifs(),4000)}catch(e){}try{navigator.vibrate?.(12)}catch(e){}normalize();S._at=Date.now();try{store()}catch(e){toast('Impossible d’enregistrer sur cet appareil')}snapshot('jour');pushSoon();render()};
 const wList=()=>Object.values(S.wallets).sort((a,b)=>(a.ord??0)-(b.ord??0)||a.name.localeCompare(b.name));
 const wName=id=>S.wallets[id]?.name||'?';
 normalize();
@@ -1626,7 +1629,7 @@ function drawBk(){const l=bkList();$('bklist').innerHTML=l.length?l.map((k,i)=>`
 
 // ---------- synchronisation GitHub ----------
 const GHAPI='https://api.github.com',GFILE='portefeuille-btc.json',GDESC='portefeuille-btc-sync';
-async function gh(path,opt={}){const r=await fetch(GHAPI+path,{...opt,headers:{Authorization:'Bearer '+CFG.ghtok,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});if(r.status===401)throw new Error('code d’accès refusé');if(!r.ok)throw new Error('GitHub '+r.status);return r.json()}
+async function gh(path,opt={}){const r=await fetch(GHAPI+path,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+CFG.ghtok,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});if(r.status===401)throw new Error('code d’accès refusé');if(!r.ok)throw new Error('GitHub '+r.status);return r.json()}
 
 // Liste des actifs suivis (symboles seulement), publiée dans un petit Gist secret séparé pour la mise à jour automatique des actualités
 const AGDESC='pfbtc-actifs',AGFILE='actifs-suivis.json';
@@ -1639,24 +1642,58 @@ async function pushActifs(){try{if(!CFG.ghtok)return;const L=ledger(),set=new Se
 setTimeout(pushActifs,6000);setInterval(pushActifs,10*6e4);
 async function findGist(){if(CFG.gist)return CFG.gist;for(let pg=1;pg<=5;pg++){const l=await gh('/gists?per_page=100&page='+pg);const g=l.find(x=>x.description===GDESC&&x.files[GFILE]);if(g){CFG.gist=g.id;saveCfg();return g.id}if(l.length<100)break}return ''}
 async function pull(){const id=await findGist();if(!id)return null;const g=await gh('/gists/'+id);const f=g.files[GFILE];if(!f)return null;const txt=f.truncated?await (await fetch(f.raw_url)).text():f.content;return JSON.parse(txt)}
-async function pushNow(){const body=JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:JSON.stringify(S)}}});const id=await findGist();if(id)await gh('/gists/'+id,{method:'PATCH',body});else{const g=await gh('/gists',{method:'POST',body});CFG.gist=g.id;saveCfg()}CFG.synced=Date.now();saveCfg()}
+async function pushNow(){const txt=JSON.stringify(S);const body=JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:txt}}});const id=await findGist();if(id)await gh('/gists/'+id,{method:'PATCH',body});else{const g=await gh('/gists',{method:'POST',body});CFG.gist=g.id}setBase(JSON.parse(txt));CFG.synced=Date.now();saveCfg()}
 const sstat=(m,err)=>{$('sstat').textContent=m;$('sstat').className=err?'err':'';$('sync').title=m};
-let pushT=null;function pushSoon(){if(!CFG.ghtok)return;clearTimeout(pushT);pushT=setTimeout(async()=>{try{await pushNow();sstat('Synchronisée à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}catch(e){sstat('Erreur de synchronisation : '+e.message,true)}},1500)}
-function adopt(r){snapshot('avant synchronisation');const h={...(S.hist||{}),...(r.hist||{})},bl={w:{...(S.bil?.w||{}),...(r.bil?.w||{})},m:{...(S.bil?.m||{}),...(r.bil?.m||{})}};S={...r};S.hist=h;S.bil=bl;S.alerts??={};S.watch??={};S.assets??={};S.trades??={};normalize();persist();render();drawAna()}
-let syncing=false;
+let pushT=null;function pushSoon(){if(!CFG.ghtok)return;clearTimeout(pushT);pushT=setTimeout(()=>syncNow(),1500)}
+function adopt(r){snapshot('avant synchronisation');const h={...(S.hist||{}),...(r.hist||{})},bl={w:{...(S.bil?.w||{}),...(r.bil?.w||{})},m:{...(S.bil?.m||{}),...(r.bil?.m||{})}};S={...r};S.hist=h;S.bil=bl;S.alerts??={};S.watch??={};S.assets??={};S.trades??={};normalize();setBase(r);render();drawAna()}
+// Fusion à trois : l'état commun (BASE), cet appareil et la copie en ligne. Un élément absent en ligne n'est effacé ici
+// que si sa suppression est notée dans « del » : une copie incomplète ne peut donc jamais effacer un ordre.
+const COLLS=['trades','wallets','assets','alerts','watch','wlists'];
+const canon=x=>Array.isArray(x)?'['+x.map(canon).join()+']':x&&typeof x==='object'?'{'+Object.keys(x).filter(k=>k!=='_pl'&&x[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canon(x[k])).join()+'}':JSON.stringify(x)??'null';
+const core=x=>{const o={settings:x.settings||{},del:x.del||{}};for(const c of COLLS)o[c]=x[c]||{};return o};
+function setBase(x){BASE=JSON.parse(JSON.stringify(core(x)));persist()}
+function mergeList(b,l,r,lNew){const [x,y]=lNew?[l,r]:[r,l],was=new Set(b?.syms||[]),xs=x.syms||[],ys=y.syms||[];
+  // ordre de la version la plus récente, sans ce que l'autre a retiré, avec ce que l'autre a ajouté
+  return {...x,syms:[...xs.filter(k=>!was.has(k)||ys.includes(k)),...ys.filter(k=>!was.has(k)&&!xs.includes(k))]}}
+function mergeState(b,l,r){
+  const lNew=(l._at||0)>=(r._at||0),now=Date.now(),del={...(b.del||{}),...(r.del||{}),...(l.del||{})},m=lNew?{...r,...l}:{...l,...r};
+  for(const c of ['settings',...COLLS]){const B=b[c]||{},L=l[c]||{},R=r[c]||{},o={};
+    for(const k of new Set([...Object.keys(R),...Object.keys(L)])){const id=c+'/'+k,cb=k in B?canon(B[k]):null,cl=k in L?canon(L[k]):null,cr=k in R?canon(R[k]):null;
+      if(cl!==null&&cr!==null)o[k]=cl===cr||cr===cb?L[k]:cl===cb?R[k]:c==='wlists'?mergeList(B[k],L[k],R[k],lNew):lNew?L[k]:R[k];
+      else if(cl!==null){if(!(cl===cb&&r.del?.[id]))o[k]=L[k]}
+      else if(cr===cb&&c!=='settings')del[id]=now;
+      else o[k]=R[k];
+      if(k in o)delete del[id]}
+    m[c]=o}
+  // un ordre ajouté d'un côté dans un portefeuille supprimé de l'autre : le portefeuille revient avec lui
+  for(const t of Object.values(m.trades))for(const w of [t.w,t.from,t.to])if(w&&!m.wallets[w]){const x=l.wallets?.[w]||r.wallets?.[w]||b.wallets?.[w];if(x){m.wallets[w]=x;delete del['wallets/'+w]}}
+  for(const k in del)if(now-del[k]>400*864e5)delete del[k];
+  m.del=del;const u=(x,y)=>lNew?{...y,...x}:{...x,...y};
+  m.hist=u(l.hist,r.hist);m.bil={w:u(l.bil?.w,r.bil?.w),m:u(l.bil?.m,r.bil?.m)};m._at=Math.max(l._at||0,r._at||0);return m}
+// Applique la copie en ligne à cet appareil. Renvoie vrai s'il reste quelque chose à envoyer
+function applyRemote(r){
+  if(!BASE&&(r._at||0)>(S._at||0)){adopt(r);return false}
+  const l=JSON.parse(JSON.stringify(S)),m=mergeState(BASE||{},l,r),cm=canon(core(m)),push=cm!==canon(core(r));
+  if(cm!==canon(core(l))){if(Object.keys(l.trades||{}).some(k=>canon(l.trades[k])!==canon(m.trades[k])))snapshot('avant synchronisation');S=m;normalize();if(push)S._at=Date.now();render();drawAna()}
+  else{S.hist=m.hist;S.bil=m.bil;S._at=push?Date.now():m._at}
+  if(push)persist();else setBase(r);
+  return push}
+let syncing=false,again=false,asking=false;
 async function syncNow(first){
-  if(!CFG.ghtok||syncing)return;syncing=true;sstat('Synchronisation…');
+  if(!CFG.ghtok||(asking&&$('cdlg').open))return;asking=false;if(syncing){again=true;return}syncing=true;sstat('Synchronisation…');
   try{const r=await pull();
-    if(r&&first&&Object.keys(S.trades).length&&Object.keys(r.trades||{}).length){
-      syncing=false;confirmBox('Des données existent déjà en ligne','Tu as des ordres sur cet appareil et dans ta sauvegarde en ligne. Lesquels garder ? Une copie de cet appareil est conservée dans tous les cas.',()=>{adopt(r);sstat('Synchronisée');toast('Données en ligne récupérées')},'Prendre celles en ligne','Garder cet appareil',async()=>{snapshot('avant synchronisation');S._at=Date.now();persist();await pushNow();sstat('Synchronisée');toast('Données de cet appareil envoyées')});return}
-    if(r&&(r._at||0)>(S._at||0))adopt(r);
-    else if(!r||(S._at||0)>(r._at||0)){if(!S._at){S._at=Date.now();persist()}await pushNow()}
+    if(r&&first===true&&Object.keys(S.trades).length&&Object.keys(r.trades||{}).length){
+      // rien n'est échangé tant que le choix n'est pas fait
+      asking=true;confirmBox('Des données existent déjà en ligne','Tu as des ordres sur cet appareil et dans ta sauvegarde en ligne. Lesquels garder ? Une copie de cet appareil est conservée dans tous les cas.',()=>{adopt(r);sstat('Synchronisée');toast('Données en ligne récupérées')},'Prendre celles en ligne','Garder cet appareil',async()=>{syncing=true;snapshot('avant synchronisation');S.del={...(r.del||{}),...(S.del||{})};for(const c of COLLS)for(const k in r[c]||{})if(!(k in (S[c]||{})))S.del[c+'/'+k]=Date.now();S._at=Date.now();persist();try{await pushNow();sstat('Synchronisée');toast('Données de cet appareil envoyées')}catch(e){sstat('Erreur de synchronisation : '+e.message,true)}finally{syncing=false}});return}
+    if(!r){S._at||=Date.now();await pushNow()}else if(applyRemote(r))await pushNow();
     sstat('Synchronisée à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}
   catch(e){sstat('Erreur de synchronisation : '+e.message,true)}
-  syncing=false}
+  finally{syncing=false;if(again){again=false;pushSoon()}}}
+// Appli laissée ouverte (PC) : les changements faits sur l'autre appareil arrivent tout seuls
+setInterval(()=>{if(!document.hidden&&!wlDrag&&!document.querySelector('dialog[open]'))syncNow()},6e4);
 $('ghtok').value=CFG.ghtok?'••••••••'+CFG.ghtok.slice(-4):'';
-$('ghon').onclick=()=>{const v=$('ghtok').value.trim();if(!v||v.startsWith('••'))return toast('Colle ton code d’accès GitHub');CFG.ghtok=v;CFG.gist='';saveCfg();$('ghtok').value='••••••••'+v.slice(-4);syncNow(true)};
-$('ghoff').onclick=()=>{CFG.ghtok='';CFG.gist='';saveCfg();$('ghtok').value='';sstat('Non connectée. Tes données restent sur cet appareil.')};
+$('ghon').onclick=()=>{const v=$('ghtok').value.trim();if(!v||v.startsWith('••'))return toast('Colle ton code d’accès GitHub');CFG.ghtok=v;CFG.gist='';saveCfg();BASE=null;persist();$('ghtok').value='••••••••'+v.slice(-4);syncNow(true)};
+$('ghoff').onclick=()=>{CFG.ghtok='';CFG.gist='';saveCfg();BASE=null;persist();$('ghtok').value='';sstat('Non connectée. Tes données restent sur cet appareil.')};
 $('ghnow').onclick=()=>syncNow();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 // Mise à jour automatique : au retour dans l'appli (et toutes les 10 min), si une nouvelle version est en ligne, la page se recharge
