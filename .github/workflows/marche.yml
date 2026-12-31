@@ -1,0 +1,27 @@
+name: Données de l'onglet Marché
+on:
+  schedule:
+    # après la clôture américaine, puis le matin (les flux des ETF arrivent dans la nuit) et après les statistiques de 8 h 30 à New York
+    - cron: '47 22 * * *'
+    - cron: '52 5 * * *'
+    - cron: '23 14 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/marche.py', '.github/workflows/marche.yml']
+permissions:
+  contents: write
+concurrency: marche
+jobs:
+  marche:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger les données
+        run: python3 scripts/marche.py
+      - name: Enregistrer si les données ont changé
+        run: |
+          git add data/marche
+          if git diff --cached --quiet; then echo "Données inchangées"; exit 0; fi
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Données de l'onglet Marché : $(date -u +%F)"
+          git pull --rebase -q && git push
