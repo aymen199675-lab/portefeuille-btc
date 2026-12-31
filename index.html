@@ -192,7 +192,7 @@ tr[data-a]{cursor:pointer}
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 .cnext{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;background:var(--card2);border-radius:10px;padding:9px 12px;margin:-4px 0 12px;font-size:13px}.cnext b{color:var(--or);font-weight:600}
-.cch canvas{touch-action:pan-y;cursor:grab}.cyax{position:absolute;left:0;top:0;width:40px;height:100%;cursor:ns-resize;touch-action:none;z-index:1}.cch canvas:active{cursor:grabbing}.chint{font-size:12px;margin:-6px 0 10px}
+.ctvh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.ctvh h3{margin:0}.ctvl{font-size:12px;line-height:1.6;margin:6px 0 4px;min-height:38px;font-variant-numeric:tabular-nums}.ctvl b{font-weight:600}.ctvbox{position:relative;width:100%;height:620px}.chint{font-size:12px;margin:8px 0 0}.caft{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;font-variant-numeric:tabular-nums}.caft th{font-weight:500;color:var(--mute);font-size:11px;text-align:right;padding:4px 6px}.caft td{text-align:right;padding:6px;border-top:1px solid var(--line)}.caft td:first-child,.caft th:first-child{text-align:left}.caft .up{color:var(--up)}.caft .down{color:var(--down)}.cafl{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;margin:6px 0}.cafx .up{color:var(--up)}.cafx .down{color:var(--down)}.cafw{font-size:12px}.calh{display:flex;justify-content:space-between;align-items:center;gap:8px}.calh h3{margin:0}.call{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.6}.ctvl .up{color:var(--up)}.ctvl .down{color:var(--down)}
 .crng{display:flex;gap:10px;margin:-4px 0 10px;flex-wrap:wrap}.crng label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.crng input{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 8px;font:inherit}
 .cothd{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.eb{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.cnm{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:600;line-height:1.15}.cdt{font-weight:600;font-size:15px}
 .cread{font-size:14px;color:var(--ink);background:var(--card2);border-left:3px solid var(--or);border-radius:8px;padding:10px 12px;margin:12px 0}
@@ -304,7 +304,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.26.3</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.27.0</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -912,7 +912,7 @@ const COT_FROM='2018-04-10',COT_V=2,COT_P=[['1m','1M'],['3m','3M'],['6m','6M'],[
 // Instantané embarqué (rapport du 8 déc. 2026) : utilisé hors ligne ou si la CFTC ne répond pas
 const COT_SNAP={d:'2026-12-08',D:['2026-08-25','2026-09-01','2026-09-08','2026-09-15','2026-09-22','2026-09-29','2026-10-06','2026-10-13','2026-10-20','2026-10-27','2026-11-03','2026-11-10','2026-11-17','2026-11-24','2026-12-01','2026-12-08'],
  A:{"BTC":{"L":[4700,4800,5000,4500,5000,5100,5200,5100,4900,4700,4400,3900,3900,3500,3700,3400],"S":[1800,1100,1200,1800,1800,1500,1600,1400,1900,2000,2000,2000,1600,2300,2800,1400],"N":[2900,3700,3700,2800,3200,3600,3500,3600,3000,2800,2400,2000,2300,1200,963,1900],"PL":[5,18,20,1,24,26,28,28,22,11,1,1,1,1,3,1],"PS":[76,57,63,74,76,68,70,63,78,82,80,82,61,86,97,47]},"ETH":{"L":[1300,1300,1600,1400,1800,1700,1800,1700,1600,1300,1000,848,1100,1300,1900,791],"S":[3500,2700,3300,3300,3300,2900,2400,2400,2900,2500,2800,2900,2900,3200,3800,4700],"N":[-2200,-1400,-1700,-1900,-1500,-1200,-589,-671,-1300,-1200,-1800,-2000,-1900,-1900,-1900,-3900],"PL":[20,20,28,24,38,36,38,36,28,20,7,1,16,32,57,1],"PS":[78,68,72,72,70,63,55,53,61,55,59,61,63,66,80,99]},"SOL":{"L":[784,800,833,781,872,867,948,893,866,807,605,507,445,394,475,365],"S":[785,993,1100,1100,1200,1100,1200,802,764,960,788,686,475,626,663,377],"N":[-1,-193,-271,-338,-360,-257,-227,91,102,-153,-183,-179,-30,-232,-188,-12],"PL":[51,55,70,50,78,78,88,84,78,61,9,3,1,1,7,1],"PS":[1,7,13,14,20,16,18,3,1,11,5,1,1,3,5,1]},"XRP":{"L":[1100,1000,1100,908,1300,1200,1200,1000,981,921,868,671,592,535,573,473],"S":[269,208,206,352,464,580,611,620,717,766,802,808,868,1100,1000,1200],"N":[843,802,846,556,793,603,546,414,264,155,66,-137,-276,-529,-431,-682],"PL":[91,78,84,64,99,97,95,80,70,66,57,11,1,1,3,1],"PS":[9,7,5,16,20,43,43,43,59,66,70,70,74,99,97,99]},"SP500":{"L":[1163300,1153400,1150300,1139400,1118100,1102100,1104500,1107500,1097300,1107000,1105900,1112800,1122300,1143500,1151700,1130500],"S":[216500,225900,242500,239800,183200,200800,200100,195000,202800,189500,188300,203000,230800,235300,220100,205000],"N":[946800,927500,907800,899600,934900,901300,904400,912500,894500,917500,917600,909800,891500,908200,931600,925500],"PL":[66,43,36,30,14,7,11,14,5,14,14,24,30,39,47,32],"PS":[57,80,97,95,3,30,30,26,39,13,11,45,93,95,78,53]},"NDX":{"L":[109500,108600,111200,105800,105700,107800,113300,114100,111900,108400,111500,110200,115500,121900,121800,116500],"S":[36500,37000,35900,38900,34400,39200,38600,37900,32500,41400,36700,35200,29500,32500,37000,32900],"N":[73000,71600,75200,66900,71300,68600,74700,76200,79400,67100,74800,75000,86000,89500,84800,83600],"PL":[45,41,61,26,26,43,80,82,72,45,68,61,89,99,97,86],"PS":[76,80,64,93,49,95,88,82,32,97,68,47,7,32,70,39]},"VIX":{"L":[49700,53900,53000,50300,46100,42100,40200,47300,52600,50600,54500,54700,64600,84000,89600,79100],"S":[72600,84900,90400,103000,101500,108600,120800,124600,110100,95100,90000,60200,53500,37600,33400,42200],"N":[-22900,-31000,-37400,-52700,-55400,-66500,-80600,-77300,-57500,-44400,-35500,-5500,11100,46500,56200,36900],"PL":[30,49,45,32,14,5,1,22,53,41,66,68,88,99,99,95],"PS":[41,82,89,99,97,99,99,99,95,86,74,18,11,3,1,9]},"OR":{"L":[163200,152400,149000,145800,139300,134700,130200,128500,124500,124400,123400,129800,123100,122600,121300,126200],"S":[11900,11600,9400,8800,8000,10200,15400,17500,15800,16900,19100,15400,18800,22100,28700,24200],"N":[151300,140800,139500,137100,131300,124400,114800,111100,108700,107400,104300,114400,104300,100500,92600,102000],"PL":[88,78,76,72,63,51,43,36,20,20,14,47,14,14,11,41],"PS":[7,7,3,1,1,11,18,27,22,28,41,20,41,63,88,74]},"DXY":{"L":[15900,17700,18000,17500,18900,20500,22800,20500,19300,18900,18700,18600,21900,21800,21800,23600],"S":[1800,1400,1700,1700,2200,2500,3700,2300,2300,2200,1800,2200,3100,3400,2200,1800],"N":[14000,16200,16300,15800,16800,18000,19100,18200,17000,16700,16800,16400,18800,18400,19600,21700],"PL":[72,78,78,74,82,88,95,84,76,72,70,68,89,88,88,97],"PS":[22,9,18,22,53,72,78,61,59,55,28,57,76,78,59,26]}}};
-let cotC={},cotData=null,cotBusy=null,cotCharts={};
+let cotC={},cotData=null,cotBusy=null;
 function cotLoadCache(){try{return JSON.parse(localStorage.getItem('pfbtc_cot')||'null')}catch(e){return null}}
 function pctl(arr,i,D){const t=Date.parse(D[i])-365*864e5;let j=i;while(j>0&&Date.parse(D[j-1])>t)j--;const w=arr.slice(j,i+1),x=arr[i];if(w.length<2)return 50;return Math.round(w.filter(v=>v<x).length/(w.length-1)*100)}
 async function cotFetchOne(a){
@@ -934,9 +934,8 @@ async function cotRefresh(force){
   if(c)cotData=c;
   const res=await Promise.allSettled(COT_A.map(cotFetchOne)),A={};let ok=0;
   res.forEach((r,i)=>{const k=COT_A[i][0];if(r.status==='fulfilled'){A[k]=r.value;ok++}else if(c?.A?.[k])A[k]=c.A[k]});
-  if(ok){cotData={at:Date.now(),src:'live',v:COT_V,A};try{localStorage.setItem('pfbtc_cot',JSON.stringify(cotData))}catch(e){}}
+  if(ok){cotData={at:Date.now(),src:'live',v:COT_V,A};try{localStorage.setItem('pfbtc_cot',JSON.stringify(cotData))}catch(e){}try{cotAlerts()}catch(e){}}
   else if(!cotData)cotData={at:0,src:'snap',A:Object.fromEntries(Object.entries(COT_SNAP.A).map(([k,v])=>[k,{...v,D:COT_SNAP.D}]))};}
-function loadChart(){return window.Chart?Promise.resolve():(cotC.p??=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js';s.onload=ok;s.onerror=()=>{cotC.p=null;ko()};document.head.appendChild(s)}))}
 const cdec=s=>s.replace('.',',');
 function cfv(v,sign){const a=Math.abs(v),s=v<0?'−':(sign&&v>0?'+':'');let t;if(a>=1e6)t=cdec((a/1e6).toFixed(2))+' M';else if(a>=1e4)t=cdec((a/1e3).toFixed(1))+' k';else t=Math.round(a).toLocaleString('fr-FR');return s+t}
 function cpc(p){if(!isFinite(p))return '—';const a=Math.abs(p);return (p>0?'+':p<0?'−':'')+cdec(String(a>=10?Math.round(a):Math.round(a*10)/10))+' %'}
@@ -1000,77 +999,104 @@ async function cotRender(){
   b.innerHTML=`<div class="cothd"><div><div class="eb">${a[2]==='dis'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport publié le</div><div class="cdt">${cdate(last)}</div><div class="eb">${cper(last)} · positions au ${cdm2(last)}</div></div></div>${(()=>{const n=cotNext(last),late=Date.now()>n.at;return `<div class="cnext"><span class="nm">${late?'Rapport attendu':'Prochaine actualisation'}</span><b>${esc(n.at.toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}</b><span class="nm">positions au ${cdm2(n.d)}${late?' · publication en cours de récupération':''}</span></div>`})()}
   <div class="ckg">${tile('w','Position nette',cfv(N0,true),np,'Rapport préc. : '+cfv(N1,true)+' · variation '+cfv(N0-N1,true))}${tile('','Longs',cfv(d.L[i]),d.L[i-1]?dl/d.L[i-1]*100:0,cfv(dl,true)+' contrats')}${tile('','Shorts',cfv(d.S[i]),d.S[i-1]?dsv/d.S[i-1]*100:0,cfv(dsv,true)+' contrats',true)}</div>
   <p class="cread">${cotRead(d)}</p>
-  <div class="seg2 cper" id="cper">${COT_P.map(([v,l])=>`<button data-a="cotp" data-p="${v}" aria-pressed="${(CFG.cotP||'1y')===v}">${l}</button>`).join('')}</div><p class="nm chint">Molette ou pincement pour zoomer, glisser pour se déplacer. Zoom vertical : glisser sur l’axe des valeurs (ou Maj + molette, ou pincement vertical). Double-clic pour revenir.</p><div class="crng" id="crng"${(CFG.cotP||'1y')==='rng'?'':' hidden'}><label>Du <input type="date" id="cr0"></label><label>au <input type="date" id="cr1"></label></div>
-  <div class="card cch"><h3>Position nette</h3><p class="nm">Longs − shorts, en contrats · <span id="cspan"></span></p><div class="cbox"><canvas id="cc1"></canvas></div></div>
-  <div class="card cch"><h3>Longs et shorts</h3><div class="clg"><span><i style="background:#338ced"></i>Longs</span><span><i style="background:#f47230"></i>Shorts (pointillés)</span></div><div class="cbox"><canvas id="cc2"></canvas></div></div>
-  <div class="card cch"><h3>Percentiles sur 1 an</h3><p class="nm">0 = plus bas de l'année, 100 = plus haut. Zones grisées : extrêmes.</p>${gauge('Longs',d.PL[i],'#338ced')}${gauge('Shorts',d.PS[i],'#f47230')}<div class="csc"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><div class="cbox"><canvas id="cc0"></canvas></div></div>
+  <div class="seg2 cper" id="cper">${COT_P.map(([v,l])=>`<button data-a="cotp" data-p="${v}" aria-pressed="${(CFG.cotP||'1y')===v}">${l}</button>`).join('')}</div><div class="crng" id="crng"${(CFG.cotP||'1y')==='rng'?'':' hidden'}><label>Du <input type="date" id="cr0"></label><label>au <input type="date" id="cr1"></label></div>
+  <div class="card cch ctv"><div class="ctvh"><h3>Prix et positions</h3><span class="nm" id="cspan"></span></div><div class="ctvl" id="ctvl"></div><div id="ctv" class="ctvbox"></div><p class="nm chint">Comme sur TradingView : molette ou pincement pour zoomer, glisser pour se déplacer, glisser sur l’échelle de droite pour l’étirer (double-clic dessus pour la remettre en automatique). Double-clic sur le graphique pour revenir à la période choisie.</p></div>
+  <div class="card cch"><h3>Percentiles sur 1 an</h3><p class="nm">0 = plus bas de l'année, 100 = plus haut. Zones grisées : extrêmes.</p>${gauge('Longs',d.PL[i],'#338ced')}${gauge('Shorts',d.PS[i],'#f47230')}<div class="csc"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
+  <div class="card" id="cafter"><h3>Que s'est-il passé ensuite ?</h3><p class="nm">Chargement de l'historique de prix…</p></div>
+  ${cotAlertCard(k)}
   <div class="card"><h3>Analyse du positionnement</h3><p class="nm">Mon sentiment sur le positionnement des gérants, actif par actif : structure, dernier rapport, dernier mois et extrêmes sur un an.</p><div class="canl">${COT_A.map(([kk,nm])=>{const x=cotData.A[kk];if(!x||x.N.length<2)return '';const z=cotAnal(x);return `<button class="can${kk===k?' on':''}" data-a="cot" data-k="${kk}"><div class="canh"><b class="cn">${esc(nm)}</b><span class="cst ${z.v[0]}">${z.v[1]}</span></div><p>${z.t}</p></button>`}).join('')}</div></div>
   <p class="nm csrc">Source : CFTC, Commitments of Traders (${a[2]==='dis'?'Disaggregated, Managed Money':'Traders in Financial Futures, Asset Managers'}), futures seuls. ${live?`Données officielles, actualisées automatiquement (publication le mercredi pour les positions du lundi, et le vendredi pour celles du mercredi). Dernière vérification : ${new Date(cotData.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}.`:'CFTC injoignable : instantané embarqué affiché. Il sera remplacé dès la prochaine connexion.'} <button class="lnk" data-a="cotre">Actualiser</button></p>`;
-  try{await loadChart()}catch(e){for(const id of ['cc0','cc1','cc2'])if($(id))$(id).parentNode.innerHTML='<p class="nm">Graphiques indisponibles hors ligne.</p>';return}
-  if($('cota').value!==k)return;
-  cotDraw(d)}
-// graphiques COT sur la période choisie (1 mois à tout l'historique, ou plage de dates)
-let cotV={};
-function cotDraw(d,win){
-  const P=CFG.cotP||'1y',D=d.D,n=D.length,lastT=Date.parse(D[n-1]),i1i=n-1;
-  const r0=$('cr0'),r1=$('cr1');if(r0){r0.min=r1.min=D[0];r0.max=r1.max=D[n-1];if(!r0.value)r0.value=CFG.cotR?.[0]||D[Math.max(0,n-27)];if(!r1.value)r1.value=CFG.cotR?.[1]||D[n-1];r0.onchange=r1.onchange=()=>{CFG.cotR=[r0.value,r1.value];saveCfg();cotDraw(d)}}
-  let a=0,z=n-1;if(P==='rng'){const f=r0?.value||D[0],t=r1?.value||D[n-1];const lo=f<=t?f:t,hi=f<=t?t:f;while(a<n-1&&D[a]<lo)a++;while(z>a&&D[z]>hi)z--}
-  else if(P!=='all'){const days={'1m':31,'3m':92,'6m':183,'1y':366,'3y':1096}[P]||366;while(a<n-1&&Date.parse(D[a])<lastT-days*864e5)a++}
-  if(z-a<1)a=Math.max(0,z-1);
-  if(win){a=win.a;z=win.z}
-  const sl=x=>x.slice(a,z+1),DD=sl(D),long=Date.parse(DD.at(-1))-Date.parse(DD[0])>400*864e5;
-  const fd=x=>new Date(x+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
-  if($('cspan'))$('cspan').textContent=`${DD.length} rapports, du ${fd(DD[0])} au ${fd(DD.at(-1))}`;
-  const tick='#8a919c',grid='#1b2027',axis='#2c333d',B='#338ced',O='#f47230',R='#ea3943',surf='#111418',labels=DD.map(x=>long?x.slice(5,7)+'/'+x.slice(2,4):cdm(x)),last_=DD.length-1;
-  cotV={d,a,z,n,DD,last_,end:z===i1i,yr:win?cotV.yr||{}:{}};
-  const ten=DD.length>60?0:.3;
-  // zoom ou déplacement : on met à jour les graphiques existants sans les recréer
-  if(win&&cotCharts.cc1?.$d===d){for(const [id,ser] of [['cc1',[d.N]],['cc2',[d.L,d.S]],['cc0',[d.PL,d.PS]]]){const ch=cotCharts[id];ch.data.labels=labels;ser.forEach((x,j)=>{ch.data.datasets[j].data=sl(x);ch.data.datasets[j].tension=ten});cotYApply(ch,id);ch.update('none')}return}
-  Chart.defaults.font.size=11;Chart.defaults.color=tick;Chart.defaults.font.family='Inter,system-ui,sans-serif';
-  const ds=(label,data,col,dash)=>({label,data,borderColor:col,borderWidth:2,borderDash:dash||[],tension:ten,pointRadius:c=>c.dataIndex===cotV.last_&&cotV.end?4:0,pointBackgroundColor:col,pointBorderColor:surf,pointBorderWidth:2,pointHoverRadius:5});
-  const ax=v=>{const a=Math.abs(v),s=v<0?'−':'';if(!v)return '0';if(a>=1e6)return s+cdec((a/1e6).toFixed(2))+' M';if(a>=1e4)return s+Math.round(a/1e3)+' k';if(a>=1e3)return s+cdec((a/1e3).toFixed(1))+' k';return s+Math.round(a)};
-  const scl=(min,max,f)=>({x:{grid:{display:false},border:{color:axis},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:6}},y:{min,max,grace:min==null?'10%':0,grid:{color:grid},border:{display:false},ticks:{callback:f,maxTicksLimit:5}}});
-  const tip=(fn,dc)=>({backgroundColor:'#171b21',titleColor:'#eceef1',bodyColor:'#eceef1',borderColor:axis,borderWidth:1,padding:8,boxWidth:8,boxHeight:8,displayColors:dc,callbacks:{label:fn,title:it=>it.length?'Positions au '+fd(cotV.DD[it[0].dataIndex]):''}});
-  const base={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false}};
-  const zero={id:'zero',afterDatasetsDraw(ch){const y=ch.scales.y.getPixelForValue(0),c=ch.ctx,ar=ch.chartArea;if(y<ar.top||y>ar.bottom)return;c.save();c.strokeStyle='rgba(236,238,241,.6)';c.lineWidth=1;c.beginPath();c.moveTo(ar.left,y);c.lineTo(ar.right,y);c.stroke();c.restore()}};
-  const bands={id:'bands',beforeDatasetsDraw(ch){const ar=ch.chartArea,y=ch.scales.y,c=ch.ctx;c.save();c.fillStyle='rgba(255,255,255,.05)';c.fillRect(ar.left,y.getPixelForValue(10),ar.right-ar.left,y.getPixelForValue(0)-y.getPixelForValue(10));c.fillRect(ar.left,y.getPixelForValue(100),ar.right-ar.left,y.getPixelForValue(90)-y.getPixelForValue(100));c.restore()}};
-  const yax={id:'yax',afterLayout(ch){const o=ch.canvas.parentNode.querySelector('.cyax');if(o){o.style.width=Math.max(28,ch.chartArea.left)+'px';o.style.height=ch.chartArea.bottom+'px'}}};
-  const mk=(id,cfg)=>{cotCharts[id]?.destroy();cfg.plugins=[...(cfg.plugins||[]),yax];const y=cfg.options.scales.y;y.$min=y.min;y.$max=y.max;y.$grace=y.grace;y.$bz=!!y.beginAtZero;const ch=cotCharts[id]=new Chart($(id),cfg);ch.$d=d;cotGest(ch.canvas,id)};
-  const net={...ds('Net',sl(d.N),B),fill:{target:'origin',above:'rgba(51,140,237,.16)',below:'rgba(234,57,67,.2)'},segment:{borderColor:c=>c.p1.parsed.y<0?R:B},pointBackgroundColor:c=>c.parsed.y<0?R:B};
-  mk('cc1',{type:'line',plugins:[zero],data:{labels,datasets:[net]},options:{...base,plugins:{legend:{display:false},tooltip:tip(c=>'Net : '+cfv(c.parsed.y,true),false)},scales:(o=>(o.y.beginAtZero=true,o))(scl(null,null,ax))}});
-  mk('cc2',{type:'line',data:{labels,datasets:[ds('Longs',sl(d.L),B),ds('Shorts',sl(d.S),O,[3,3])]},options:{...base,plugins:{legend:{display:false},tooltip:tip(c=>c.dataset.label+' : '+cfv(c.parsed.y),true)},scales:scl(0,null,ax)}});
-  mk('cc0',{type:'line',plugins:[bands],data:{labels,datasets:[ds('Longs',sl(d.PL),B),ds('Shorts',sl(d.PS),O,[3,3])]},options:{...base,plugins:{legend:{display:false},tooltip:tip(c=>c.dataset.label+' : '+c.parsed.y+' %',true)},scales:scl(0,100,v=>v+' %')}})}
-// échelle verticale : automatique, ou réglée à la main (glisser sur l'axe, Maj + molette, pincement vertical)
-function cotYApply(ch,id){const y=ch.options.scales.y,r=cotV.yr?.[id];if(r){y.min=r.min;y.max=r.max;y.grace=0;y.beginAtZero=false}else{y.min=y.$min;y.max=y.$max;y.grace=y.$grace;y.beginAtZero=y.$bz}}
-function cotYZoom(id,r0,f,c){const ch=cotCharts[id];if(!ch)return;const mid=c??(r0.min+r0.max)/2;cotV.yr[id]={min:mid-(mid-r0.min)*f,max:mid+(r0.max-mid)*f};cotYApply(ch,id);ch.update('none')}
-function cotYReset(id){if(!cotV.yr)return;delete cotV.yr[id];const ch=cotCharts[id];if(ch){cotYApply(ch,id);ch.update('none')}}
-// zoom façon TradingView sur les graphiques COT : molette ou pincement pour zoomer, glisser pour se déplacer, double-clic pour revenir à la période
-function cotZoom(a,z){const {d,n}=cotV,MIN=4;let sp=Math.max(MIN,Math.min(n-1,z-a));a=Math.max(0,Math.min(n-1-sp,a));cotV.pend={a,z:a+sp};
-  if(!cotV.raf)cotV.raf=requestAnimationFrame(()=>{cotV.raf=0;const w=cotV.pend;if(w&&(w.a!==cotV.a||w.z!==cotV.z))cotDraw(d,w)})}
-function cotGest(cv,id){if(cv.$g)return;cv.$g=1;const P=new Map();let st=null;
-  const yr=()=>{const y=cotCharts[id].scales.y;return {min:y.min,max:y.max}};
-  // poignée sur l'axe vertical : glisser vers le haut pour zoomer, vers le bas pour dézoomer, double-clic pour revenir en automatique
-  const ax=document.createElement('div');ax.className='cyax';ax.title='Glisser pour zoomer verticalement';cv.parentNode.appendChild(ax);let ay=null;
-  ax.addEventListener('pointerdown',e=>{if(!cotV.d)return;ay={y:e.clientY,r:yr()};ax.setPointerCapture(e.pointerId);e.preventDefault()});
-  ax.addEventListener('pointermove',e=>{if(!ay)return;cotYZoom(id,ay.r,Math.exp((e.clientY-ay.y)/120))});
-  const axu=()=>{ay=null};ax.addEventListener('pointerup',axu);ax.addEventListener('pointercancel',axu);
-  ax.addEventListener('dblclick',e=>{e.stopPropagation();cotYReset(id)});
-  const frac=x=>{const ar=cotCharts[id].chartArea,r=cv.getBoundingClientRect();return Math.max(0,Math.min(1,(x-r.left-ar.left)/(ar.right-ar.left)))},wd=()=>{const ar=cotCharts[id].chartArea;return ar.right-ar.left};
-  cv.addEventListener('wheel',e=>{if(!cotV.d)return;e.preventDefault();
-    if(e.shiftKey||e.ctrlKey){const ch=cotCharts[id],r=cv.getBoundingClientRect(),v=ch.scales.y.getValueForPixel(e.clientY-r.top);cotYZoom(id,yr(),(e.deltaY||e.deltaX)>0?1.15:1/1.15,v);return}
-    const {a,z}=cotV.pend&&cotV.raf?cotV.pend:cotV,sp=z-a,f=frac(e.clientX),k=e.deltaY>0?1.15:1/1.15;let ns=Math.round(sp*k);if(ns===sp)ns+=e.deltaY>0?1:-1;const na=Math.round(a+(sp-ns)*f);cotZoom(na,na+ns)},{passive:false});
-  const start=()=>{const p=[...P.values()];st={a:cotV.a,z:cotV.z,x:p[0].x,dist:p[1]?Math.abs(p[1].x-p[0].x):0,mid:p[1]?(p[0].x+p[1].x)/2:p[0].x,dy:p[1]?Math.abs(p[1].y-p[0].y):0,r:yr(),mode:''}};
-  cv.addEventListener('pointerdown',e=>{if(!cotV.d)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId);start()});
-  cv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!st)return;const q=P.get(e.pointerId);q.x=e.clientX;q.y=e.clientY;const p=[...P.values()],sp=st.z-st.a;
-    if(p.length>=2){const dist=Math.abs(p[1].x-p[0].x),dy=Math.abs(p[1].y-p[0].y);
-      // pincement : vertical si les doigts sont plutôt l'un au-dessus de l'autre
-      if(!st.mode)st.mode=st.dy>st.dist?'y':'x';
-      if(st.mode==='y'){if(st.dy<10||dy<10)return;cotYZoom(id,st.r,st.dy/dy);return}
-      if(st.dist<10||dist<10)return;const ns=Math.round(sp*st.dist/dist),f=frac(st.mid),na=Math.round(st.a+(sp-ns)*f);cotZoom(na,na+ns)}
-    else{const sh=Math.round(-(p[0].x-st.x)/(wd()/Math.max(1,sp)));if(sh)cotZoom(st.a+sh,st.z+sh)}});
-  const up=e=>{P.delete(e.pointerId);if(P.size)start();else st=null};
-  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('dblclick',()=>{if(cotV.d){cotV.yr={};cotDraw(cotV.d)}})}
+  const [px]=await Promise.all([cotPrice(k),loadLwc().catch(()=>null)]);
+  if($('cota').value!==k||!$('ctv'))return;
+  $('cafter').innerHTML=cotAfter(d,px);
+  if(!window.LightweightCharts){$('ctv').innerHTML='<p class="nm">Graphique indisponible hors ligne.</p>';return}
+  cotTV(d,px)}
+// ---------- graphique COT façon TradingView (bibliothèque open source Lightweight Charts de TradingView) ----------
+const LWC_URL='https://cdn.jsdelivr.net/npm/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js';
+function loadLwc(){return window.LightweightCharts?Promise.resolve():(cotC.l??=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=LWC_URL;s.onload=ok;s.onerror=()=>{cotC.l=null;ko()};document.head.appendChild(s)}))}
+// historique de prix quotidien (data/cotpx/<actif>.json, mis à jour chaque nuit par l'action « Prix pour le rapport COT »)
+const cotPx={};
+async function cotPrice(k){const m=cotPx[k];if(m&&Date.now()-m.t<36e5)return m.v;
+  try{const r=await fetch('./data/cotpx/'+k+'.json?t='+Math.floor(Date.now()/36e5),{cache:'no-store'});if(r.ok){const j=await r.json();const v={d:j.j.map(x=>new Date(x*864e5).toISOString().slice(0,10)),o:j.o,h:j.h,l:j.l,c:j.c,src:j.src,maj:j.maj};cotPx[k]={t:Date.now(),v};return v}}catch(e){}
+  return m?.v||null}
+// premier index du tableau trié `a` dont la valeur est >= x
+function bsGe(a,x){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<x)lo=m+1;else hi=m}return lo}
+const fdl=x=>new Date(x+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const fpx=v=>v==null?'—':v.toLocaleString('fr-FR',{maximumFractionDigits:v>=1000?0:v>=10?2:4});
+let cotTVc=null,cotTVs={};
+function cotRange(){const ch=cotTVc,d=cotTVs.d;if(!ch||!d)return;const D=d.D,n=D.length,P=CFG.cotP||'1y',r0=$('cr0'),r1=$('cr1');
+  let f=D[0],t=D[n-1];
+  if(P==='rng'){const a=r0?.value||D[0],b=r1?.value||D[n-1];[f,t]=a<=b?[a,b]:[b,a]}
+  else if(P!=='all'){const days={'1m':31,'3m':92,'6m':183,'1y':366,'3y':1096}[P]||366;f=new Date(Date.parse(D[n-1])-days*864e5).toISOString().slice(0,10)}
+  if(f<D[0])f=D[0];
+  try{ch.timeScale().setVisibleRange({from:f,to:t>=D[n-1]?new Date(Date.now()).toISOString().slice(0,10):t})}catch(e){ch.timeScale().fitContent()}}
+function cotTV(d,px){const L=LightweightCharts,el=$('ctv');cotTVc?.remove();cotTVc=null;el.innerHTML='';
+  const ax=v=>{const a=Math.abs(v),s=v<0?'−':'';if(a>=1e6)return s+cdec((a/1e6).toFixed(2))+' M';if(a>=1e4)return s+cdec((a/1e3).toFixed(1))+' k';return s+Math.round(a).toLocaleString('fr-FR')};
+  const B='#338ced',O='#f47230',G='#16c784',Rd='#ea3943',hasPx=!!px?.d?.length;
+  el.style.height=(hasPx?620:440)+'px';
+  const ch=L.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:'#8a919c',fontFamily:'Inter,system-ui,sans-serif',fontSize:11,panes:{separatorColor:'#1f242b',separatorHoverColor:'#2c333d',enableResize:true}},
+    grid:{vertLines:{color:'#141920'},horzLines:{color:'#141920'}},rightPriceScale:{borderColor:'#2c333d'},timeScale:{borderColor:'#2c333d',rightOffset:4,minBarSpacing:.02},
+    crosshair:{mode:0,vertLine:{color:'#5d6571',labelBackgroundColor:'#2c333d'},horzLine:{color:'#5d6571',labelBackgroundColor:'#2c333d'}},localization:{locale:'fr-FR',dateFormat:'dd MMM yyyy'}});
+  cotTVc=ch;let p=0;const S={};
+  if(hasPx){const last=px.c.at(-1),prec=last>=1000?0:last>=10?2:4;
+    S.px=ch.addSeries(L.CandlestickSeries,{upColor:G,downColor:Rd,borderVisible:false,wickUpColor:G,wickDownColor:Rd,priceFormat:{type:'custom',formatter:fpx,minMove:1/10**prec},title:''},p);
+    S.px.setData(px.d.map((t,i)=>({time:t,open:px.o[i],high:px.h[i],low:px.l[i],close:px.c[i]})));p++}
+  const cf={priceFormat:{type:'custom',formatter:ax,minMove:1}},sd=(arr)=>d.D.map((t,i)=>({time:t,value:arr[i]}));
+  S.net=ch.addSeries(L.BaselineSeries,{...cf,baseValue:{type:'price',price:0},topLineColor:B,topFillColor1:'rgba(51,140,237,.30)',topFillColor2:'rgba(51,140,237,.04)',bottomLineColor:Rd,bottomFillColor1:'rgba(234,57,67,.04)',bottomFillColor2:'rgba(234,57,67,.30)',lineWidth:2,title:'Net'},p);S.net.setData(sd(d.N));
+  S.net.createPriceLine({price:0,color:'rgba(236,238,241,.35)',lineWidth:1,lineStyle:0,axisLabelVisible:false});p++;
+  S.L=ch.addSeries(L.LineSeries,{...cf,color:B,lineWidth:2,title:'Longs'},p);S.L.setData(sd(d.L));
+  S.S=ch.addSeries(L.LineSeries,{...cf,color:O,lineWidth:2,lineStyle:2,title:'Shorts'},p);S.S.setData(sd(d.S));p++;
+  const pf={priceFormat:{type:'custom',formatter:v=>Math.round(v)+' %',minMove:1},autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:100}})};
+  S.PL=ch.addSeries(L.LineSeries,{...pf,color:B,lineWidth:2,title:'% longs'},p);S.PL.setData(sd(d.PL));
+  S.PS=ch.addSeries(L.LineSeries,{...pf,color:O,lineWidth:2,lineStyle:2,title:'% shorts'},p);S.PS.setData(sd(d.PS));
+  for(const v of [10,90])S.PL.createPriceLine({price:v,color:'rgba(236,238,241,.25)',lineWidth:1,lineStyle:1,axisLabelVisible:false});
+  const pn=ch.panes(),st=hasPx?[3.2,1.4,1.4,1]:[1.6,1.6,1];pn.forEach((x,i)=>x.setStretchFactor?.(st[i]||1));
+  cotTVs={d,px,S};
+  // légende (valeurs sous le réticule, ou dernières valeurs)
+  const leg=t=>{const D=d.D;let j=t?bsGe(D,t):D.length-1;if(j>=D.length||D[j]>t)j--;if(j<0)j=0;const day=t||D.at(-1);
+    let h=`<b>${esc(fdl(day))}</b>`;
+    if(hasPx){let q=bsGe(px.d,day);if(q>=px.d.length||px.d[q]>day)q--;if(q>=0){const up=px.c[q]>=px.o[q];h+=` <span class="nm">${esc(px.src||'')}</span> O <b>${fpx(px.o[q])}</b> H <b>${fpx(px.h[q])}</b> B <b>${fpx(px.l[q])}</b> C <b class="${up?'up':'down'}">${fpx(px.c[q])}</b>`}}
+    h+=`<br><span class="nm">COT au ${esc(fdl(D[j]))}</span> Net <b class="${d.N[j]>=0?'':'down'}" style="color:${d.N[j]>=0?B:Rd}">${cfv(d.N[j],true)}</b> Longs <b style="color:${B}">${cfv(d.L[j])}</b> Shorts <b style="color:${O}">${cfv(d.S[j])}</b> <span class="nm">percentiles</span> ${d.PL[j]} % / ${d.PS[j]} %`;
+    $('ctvl').innerHTML=h};
+  leg(null);ch.subscribeCrosshairMove(e=>leg(e.time&&typeof e.time==='string'?e.time:e.time?new Date((typeof e.time==='number'?e.time*1e3:Date.UTC(e.time.year,e.time.month-1,e.time.day))).toISOString().slice(0,10):null));
+  ch.timeScale().subscribeVisibleTimeRangeChange(r=>{if(!r||!$('cspan'))return;const ts=x=>typeof x==='string'?x:typeof x==='number'?new Date(x*1e3).toISOString().slice(0,10):`${x.year}-${String(x.month).padStart(2,'0')}-${String(x.day).padStart(2,'0')}`;$('cspan').textContent=`du ${fdl(ts(r.from))} au ${fdl(ts(r.to))}`});
+  el.addEventListener('dblclick',e=>{const w=ch.priceScale('right').width(),r=el.getBoundingClientRect();if(e.clientX>r.right-w)return;cotRange()});
+  const r0=$('cr0'),r1=$('cr1'),D=d.D;if(r0){r0.min=r1.min=D[0];r0.max=r1.max=D.at(-1);r0.value=CFG.cotR?.[0]||D[Math.max(0,D.length-27)];r1.value=CFG.cotR?.[1]||D.at(-1);r0.onchange=r1.onchange=()=>{CFG.cotR=[r0.value,r1.value];saveCfg();cotRange()}}
+  cotRange()}
+// ---------- « Que s'est-il passé ensuite ? » : prix 1 et 3 mois après des positionnements semblables ----------
+// Le prix de départ est la clôture du jour de SORTIE du rapport (les positions ne sont connues du public qu'à ce moment-là).
+function cotAfter(d,px){
+  const D=d.D,n=D.length,i=n-1;if(!px?.d?.length)return `<h3>Que s'est-il passé ensuite ?</h3><p class="nm">Historique de prix indisponible pour cet actif pour le moment.</p>`;
+  const PN=D.map((_,j)=>pctl(d.N,j,D)),pn=PN[i],y1=Date.parse(D[0])+365*864e5;
+  const band=pn<=10?[0,10]:pn>=90?[90,100]:[Math.max(0,pn-10),Math.min(100,pn+10)];
+  const ret=(j,h)=>{const s=cPub(D[j]),a=bsGe(px.d,s);if(a>=px.d.length)return null;const e=new Date(Date.parse(px.d[a])+h*864e5).toISOString().slice(0,10),b=bsGe(px.d,e);if(b>=px.d.length)return null;return px.c[b]/px.c[a]-1};
+  const cases=[],all=[];let lastT=-1e15;
+  for(let j=0;j<i;j++){if(Date.parse(D[j])<y1)continue;const r1=ret(j,30),r3=ret(j,91);if(r1!=null)all.push([r1,r3]);
+    if(r1!=null&&PN[j]>=band[0]&&PN[j]<=band[1]&&Date.parse(D[j])-lastT>=28*864e5){lastT=Date.parse(D[j]);cases.push({j,r1,r3})}}
+  const med=a=>{const v=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!v.length)return null;const m=v.length>>1;return v.length%2?v[m]:(v[m-1]+v[m])/2};
+  const up=a=>{const v=a.filter(x=>x!=null);return v.length?Math.round(v.filter(x=>x>0).length/v.length*100):null};
+  const cnt=a=>a.filter(x=>x!=null).length,pc=v=>v==null?'—':cpc(v*100),cl=v=>v==null?'':v>0?'up':v<0?'down':'';
+  const lab=pn<=10?'extrême bas':pn>=90?'extrême haut':pn<=25?'bas':pn>=75?'élevé':'dans la moyenne';
+  const row=(t,k)=>{const a=cases.map(c=>c[k]),b=all.map(x=>x[k==='r1'?0:1]),m=med(a),mb=med(b);return `<tr><td>${t}</td><td class="${cl(m)}"><b>${pc(m)}</b></td><td>${up(a)??'—'} %</td><td>${cnt(a)}</td><td class="nm">${pc(mb)} · ${up(b)??'—'} %</td></tr>`};
+  const n1=cnt(cases.map(c=>c.r1)),since=D.find(x=>Date.parse(x)>=y1)?.slice(0,4)||D[0].slice(0,4);
+  const ex=cases.slice(-6).reverse().map(c=>`<span class="cafx"><b>${esc(new Date(D[c.j]+'T12:00:00Z').toLocaleDateString('fr-FR',{month:'short',year:'numeric'}))}</b> <span class="${cl(c.r1)}">${pc(c.r1)}</span> / <span class="${cl(c.r3)}">${pc(c.r3)}</span></span>`).join('');
+  return `<h3>Que s'est-il passé ensuite ?</h3><p class="nm">Aujourd'hui, la position nette des gérants est au <b>${pn}<sup>e</sup> percentile</b> sur 1 an (${lab}). Depuis ${since}, je trouve <b>${cases.length} période${cases.length>1?'s':''} semblable${cases.length>1?'s':''}</b> (percentile entre ${band[0]} et ${band[1]}, espacées d'au moins 4 semaines). Variation du prix depuis la clôture du jour de sortie du rapport :</p>
+  <table class="caft"><thead><tr><th></th><th>Médiane</th><th>Hausse</th><th>Cas</th><th>Toutes périodes</th></tr></thead><tbody>${row('1 mois après','r1')}${row('3 mois après','r3')}</tbody></table>
+  ${ex?`<div class="cafl"><span class="nm">Derniers cas (1 mois / 3 mois) :</span>${ex}</div>`:''}
+  <p class="nm cafw">${n1<8?'<b>Peu de cas : à lire avec beaucoup de prudence.</b> ':''}Les résultats passés ne garantissent rien. « Toutes périodes » donne la même mesure sur tous les rapports, pour comparer.</p>`}
+// ---------- alertes COT : niveau extrême ou changement de camp ----------
+function cotEvents(x,i){const ev=[];if(i<1)return ev;const s0=Math.sign(x.N[i-1]),s1=Math.sign(x.N[i]);
+  if(s0&&s1&&s0!==s1)ev.push(s1>0?'les gérants repassent acheteurs nets':'les gérants passent vendeurs nets');
+  const ex=(p,q,nm)=>{if(p>=90&&q<90)ev.push(nm+' au plus haut sur un an');else if(p<=10&&q>10)ev.push(nm+' au plus bas sur un an')};
+  ex(x.PL[i],x.PL[i-1],'longs');ex(x.PS[i],x.PS[i-1],'shorts');ex(pctl(x.N,i,x.D),pctl(x.N,i-1,x.D),'position nette');return ev}
+function cotAlerts(){if(!cotData||cotData.src!=='live')return;const first=!CFG.cotAlS,seen=CFG.cotAlS||{},msgs=[];
+  for(const [k,nm] of COT_A){const x=cotData.A[k];if(!x||x.N.length<3)continue;const i=x.N.length-1,l=x.D[i],was=seen[k];if(was===l)continue;seen[k]=l;if(first||!was||l<was)continue;
+    const ev=cotEvents(x,i);if(ev.length)msgs.push({k,nm,d:l,t:ev.join(', ')})}
+  CFG.cotAlS=seen;if(msgs.length){CFG.cotAlLog=[...msgs.map(m=>({...m,at:Date.now()})),...(CFG.cotAlLog||[])].slice(0,20);if(CFG.cotAlOn!==false)notify('Alerte COT',msgs.map(m=>m.nm+' : '+m.t).join(' · '))}
+  saveCfg()}
+function cotAlertCard(k){const on=CFG.cotAlOn!==false;
+  const cur=COT_A.map(([kk,nm])=>{const x=cotData?.A?.[kk];if(!x||x.N.length<3)return '';const ev=cotEvents(x,x.N.length-1);return ev.length?`<li><button class="lnk" data-a="cot" data-k="${kk}">${esc(nm)}</button> : ${esc(ev.join(', '))}</li>`:''}).join('');
+  return `<div class="card"><div class="calh"><h3>Alertes COT</h3><button class="btn" data-a="cotal" aria-pressed="${on}">${on?'Activées':'Désactivées'}</button></div><p class="nm">Une notification à chaque nouveau rapport quand un actif atteint un extrême sur un an (longs, shorts ou position nette) ou quand les gérants changent de camp.</p>${cur?`<p class="nm"><b>Signaux du dernier rapport :</b></p><ul class="call">${cur}</ul>`:'<p class="nm">Aucun signal au dernier rapport.</p>'}</div>`}
 // ---------- menu d'actions (⋯) ----------
 const MORE={};
 function more(k,title,items){MORE[k]={title,items};return `<button class="mbtn" data-a="more" data-m="${k}" aria-label="Plus d’actions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`}
@@ -1298,7 +1324,8 @@ document.addEventListener('click',e=>{
   else if(a==='gobil'){CFG.bil=CFG.bilNew||'w';CFG.bilNew='';saveCfg();show('ana')}
   else if(a==='bil'){CFG.bil=b.dataset.k;saveCfg();drawBil()}
   else if(a==='det')openDetail(s);
-  else if(a==='cotp'){CFG.cotP=b.dataset.p;saveCfg();for(const x of $('cper').children)x.setAttribute('aria-pressed',x===b);$('crng').hidden=CFG.cotP!=='rng';const d=cotData?.A?.[$('cota').value];if(d&&window.Chart)cotDraw(d)}
+  else if(a==='cotp'){CFG.cotP=b.dataset.p;saveCfg();for(const x of $('cper').children)x.setAttribute('aria-pressed',x===b);$('crng').hidden=CFG.cotP!=='rng';cotRange()}
+  else if(a==='cotal'){CFG.cotAlOn=CFG.cotAlOn===false;saveCfg();if(CFG.cotAlOn&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission();b.setAttribute('aria-pressed',CFG.cotAlOn);b.textContent=CFG.cotAlOn?'Activées':'Désactivées'}
   else if(a==='cot'){$('cota').value=b.dataset.k;CFG.cot=b.dataset.k;saveCfg();cotRender();scrollTo({top:0,behavior:'smooth'})}
   else if(a==='cotre'){b.textContent='Actualisation…';cotRefresh(true).then(cotRender)}
   else if(a==='tf'){CFG.tf=b.dataset.t;saveCfg();drawLine()}
