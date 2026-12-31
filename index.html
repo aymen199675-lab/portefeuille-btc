@@ -305,7 +305,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.28.2</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.28.3</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -1011,8 +1011,8 @@ async function cotRender(){
   <p class="cread">${cotRead(d)}</p>
   <div class="seg2 cper" id="cper">${COT_P.map(([v,l])=>`<button data-a="cotp" data-p="${v}" aria-pressed="${(CFG.cotP||'1y')===v}">${l}</button>`).join('')}</div><div class="crng" id="crng"${(CFG.cotP||'1y')==='rng'?'':' hidden'}><label>Du <input type="date" id="cr0"></label><label>au <input type="date" id="cr1"></label></div>
   <div class="card cch ctv"><div class="ctvh"><h3>Prix et positions</h3><span class="nm" id="cspan"></span></div><div class="ctvl" id="ctvl"></div><div id="ctv" class="ctvbox"></div><p class="nm chint">Comme sur TradingView : molette ou pincement pour zoomer, glisser pour se déplacer, glisser sur l’échelle de droite pour l’étirer (double-clic dessus pour la remettre en automatique). Double-clic sur le graphique pour revenir à la période choisie.</p></div>
-  <div class="card cch"><h3>Percentiles sur 1 an</h3><p class="nm">0 = plus bas de l'année, 100 = plus haut. Zones grisées : extrêmes.</p>${gauge('Longs',d.PL[i],'#338ced')}${gauge('Shorts',d.PS[i],'#f47230')}<div class="csc"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
   <div class="card" id="cafter"><h3>Que s'est-il passé ensuite ?</h3><p class="nm">Chargement de l'historique de prix…</p></div>
+  <div class="card cch"><h3>Percentiles sur 1 an</h3><p class="nm">0 = plus bas de l'année, 100 = plus haut. Zones grisées : extrêmes.</p>${gauge('Longs',d.PL[i],'#338ced')}${gauge('Shorts',d.PS[i],'#f47230')}<div class="csc"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
   ${cotAlertCard(k)}
   <div class="card"><h3>Analyse du positionnement</h3><p class="nm">Mon sentiment sur le positionnement des gérants, actif par actif : structure, dernier rapport, dernier mois et extrêmes sur un an.</p><div class="canl">${COT_CAT.map(([c,cn])=>{const h=COT_A.filter(x=>x[4]===c).map(([kk,nm])=>{const x=cotData.A[kk];if(!x||x.N.length<2)return '';const z=cotAnal(x);return `<button class="can${kk===k?' on':''}" data-a="cot" data-k="${kk}"><div class="canh"><b class="cn">${esc(nm)}</b><span class="cst ${z.v[0]}">${z.v[1]}</span></div><p>${z.t}</p></button>`}).join('');return h?`<div class="cancat">${esc(cn)}</div>${h}`:''}).join('')}</div></div>
   <p class="nm csrc">Source : CFTC, Commitments of Traders (${a[2]==='dis'?'Disaggregated, Managed Money':'Traders in Financial Futures, Asset Managers'}), futures seuls. ${live?`Données officielles, actualisées automatiquement (publication le mercredi pour les positions du lundi, et le vendredi pour celles du mercredi). Dernière vérification : ${new Date(cotData.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}.`:'CFTC injoignable : instantané embarqué affiché. Il sera remplacé dès la prochaine connexion.'} <button class="lnk" data-a="cotre">Actualiser</button></p>`;
@@ -1054,7 +1054,7 @@ function cotRange(){const ch=cotTVc,d=cotTVs.d;if(!ch||!d)return;const D=d.D,n=D
 function cotTV(d,px){const L=LightweightCharts,el=$('ctv');cotTVc?.remove();cotTVc=null;el.innerHTML='';
   const ax=v=>{const a=Math.abs(v),s=v<0?'−':'';if(a>=1e6)return s+cdec((a/1e6).toFixed(2))+' M';if(a>=1e4)return s+cdec((a/1e3).toFixed(1))+' k';return s+Math.round(a).toLocaleString('fr-FR')};
   const B='#338ced',O='#f47230',G='#16c784',Rd='#ea3943',hasPx=!!px?.d?.length;
-  el.style.height=(hasPx?620:440)+'px';
+  el.style.height=(hasPx?600:440)+'px';
   const ch=L.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:'#8a919c',fontFamily:'Inter,system-ui,sans-serif',fontSize:11,panes:{separatorColor:'#1f242b',separatorHoverColor:'#2c333d',enableResize:true}},
     grid:{vertLines:{color:'#141920'},horzLines:{color:'#141920'}},rightPriceScale:{borderColor:'#2c333d'},timeScale:{borderColor:'#2c333d',rightOffset:4,minBarSpacing:.02},
     crosshair:{mode:0,vertLine:{color:'#5d6571',labelBackgroundColor:'#2c333d'},horzLine:{color:'#5d6571',labelBackgroundColor:'#2c333d'}},localization:{locale:'fr-FR',dateFormat:'dd MMM yyyy'}});
@@ -1072,7 +1072,7 @@ function cotTV(d,px){const L=LightweightCharts,el=$('ctv');cotTVc?.remove();cotT
   S.PL=ch.addSeries(L.LineSeries,{...pf,color:B,lineWidth:2,title:'% longs'},p);S.PL.setData(sd(d.PL));
   S.PS=ch.addSeries(L.LineSeries,{...pf,color:O,lineWidth:2,lineStyle:2,title:'% shorts'},p);S.PS.setData(sd(d.PS));
   for(const v of [10,90])S.PL.createPriceLine({price:v,color:'rgba(236,238,241,.25)',lineWidth:1,lineStyle:1,axisLabelVisible:false});
-  const pn=ch.panes(),st=hasPx?[3.2,1.4,1.4,1]:[1.6,1.6,1];pn.forEach((x,i)=>x.setStretchFactor?.(st[i]||1));
+  const pn=ch.panes(),st=hasPx?[1.5,1.2,1.2,.8]:[1.4,1.4,1];pn.forEach((x,i)=>x.setStretchFactor?.(st[i]||1));
   cotTVs={d,px,S};
   // légende (valeurs sous le réticule, ou dernières valeurs)
   const leg=t=>{const D=d.D;let j=t?bsGe(D,t):D.length-1;if(j>=D.length||D[j]>t)j--;if(j<0)j=0;const day=t||D.at(-1);
