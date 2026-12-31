@@ -192,7 +192,7 @@ tr[data-a]{cursor:pointer}
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 .cnext{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;background:var(--card2);border-radius:10px;padding:9px 12px;margin:-4px 0 12px;font-size:13px}.cnext b{color:var(--or);font-weight:600}
-.cch canvas{touch-action:pan-y;cursor:grab}.cch canvas:active{cursor:grabbing}.chint{font-size:12px;margin:-6px 0 10px}
+.cch canvas{touch-action:pan-y;cursor:grab}.cyax{position:absolute;left:0;top:0;width:40px;height:100%;cursor:ns-resize;touch-action:none;z-index:1}.cch canvas:active{cursor:grabbing}.chint{font-size:12px;margin:-6px 0 10px}
 .crng{display:flex;gap:10px;margin:-4px 0 10px;flex-wrap:wrap}.crng label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.crng input{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 8px;font:inherit}
 .cothd{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.eb{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.cnm{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:600;line-height:1.15}.cdt{font-weight:600;font-size:15px}
 .cread{font-size:14px;color:var(--ink);background:var(--card2);border-left:3px solid var(--or);border-radius:8px;padding:10px 12px;margin:12px 0}
@@ -304,7 +304,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     </div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.26.1</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.26.2</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
     <div class="set"><h2>Verrouillage par empreinte</h2><p class="nm" id="lockst"></p><div class="fbtn"><button class="btn pri" id="lockon">Activer</button></div></div>
@@ -1000,7 +1000,7 @@ async function cotRender(){
   b.innerHTML=`<div class="cothd"><div><div class="eb">${a[2]==='dis'?'COT · Managed Money':'COT · Asset Managers'}</div><div class="cnm">${esc(a[1])}</div></div><div style="text-align:right"><div class="eb">Rapport publié le</div><div class="cdt">${cdate(last)}</div><div class="eb">${cper(last)} · positions au ${cdm2(last)}</div></div></div>${(()=>{const n=cotNext(last),late=Date.now()>n.at;return `<div class="cnext"><span class="nm">${late?'Rapport attendu':'Prochaine actualisation'}</span><b>${esc(n.at.toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}</b><span class="nm">positions au ${cdm2(n.d)}${late?' · publication en cours de récupération':''}</span></div>`})()}
   <div class="ckg">${tile('w','Position nette',cfv(N0,true),np,'Rapport préc. : '+cfv(N1,true)+' · variation '+cfv(N0-N1,true))}${tile('','Longs',cfv(d.L[i]),d.L[i-1]?dl/d.L[i-1]*100:0,cfv(dl,true)+' contrats')}${tile('','Shorts',cfv(d.S[i]),d.S[i-1]?dsv/d.S[i-1]*100:0,cfv(dsv,true)+' contrats',true)}</div>
   <p class="cread">${cotRead(d)}</p>
-  <div class="seg2 cper" id="cper">${COT_P.map(([v,l])=>`<button data-a="cotp" data-p="${v}" aria-pressed="${(CFG.cotP||'1y')===v}">${l}</button>`).join('')}</div><p class="nm chint">Molette ou pincement pour zoomer, glisser pour se déplacer, double-clic pour revenir.</p><div class="crng" id="crng"${(CFG.cotP||'1y')==='rng'?'':' hidden'}><label>Du <input type="date" id="cr0"></label><label>au <input type="date" id="cr1"></label></div>
+  <div class="seg2 cper" id="cper">${COT_P.map(([v,l])=>`<button data-a="cotp" data-p="${v}" aria-pressed="${(CFG.cotP||'1y')===v}">${l}</button>`).join('')}</div><p class="nm chint">Molette ou pincement pour zoomer, glisser pour se déplacer. Zoom vertical : glisser sur l’axe des valeurs (ou Maj + molette, ou pincement vertical). Double-clic pour revenir.</p><div class="crng" id="crng"${(CFG.cotP||'1y')==='rng'?'':' hidden'}><label>Du <input type="date" id="cr0"></label><label>au <input type="date" id="cr1"></label></div>
   <div class="card cch"><h3>Position nette</h3><p class="nm">Longs − shorts, en contrats · <span id="cspan"></span></p><div class="cbox"><canvas id="cc1"></canvas></div></div>
   <div class="card cch"><h3>Longs et shorts</h3><div class="clg"><span><i style="background:#338ced"></i>Longs</span><span><i style="background:#f47230"></i>Shorts (pointillés)</span></div><div class="cbox"><canvas id="cc2"></canvas></div></div>
   <div class="card cch"><h3>Percentiles sur 1 an</h3><p class="nm">0 = plus bas de l'année, 100 = plus haut. Zones grisées : extrêmes.</p>${gauge('Longs',d.PL[i],'#338ced')}${gauge('Shorts',d.PS[i],'#f47230')}<div class="csc"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><div class="cbox"><canvas id="cc0"></canvas></div></div>
@@ -1022,10 +1022,10 @@ function cotDraw(d,win){
   const fd=x=>new Date(x+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
   if($('cspan'))$('cspan').textContent=`${DD.length} rapports, du ${fd(DD[0])} au ${fd(DD.at(-1))}`;
   const tick='#8a919c',grid='#1b2027',axis='#2c333d',B='#338ced',O='#f47230',R='#ea3943',surf='#111418',labels=DD.map(x=>long?x.slice(5,7)+'/'+x.slice(2,4):cdm(x)),last_=DD.length-1;
-  cotV={d,a,z,n,DD,last_,end:z===i1i};
+  cotV={d,a,z,n,DD,last_,end:z===i1i,yr:win?cotV.yr||{}:{}};
   const ten=DD.length>60?0:.3;
   // zoom ou déplacement : on met à jour les graphiques existants sans les recréer
-  if(win&&cotCharts.cc1?.$d===d){for(const [id,ser] of [['cc1',[d.N]],['cc2',[d.L,d.S]],['cc0',[d.PL,d.PS]]]){const ch=cotCharts[id];ch.data.labels=labels;ser.forEach((x,j)=>{ch.data.datasets[j].data=sl(x);ch.data.datasets[j].tension=ten});ch.update('none')}return}
+  if(win&&cotCharts.cc1?.$d===d){for(const [id,ser] of [['cc1',[d.N]],['cc2',[d.L,d.S]],['cc0',[d.PL,d.PS]]]){const ch=cotCharts[id];ch.data.labels=labels;ser.forEach((x,j)=>{ch.data.datasets[j].data=sl(x);ch.data.datasets[j].tension=ten});cotYApply(ch,id);ch.update('none')}return}
   Chart.defaults.font.size=11;Chart.defaults.color=tick;Chart.defaults.font.family='Inter,system-ui,sans-serif';
   const ds=(label,data,col,dash)=>({label,data,borderColor:col,borderWidth:2,borderDash:dash||[],tension:ten,pointRadius:c=>c.dataIndex===cotV.last_&&cotV.end?4:0,pointBackgroundColor:col,pointBorderColor:surf,pointBorderWidth:2,pointHoverRadius:5});
   const ax=v=>{const a=Math.abs(v),s=v<0?'−':'';if(!v)return '0';if(a>=1e6)return s+cdec((a/1e6).toFixed(2))+' M';if(a>=1e4)return s+Math.round(a/1e3)+' k';if(a>=1e3)return s+cdec((a/1e3).toFixed(1))+' k';return s+Math.round(a)};
@@ -1034,25 +1034,43 @@ function cotDraw(d,win){
   const base={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false}};
   const zero={id:'zero',afterDatasetsDraw(ch){const y=ch.scales.y.getPixelForValue(0),c=ch.ctx,ar=ch.chartArea;if(y<ar.top||y>ar.bottom)return;c.save();c.strokeStyle='rgba(236,238,241,.6)';c.lineWidth=1;c.beginPath();c.moveTo(ar.left,y);c.lineTo(ar.right,y);c.stroke();c.restore()}};
   const bands={id:'bands',beforeDatasetsDraw(ch){const ar=ch.chartArea,y=ch.scales.y,c=ch.ctx;c.save();c.fillStyle='rgba(255,255,255,.05)';c.fillRect(ar.left,y.getPixelForValue(10),ar.right-ar.left,y.getPixelForValue(0)-y.getPixelForValue(10));c.fillRect(ar.left,y.getPixelForValue(100),ar.right-ar.left,y.getPixelForValue(90)-y.getPixelForValue(100));c.restore()}};
-  const mk=(id,cfg)=>{cotCharts[id]?.destroy();const ch=cotCharts[id]=new Chart($(id),cfg);ch.$d=d;cotGest(ch.canvas,id)};
+  const yax={id:'yax',afterLayout(ch){const o=ch.canvas.parentNode.querySelector('.cyax');if(o){o.style.width=Math.max(28,ch.chartArea.left)+'px';o.style.height=ch.chartArea.bottom+'px'}}};
+  const mk=(id,cfg)=>{cotCharts[id]?.destroy();cfg.plugins=[...(cfg.plugins||[]),yax];const y=cfg.options.scales.y;y.$min=y.min;y.$max=y.max;y.$grace=y.grace;y.$bz=!!y.beginAtZero;const ch=cotCharts[id]=new Chart($(id),cfg);ch.$d=d;cotGest(ch.canvas,id)};
   const net={...ds('Net',sl(d.N),B),fill:{target:'origin',above:'rgba(51,140,237,.16)',below:'rgba(234,57,67,.2)'},segment:{borderColor:c=>c.p1.parsed.y<0?R:B},pointBackgroundColor:c=>c.parsed.y<0?R:B};
   mk('cc1',{type:'line',plugins:[zero],data:{labels,datasets:[net]},options:{...base,plugins:{legend:{display:false},tooltip:tip(c=>'Net : '+cfv(c.parsed.y,true),false)},scales:(o=>(o.y.beginAtZero=true,o))(scl(null,null,ax))}});
   mk('cc2',{type:'line',data:{labels,datasets:[ds('Longs',sl(d.L),B),ds('Shorts',sl(d.S),O,[3,3])]},options:{...base,plugins:{legend:{display:false},tooltip:tip(c=>c.dataset.label+' : '+cfv(c.parsed.y),true)},scales:scl(0,null,ax)}});
   mk('cc0',{type:'line',plugins:[bands],data:{labels,datasets:[ds('Longs',sl(d.PL),B),ds('Shorts',sl(d.PS),O,[3,3])]},options:{...base,plugins:{legend:{display:false},tooltip:tip(c=>c.dataset.label+' : '+c.parsed.y+' %',true)},scales:scl(0,100,v=>v+' %')}})}
+// échelle verticale : automatique, ou réglée à la main (glisser sur l'axe, Maj + molette, pincement vertical)
+function cotYApply(ch,id){const y=ch.options.scales.y,r=cotV.yr?.[id];if(r){y.min=r.min;y.max=r.max;y.grace=0;y.beginAtZero=false}else{y.min=y.$min;y.max=y.$max;y.grace=y.$grace;y.beginAtZero=y.$bz}}
+function cotYZoom(id,r0,f,c){const ch=cotCharts[id];if(!ch)return;const mid=c??(r0.min+r0.max)/2;cotV.yr[id]={min:mid-(mid-r0.min)*f,max:mid+(r0.max-mid)*f};cotYApply(ch,id);ch.update('none')}
+function cotYReset(id){if(!cotV.yr)return;delete cotV.yr[id];const ch=cotCharts[id];if(ch){cotYApply(ch,id);ch.update('none')}}
 // zoom façon TradingView sur les graphiques COT : molette ou pincement pour zoomer, glisser pour se déplacer, double-clic pour revenir à la période
 function cotZoom(a,z){const {d,n}=cotV,MIN=4;let sp=Math.max(MIN,Math.min(n-1,z-a));a=Math.max(0,Math.min(n-1-sp,a));cotV.pend={a,z:a+sp};
   if(!cotV.raf)cotV.raf=requestAnimationFrame(()=>{cotV.raf=0;const w=cotV.pend;if(w&&(w.a!==cotV.a||w.z!==cotV.z))cotDraw(d,w)})}
 function cotGest(cv,id){if(cv.$g)return;cv.$g=1;const P=new Map();let st=null;
+  const yr=()=>{const y=cotCharts[id].scales.y;return {min:y.min,max:y.max}};
+  // poignée sur l'axe vertical : glisser vers le haut pour zoomer, vers le bas pour dézoomer, double-clic pour revenir en automatique
+  const ax=document.createElement('div');ax.className='cyax';ax.title='Glisser pour zoomer verticalement';cv.parentNode.appendChild(ax);let ay=null;
+  ax.addEventListener('pointerdown',e=>{if(!cotV.d)return;ay={y:e.clientY,r:yr()};ax.setPointerCapture(e.pointerId);e.preventDefault()});
+  ax.addEventListener('pointermove',e=>{if(!ay)return;cotYZoom(id,ay.r,Math.exp((e.clientY-ay.y)/120))});
+  const axu=()=>{ay=null};ax.addEventListener('pointerup',axu);ax.addEventListener('pointercancel',axu);
+  ax.addEventListener('dblclick',e=>{e.stopPropagation();cotYReset(id)});
   const frac=x=>{const ar=cotCharts[id].chartArea,r=cv.getBoundingClientRect();return Math.max(0,Math.min(1,(x-r.left-ar.left)/(ar.right-ar.left)))},wd=()=>{const ar=cotCharts[id].chartArea;return ar.right-ar.left};
-  cv.addEventListener('wheel',e=>{if(!cotV.d)return;e.preventDefault();const {a,z}=cotV.pend&&cotV.raf?cotV.pend:cotV,sp=z-a,f=frac(e.clientX),k=e.deltaY>0?1.15:1/1.15;let ns=Math.round(sp*k);if(ns===sp)ns+=e.deltaY>0?1:-1;const na=Math.round(a+(sp-ns)*f);cotZoom(na,na+ns)},{passive:false});
-  const start=()=>{const p=[...P.values()];st={a:cotV.a,z:cotV.z,x:p[0].x,dist:p[1]?Math.abs(p[1].x-p[0].x):0,mid:p[1]?(p[0].x+p[1].x)/2:p[0].x}};
-  cv.addEventListener('pointerdown',e=>{if(!cotV.d)return;P.set(e.pointerId,{x:e.clientX});cv.setPointerCapture(e.pointerId);start()});
-  cv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!st)return;P.get(e.pointerId).x=e.clientX;const p=[...P.values()],sp=st.z-st.a;
-    if(p.length>=2){const dist=Math.abs(p[1].x-p[0].x);if(st.dist<10||dist<10)return;const ns=Math.round(sp*st.dist/dist),f=frac(st.mid),na=Math.round(st.a+(sp-ns)*f);cotZoom(na,na+ns)}
+  cv.addEventListener('wheel',e=>{if(!cotV.d)return;e.preventDefault();
+    if(e.shiftKey||e.ctrlKey){const ch=cotCharts[id],r=cv.getBoundingClientRect(),v=ch.scales.y.getValueForPixel(e.clientY-r.top);cotYZoom(id,yr(),(e.deltaY||e.deltaX)>0?1.15:1/1.15,v);return}
+    const {a,z}=cotV.pend&&cotV.raf?cotV.pend:cotV,sp=z-a,f=frac(e.clientX),k=e.deltaY>0?1.15:1/1.15;let ns=Math.round(sp*k);if(ns===sp)ns+=e.deltaY>0?1:-1;const na=Math.round(a+(sp-ns)*f);cotZoom(na,na+ns)},{passive:false});
+  const start=()=>{const p=[...P.values()];st={a:cotV.a,z:cotV.z,x:p[0].x,dist:p[1]?Math.abs(p[1].x-p[0].x):0,mid:p[1]?(p[0].x+p[1].x)/2:p[0].x,dy:p[1]?Math.abs(p[1].y-p[0].y):0,r:yr(),mode:''}};
+  cv.addEventListener('pointerdown',e=>{if(!cotV.d)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId);start()});
+  cv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!st)return;const q=P.get(e.pointerId);q.x=e.clientX;q.y=e.clientY;const p=[...P.values()],sp=st.z-st.a;
+    if(p.length>=2){const dist=Math.abs(p[1].x-p[0].x),dy=Math.abs(p[1].y-p[0].y);
+      // pincement : vertical si les doigts sont plutôt l'un au-dessus de l'autre
+      if(!st.mode)st.mode=st.dy>st.dist?'y':'x';
+      if(st.mode==='y'){if(st.dy<10||dy<10)return;cotYZoom(id,st.r,st.dy/dy);return}
+      if(st.dist<10||dist<10)return;const ns=Math.round(sp*st.dist/dist),f=frac(st.mid),na=Math.round(st.a+(sp-ns)*f);cotZoom(na,na+ns)}
     else{const sh=Math.round(-(p[0].x-st.x)/(wd()/Math.max(1,sp)));if(sh)cotZoom(st.a+sh,st.z+sh)}});
   const up=e=>{P.delete(e.pointerId);if(P.size)start();else st=null};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('dblclick',()=>{if(cotV.d)cotDraw(cotV.d)})}
+  cv.addEventListener('dblclick',()=>{if(cotV.d){cotV.yr={};cotDraw(cotV.d)}})}
 // ---------- menu d'actions (⋯) ----------
 const MORE={};
 function more(k,title,items){MORE[k]={title,items};return `<button class="mbtn" data-a="more" data-m="${k}" aria-label="Plus d’actions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`}
