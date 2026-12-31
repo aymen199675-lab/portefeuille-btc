@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30",
+ "maj": "2026-12-31",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -167,6 +167,18 @@
      "t": "Les ETF bitcoin reprennent 449,4 M$ en trois séances",
      "s": "Dont 147,9 M$ le 28 décembre et 281,7 M$ le 24. Cela ne compense pas les 1,55 Md$ sortis en décembre ni les 6,2 Md$ de novembre, un record : le bilan 2026 reste négatif d’environ 7,4 Md$.",
      "u": "https://finscans.com/news/2026/12/29/bitcoin-etfs-log-449m-inflows-as-btc-price-recovers-to-48789"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Compromis trouvé sur la protection quantique Waystone",
+     "s": "Le projet accepte désormais que les portefeuilles gardent la signature actuelle seule, sans obligation d’y ajouter une protection renforcée. Il se rapproche ainsi de la proposition rivale Hashstone ; trois textes techniques (BIP) sont publiés, mais aucune date d’activation n’est fixée.",
+     "u": "https://bitcoinmagazine.com/news/waystone-compromise-bitcoin-post-quantum-upgrade"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "Le bitcoin repasse 51 000 $, en hausse d’environ 7 %",
+     "s": "Pointe à 51 577 $ après le compromis sur Waystone, avec environ 343 M$ de positions vendeuses liquidées en 24 h. Les ETF américains ont reçu 53,2 M$ le 30 décembre (chiffre provisoire), après 12,6 M$ de sorties la veille.",
+     "u": "https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations/"
     }
    ]
   },
@@ -304,6 +316,12 @@
      "t": "Un juge bloque les contrats perpétuels sur actions de Coinbase",
      "s": "La justice new-yorkaise suspend, le temps du procès, l’autorisation donnée par la CFTC à Coinbase, Kalshi et Bitnomial. Coinbase proposait ces contrats depuis le 15 décembre seulement ; la CFTC a sept jours pour appliquer la décision et compte la contester en appel.",
      "u": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Coinbase confirme 87,5 M$ de pertes dans le piratage de Noël",
+     "s": "Cela représente environ 1 % de ses 8,6 Md$ de trésorerie fin septembre. Son logiciel ne vérifiait pas qu’il contrôlait encore certains comptes Solana en fin de transaction : 298 faux dépôts ont été crédités en 34 minutes. Le défaut est corrigé et les fonds des clients ne sont pas touchés.",
+     "u": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug"
     }
    ]
   },
@@ -513,6 +531,12 @@
      "t": "Le Trésor américain fixe les règles des stablecoins gérés par les États",
      "s": "Les émetteurs jusqu’à 10 Md$ pourront choisir la supervision d’un État américain, avec une transition de 12 mois maximum à partir du 18 janvier 2027. Avec environ 69 Md$ en circulation, l’USDC dépasse largement ce seuil.",
      "u": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "New York aligne ses règles sur les stablecoins avec la loi fédérale",
+     "s": "Le régulateur financier de l’État (NYDFS) adopte un règlement applicable le 18 janvier 2027, avec un an de transition pour les émetteurs sous licence. Il plafonne la part des réserves confiée à un même dépositaire et impose une gestion des risques formalisée.",
+     "u": "https://www.cryptotimes.io/2026/12/30/new-york-dfs-adopts-stablecoin-rules-to-align-with-federal-genius-act/"
     }
    ]
   },
@@ -570,12 +594,16 @@
      "t": "Mise à jour Glamsterdam sur le réseau principal, prévue le 26 janvier."
     },
     {
-     "d": "2027",
-     "t": "Mise à jour Hegotá, centrée sur la protection post-quantique (date pas encore fixée). Aucune émission programmée en dehors des récompenses de staking."
+     "d": "2027-01",
+     "t": "Mise à jour Heze (enregistrement des clés post-quantiques des validateurs), visée vers le 27 janvier, date provisoire."
     },
     {
      "d": "2027",
-     "t": "Mise à jour Izar avec PQ-Orbit, votes des validateurs résistants aux ordinateurs quantiques (visée au premier semestre, date pas encore fixée)."
+     "t": "Mise à jour Izar avec PQ-Orbit, votes des validateurs résistants aux ordinateurs quantiques (au plus tôt fin janvier ou février, date pas encore fixée)."
+    },
+    {
+     "d": "2027",
+     "t": "Mise à jour Bogotá, comptes et transactions plus souples (visée vers fin mars ou début du 2e trimestre). Aucune émission programmée en dehors des récompenses de staking."
     }
    ],
    "news": [
@@ -716,6 +744,18 @@
      "t": "21Shares va fermer son ETF Ethereum avec staking",
      "s": "Le TETH s’échange jusqu’au 28 janvier 2027, puis les derniers porteurs seront remboursés en numéraire le 4 février. Il ne gérait qu’environ 11,9 M$ ; 21Shares ferme neuf ETF crypto américains en janvier, après un examen présenté comme habituel.",
      "u": "https://www.cryptotimes.io/2026/12/30/21shares-to-close-ethereum-solana-and-dogecoin-etfs-in-2027/"
+    },
+    {
+     "d": "2026-12-29",
+     "t": "Hegotá scindée pour accélérer la protection quantique",
+     "s": "Les développeurs isolent l’enregistrement des clés post-quantiques des validateurs dans une mise à jour plus petite, Heze, visée vers le 27 janvier 2027. Izar pourrait suivre fin janvier ou début février au plus tôt, et Bogotá vers fin mars ; ces dates restent provisoires.",
+     "u": "https://www.coininsider.org/news/ethereum-hegota-split-post-quantum-key-registration/"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Lido propose de fermer ses coffres stVaults avant Izar",
+     "s": "Ces coffres de staking ne permettent pas d’enregistrer les nouvelles clés post-quantiques à temps. Leurs validateurs devraient sortir vers le 9 janvier 2027 au plus tard ; le vote de la communauté est proposé pour le 4 janvier.",
+     "u": "https://research.lido.fi/t/wind-down-stvaults/12360"
     }
    ]
   },
@@ -817,6 +857,12 @@
      "t": "Le protocole de prêt Save (ex-Solend) ferme",
      "s": "Les emprunts doivent être remboursés avant le 12 janvier 2027 et le site fermera le 1er mars. Save, qui détenait encore environ 49,2 M$, juge que l’IA rend les piratages plus rapides et moins chers ; il venait de perdre environ 10 000 $ dans une attaque le 28 décembre.",
      "u": "https://solanacompass.com/news/solana-lender-save-formerly-solend-is-shutting-down-saying-ai-has-made-exploits-faster-and-cheaper"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Le SOL perd environ 49 % au 4e trimestre",
+     "s": "Vers 60 $ le 30 décembre, il recule d’environ 52 % sur l’année, sa plus forte baisse annuelle depuis 2022. Seuls août (+41 %) et septembre (+15 %) ont été positifs en 2026.",
+     "u": "https://www.cryptopolitan.com/solana-faces-worst-quarterly-loss-four-years/"
     }
    ]
   },
@@ -932,6 +978,12 @@
      "t": "Le HYPE recule après une décision contre les perpétuels sur actions",
      "s": "Il passe de 68,35 à 64,53 $ après qu’un juge américain a suspendu les autorisations de Coinbase, Kalshi et Bitnomial. Hyperliquid n’est pas visé et ses marchés restent ouverts hors des États-Unis, mais son accès aux clients américains pourrait être retardé.",
      "u": "https://en.cryptonomist.ch/2026/12/29/hyperliquid-court-ruling/"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Hyperliquid Strategies retire encore 245 870 HYPE du staking",
+     "s": "Ce retrait (environ 16 M$) porte le total de décembre à environ 75 M$, un peu moins de 3 % de ses 39 M de HYPE. Les jetons seront disponibles le 6 janvier 2027 ; aucune vente n’est confirmée.",
+     "u": "https://crypto.news/hyperliquid-strategies-unstakes-75m-hype/"
     }
    ]
   },
@@ -954,6 +1006,10 @@
     {
      "d": "2027-01",
      "t": "Mise à jour Hooke sur le réseau principal, visée pour mi à fin janvier (signatures post-quantiques facultatives, sans effet sur l’émission)."
+    },
+    {
+     "d": "2027",
+     "t": "Nouvelle blockchain de BNB Chain : réseau de test public au 1er trimestre, lancement visé au second semestre (le BNB y paiera les frais)."
     }
    ],
    "news": [
@@ -1052,6 +1108,18 @@
      "t": "Le standard de jetons CAS20 activé sur BNB Smart Chain",
      "s": "Il ajoute au réseau des formats intégrés pour les stablecoins et les actifs tokenisés, avec des règles de contrôle communes, sans remplacer le BEP-20. Aucun jeton CAS20 en circulation n’est encore confirmé.",
      "u": "https://bsc.news/news/bnb-chain-cas20-stablecoin-token-standard-live"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "La nouvelle blockchain de BNB Chain repoussée au 2e semestre 2027",
+     "s": "Son réseau de test public glisse au 1er trimestre 2027 et son lancement, prévu début 2027, au second semestre. La feuille de route prévoit aussi de porter la capacité des blocs de BNB Smart Chain de 80 M à plus de 100 M de gas.",
+     "u": "https://bsc.news/news/bnb-chain-2027-roadmap-gas-limit-new-l1"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Binance déplace les fonds de neuf portefeuilles touchés par le piratage",
+     "s": "Les transferts concernent six réseaux, dont Ethereum, Base et Arbitrum, et font partie de la remise en état après le vol de 6,34 Md$ d’octobre. Le montant n’est pas communiqué et les clients n’ont rien à faire.",
+     "u": "https://crypto.news/binance-hot-wallet-migration-six-networks-after-hack"
     }
    ]
   },
@@ -1108,6 +1176,12 @@
      "t": "21Shares va fermer son ETF Dogecoin au comptant",
      "s": "Le TDOG s’échange jusqu’au 28 janvier 2027, puis les derniers porteurs seront remboursés en numéraire le 4 février. Il ne gérait qu’environ 1,2 M$ ; 21Shares ferme neuf ETF crypto américains en janvier, après un examen présenté comme habituel.",
      "u": "https://www.cryptotimes.io/2026/12/30/21shares-to-close-ethereum-solana-and-dogecoin-etfs-in-2027/"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Le DOGE perd 61 % en 2026",
+     "s": "Il passe de 0,1173 à 0,0457 $, la plus forte baisse des six cryptos comparées par TokenPost (bitcoin : -44,8 %). Décembre est son troisième mois de suite à plus de 20 % de baisse, avec un plus bas annuel à 0,0418 $.",
+     "u": "https://www.tokenpost.com/news/investing/84343"
     }
    ]
   },
@@ -1176,6 +1250,12 @@
      "t": "La réserve Chainlink atteint 7,51 M de LINK",
      "s": "Elle a reçu 580 463 LINK en décembre, 28 % de plus qu’en novembre, dont 142 067 LINK le 24 décembre. Elle vaut environ 55,9 M$, avec un LINK vers 7,47 $.",
      "u": "https://newsbtc.com/altcoin-news/chainlink-price-five-failed-breakouts"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Bilan 2026 : environ 70 % du marché des oracles pour Chainlink",
+     "s": "Le réseau annonce 39,5 Md$ d’actifs sécurisés et 2 758 projets utilisateurs. Plus de 16 Md$ de jetons ont migré vers son système de transferts entre blockchains, CCIP.",
+     "u": "https://www.tokenpost.com/news/investing/84185"
     }
    ]
   },
@@ -1201,7 +1281,7 @@
     },
     {
      "d": "2027-02",
-     "t": "Résultats du 4e trimestre de l’exercice 2027 (prévision : 130 Md$ de chiffre d’affaires)."
+     "t": "Résultats le 24 février (date attendue) du 4e trimestre de l’exercice 2027 (prévision : 130 Md$ de chiffre d’affaires)."
     }
    ],
    "news": [
@@ -1312,6 +1392,18 @@
      "t": "Singapour inculpe Megaspeed pour 576 serveurs à puces Nvidia",
      "s": "La société est accusée d’avoir participé au transfert illégal de serveurs valant environ 162 M$. Megaspeed fait aussi l’objet d’une enquête américaine ; Nvidia n’est pas présenté comme inculpé dans cette affaire.",
      "u": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/"
+    },
+    {
+     "d": "2026-12-29",
+     "t": "Des distributeurs de Nvidia signalent plus d’annulations de commandes",
+     "s": "Selon un dirigeant du secteur cité anonymement par Reuters, les causes seraient les crédits plus difficiles, les enquêtes sur les puces détournées vers la Chine et la crise de direction. Aucun montant n’est donné et Nvidia n’a pas commenté.",
+     "u": "https://247wallst.com/investing/2026/12/30/nvidia-stock-is-still-down-25-in-2026-and-now-its-distributors-are-seeing-cancellations/"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Google viserait autant de puces d’IA que Nvidia en 2027, l’action perd 2,5 %",
+     "s": "Selon Reuters, qui cite des sources anonymes, Google attend une production de ses puces TPU à peu près égale à celle de Nvidia ; Alphabet n’a pas commenté. L’action Nvidia clôture à 136,67 $ le 30 décembre.",
+     "u": "https://www.fxleaders.com/news/2026/12/31/top-big-tech-movers-nvidia-stock-google-ai-chips/"
     }
    ]
   }
