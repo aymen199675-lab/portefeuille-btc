@@ -74,7 +74,7 @@ nav{position:sticky;top:0;z-index:5;background:rgba(7,8,10,.92);backdrop-filter:
 nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav button{flex:none;background:none;border:0;padding:14px 12px;min-height:48px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--or)}
-#t-mk{position:relative}#t-mk.nw::after{content:"";position:absolute;top:7px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 2px var(--bg)}
+#t-cot{position:relative}#t-cot.nw::after{content:"";position:absolute;top:7px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 2px var(--bg)}
 .wbar{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
 .wbar button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap}
 .wbar button[aria-pressed=true]{background:var(--or);color:var(--orInk);border-color:var(--or)}
@@ -203,13 +203,6 @@ tr[data-a]{cursor:pointer}
 .covl{display:flex;flex-direction:column;margin-top:6px}.cov{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:8px;align-items:center;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);padding:11px 2px;text-align:left;font:inherit;font-size:14px;cursor:pointer}.cov:first-child{border-top:0}.cov.on .cn{color:var(--or)}.cov .cv,.cov .cd{font-variant-numeric:tabular-nums;text-align:right}.cov .cd{font-size:12px}.cov .ptag{margin:0;justify-self:end}
 .csrc{font-size:12px;margin:14px 2px 24px;line-height:1.5}.lnk{background:none;border:0;color:var(--or);font:inherit;padding:0;cursor:pointer;text-decoration:underline}
 
-#v-mk>div:not(#v-cot) .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.mkseg{margin:10px 0 12px}.mkseg button{flex:1 1 auto;padding:0 8px}#mksub{margin:0 0 4px}.mkt{font-family:"Space Grotesk",sans-serif;font-size:22px;margin:14px 0 4px;letter-spacing:-.01em}.mkt+.nm{margin:0 0 14px}.mkh{font-size:15px;margin:22px 0 8px}.mkh+.lst{margin-top:0}
-.mkc{height:340px}.mkc.s{height:240px}.mkl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin-bottom:8px}.mkl i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.mkw{color:var(--or)}
-.mkb{text-align:left;font:inherit;color:inherit;cursor:pointer}.mkb.on{border-color:var(--or)}.ck .v small{font-size:12px;font-weight:500;color:var(--mute)}.fgb{background:linear-gradient(90deg,#ea3943,#8a919c 50%,#16c784)}
-.fon{min-width:0}.fon b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fob{display:block;position:relative;height:6px;border-radius:3px;background:var(--card2);margin-top:7px}.fob::after{content:"";position:absolute;left:50%;top:-2px;width:1px;height:10px;background:#5d6571}.fob i{position:absolute;top:0;height:6px;border-radius:3px}.fob i.up{background:var(--up)}.fob i.down{background:var(--down)}.r2.for{grid-template-columns:minmax(0,1fr) auto;cursor:default}#mk-cmp .r2v{min-width:72px}
-.fot{display:block;font-size:12px;font-weight:600;margin-top:2px;color:var(--mute)}.fot.up{color:var(--up)}.fot.down{color:var(--down)}
-.mkf{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;text-align:left;font:inherit;color:inherit;cursor:pointer}.mkf:last-child{border:0}.mkf .l{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;margin-bottom:4px}.mkf .d{font-size:13px;color:var(--mute);line-height:1.5}.mk3{display:grid;grid-template-columns:repeat(3,1fr)}.mk3 small{display:block;color:var(--mute);font-size:12px}
-.bnew.sgb{display:block;padding:2px 14px;cursor:default}.sgb[hidden]{display:none!important}.sgr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:12px 0;color:var(--ink);font:inherit;cursor:pointer}.sgr>span:nth-child(2){flex:1;min-width:0}.sgr small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.sgr+.sgr{border-top:1px solid var(--line)}.sgm{display:block;margin:0 0 10px 20px}
 .pgh{padding:calc(env(safe-area-inset-top,0px) + 18px) 2px 4px}.pgh h2{font-family:"Space Grotesk",sans-serif;font-size:28px;margin:0 0 4px;letter-spacing:-.01em}.pgh .nm{margin:0}
 .mbtn{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.mbtn svg{width:20px;height:20px;fill:currentColor}.mbtn:active{background:var(--card2)}
 #pq{display:inline-flex}.subbar{align-items:center}
@@ -255,7 +248,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
 <nav><div class="wrap" role="tablist">
   <button role="tab" id="t-home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Accueil</span></button>
   <button role="tab" id="t-pos" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/><path d="M16 12h2"/><path d="M3 9h18"/></svg><span>Portefeuille</span></button>
-  <button role="tab" id="t-mk" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="3.5" height="9" rx="1"/><rect x="10.25" y="6" width="3.5" height="14" rx="1"/><rect x="16.5" y="3" width="3.5" height="17" rx="1"/></svg><span>Marché</span></button>
+  <button role="tab" id="t-cot" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="3.5" height="9" rx="1"/><rect x="10.25" y="6" width="3.5" height="14" rx="1"/><rect x="16.5" y="3" width="3.5" height="17" rx="1"/></svg><span>COT</span></button>
   <button role="tab" id="t-set" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Réglages</span></button>
 </div></nav>
 <main><div class="wrap">
@@ -265,7 +258,7 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
       <svg id="lc" role="img" aria-label="Courbe de la valeur du portefeuille"></svg>
       <div class="seg2 per" id="per"><button data-a="tf" data-t="12h">12h</button><button data-a="tf" data-t="1d">1J</button><button data-a="tf" data-t="3d">3J</button><button data-a="tf" data-t="1w">1S</button><button data-a="tf" data-t="1M">1M</button><button data-a="tf" data-t="3M">3M</button><button data-a="tf" data-t="6M">6M</button><button data-a="tf" data-t="12M">1A</button></div>
     </div>
-    <div class="bnew sgb" id="sig" hidden></div>
+    <button class="bnew" id="cnew" data-a="gocot" hidden></button>
     <div class="set" id="hwl"><div class="sh"><h2>Listes de suivi</h2><span class="tb"><span id="wlm"></span><button class="btn" id="wtog" aria-expanded="false">+ Ajouter</button></span></div>
       <div class="dwc" id="wlc" style="margin-top:10px"></div>
       <div id="wlnf" hidden><div class="row"><div><label for="wlname" id="wlnl">Nom de la liste</label><input id="wlname" autocomplete="off" placeholder="Altcoins, Actions US…"></div></div><div class="fbtn"><button class="btn" id="wlncancel">Annuler</button><button class="btn pri" id="wlnok">Créer</button></div></div>
@@ -287,19 +280,13 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
     <div id="v-jour" hidden></div>
     <div id="v-watch" hidden></div>
   </section>
-  <section id="v-mk" hidden>
-    <div class="pgh"><h2>Marché</h2></div>
-    <div class="seg2 mkseg" id="mkseg"><button data-a="mk" data-k="pos">Positionnement</button><button data-a="mk" data-k="btc">Bitcoin</button><button data-a="mk" data-k="cmp">Comparer</button><button data-a="mk" data-k="mac">Macro</button></div>
-    <div class="dwc" id="mksub"><button class="chip" data-a="mkp" data-k="cot">Rapport COT</button><button class="chip" data-a="mkp" data-k="etf">Flux des ETF</button><button class="chip" data-a="mkp" data-k="exc">Excès du marché</button></div>
-    <div id="v-cot" hidden>
-    <h3 class="mkt">Rapport COT</h3><p class="nm">Positionnement des grands investisseurs sur les marchés à terme, publié deux fois par semaine par la CFTC.</p>
+  <section id="v-cot" hidden>
+    <div class="pgh"><h2>Rapport COT</h2><p class="nm">Positionnement des grands investisseurs sur les marchés à terme, publié deux fois par semaine par la CFTC.</p></div>
     <div class="cotbar"><label for="cota">Actif</label><select id="cota"></select></div>
     <div id="cotb"><p class="nm">Chargement du rapport COT…</p></div>
-    </div>
-    <div id="mk-etf" hidden></div><div id="mk-exc" hidden></div><div id="mk-btc" hidden></div><div id="mk-cmp" hidden></div><div id="mk-mac" hidden></div>
   </section>
   <section id="v-set" hidden>
-    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.29.0</span></p></div>
+    <div class="pgh"><h2>Réglages</h2><p class="nm">Portefeuilles, prix, synchronisation et sauvegardes. <span style="white-space:nowrap">Version 2.30.0</span></p></div>
     <div class="set"><h2>Actualités automatiques</h2><p class="nm">Chaque matin, les actualités des actifs de ton portefeuille et de tes listes de suivi sont mises à jour. Pour ça, l’appli publie la liste de tes actifs (seulement leurs noms, aucun montant) dans un petit Gist secret de ton compte GitHub. Il faut que la synchronisation soit connectée.</p><p>Identifiant de la liste : <b id="agid" style="user-select:all">—</b></p><div class="fbtn"><button class="btn" id="agcopy">Copier l’identifiant</button></div></div>
     <div class="set" id="alset" hidden><h2>Alertes de prix</h2><p class="nm">Pour en créer une, ouvre la fiche d’un actif.</p><div id="alist"></div></div>
     <div class="set"><h2>Aide</h2><p class="nm">Revoir le guide de prise en main de l’application.</p><div class="fbtn"><button class="btn" id="help">Voir le guide</button></div></div>
@@ -452,7 +439,6 @@ body.priv :is(#lc text,.wbar small,#dn text,#dlg2 span,#dord .r2v small,.wl span
   <div id="dtop"></div>
   <div class="tvi" id="tvi"></div>
   <div id="dtv"></div>
-  <div id="dmk"></div>
   <div class="set" id="dal" hidden>
     <h2>Alerte de prix</h2>
     <div class="row"><div><label for="aop">Condition</label><select id="aop"><option value="&gt;">Monte au-dessus de</option><option value="&lt;">Descend sous</option></select></div>
@@ -726,8 +712,6 @@ const base=()=>{const L=ledger();return Object.values(L.dep).reduce((a,b)=>a+b,0
 function walletValue(w){const R=view(w);return R.total}
 
 let jsym=null;
-// repère d'une position : fait-elle mieux que les BTC dépensés pour l'acheter ?
-const foTag=p=>isFiat(p.sym)||!(p.cost>0)||p.src!=='live'?'':Math.abs(p.unrealPct)<.001?'<span class="fot">à égalité avec le BTC</span>':p.unrealPct>0?'<span class="fot up">▲ bat le BTC</span>':'<span class="fot down">▼ perd face au BTC</span>';
 // ---------- rendu ----------
 function render(){
   const v=CFG.view;const R=view(v);const started=true;
@@ -757,7 +741,7 @@ const ws=v==='all'?wList().map(w=>w.id):[v];const b0=ws.reduce((a,w)=>a+(R.L.dep
   const srt={value:(a,b)=>b.value-a.value,ch:(a,b)=>(b.chPct??-9)-(a.chPct??-9),pl:(a,b)=>b.unrealPct-a.unrealPct,name:(a,b)=>a.sym.localeCompare(b.sym)}[CFG.sort]||((a,b)=>b.value-a.value);
   const rows=[...open].sort(srt);
   const bu=Q['BINANCE:BTCUSDT'];const btcRow=R.cash>1e-12?`<button class="r2" data-a="det" data-s="BTC">${logo('BTC')}<span><b>Bitcoin</b><small class="amt">${esc(fmtB(R.cash))} BTC</small></span><span class="r2v"><b class="amt">${esc(fmtC(R.cash))}</b><small class="${bu?.o?cls(bu.v-bu.o):''}">${bu?.o?esc(pct((bu.v-bu.o)/bu.o))+' en $':''}</small></span></button>`:'';
-  h+=(btcRow||rows.length)?`<div class="lst">${btcRow}${rows.map(p=>{const a=S.assets[p.sym]||{};return `<button class="r2" data-a="det" data-s="${esc(p.sym)}">${logo(p.sym)}<span><b>${esc(a.name||p.sym)}</b><small class="amt">${esc(fmtQ(p.qty))} ${esc(p.sym)}${p.src!=='live'?' · '+(p.src==='manual'?'prix manuel':'sans cours'):''}</small>${foTag(p)}</span><span class="r2v"><b class="amt">${esc(fmtC(p.value))}</b><small class="${isFiat(p.sym)?'nm':CFG.sort==='pl'?cls(p.unreal):cls(p.chPct)}">${isFiat(p.sym)?'':CFG.sort==='pl'?esc(pct(p.unrealPct))+' total':p.chPct!=null?esc(pct(p.chPct)):'—'}</small></span></button>`}).join('')}</div>`:`<div class="empty">Aucune position${v!=='all'?' dans ce portefeuille':''}.<br>Touche « + Nouvel ordre » : choisis BTC comme actif pour ajouter des BTC, ou un autre actif pour l’acheter.</div>`;
+  h+=(btcRow||rows.length)?`<div class="lst">${btcRow}${rows.map(p=>{const a=S.assets[p.sym]||{};return `<button class="r2" data-a="det" data-s="${esc(p.sym)}">${logo(p.sym)}<span><b>${esc(a.name||p.sym)}</b><small class="amt">${esc(fmtQ(p.qty))} ${esc(p.sym)}${p.src!=='live'?' · '+(p.src==='manual'?'prix manuel':'sans cours'):''}</small></span><span class="r2v"><b class="amt">${esc(fmtC(p.value))}</b><small class="${isFiat(p.sym)?'nm':CFG.sort==='pl'?cls(p.unreal):cls(p.chPct)}">${isFiat(p.sym)?'':CFG.sort==='pl'?esc(pct(p.unrealPct))+' total':p.chPct!=null?esc(pct(p.chPct)):'—'}</small></span></button>`}).join('')}</div>`:`<div class="empty">Aucune position${v!=='all'?' dans ce portefeuille':''}.<br>Touche « + Nouvel ordre » : choisis BTC comme actif pour ajouter des BTC, ou un autre actif pour l’acheter.</div>`;
   $('v-list').innerHTML=h;
   renderHome(R);renderWatch();drawDonut();if($('ddlg').open)detailTop();
 
@@ -854,7 +838,7 @@ function detailTop(){
 const TV10={overrides:{'mainSeriesProperties.minTick':'10000000000,1,false'}};
 async function openDetail(sym){
   dSym=sym;dW=CFG.view&&CFG.view!=='all'&&S.wallets[CFG.view]?CFG.view:'all';detailTop();$('dtv').innerHTML='';$('ddlg').showModal();$('ddlg').scrollTop=0;
-  tviBar();infoRender(sym);mkFiche(sym);$('dal').hidden=sym==='BTC'||isFiat(sym);$('apxv').value='';aNow();drawAlerts();await dChart();}
+  tviBar();infoRender(sym);$('dal').hidden=sym==='BTC'||isFiat(sym);$('apxv').value='';aNow();drawAlerts();await dChart();}
 
 // ---------- fiche : profil, dilution, présentation, actualités ----------
 let FICHES=null,fichesAt=0;const CG={};
@@ -974,9 +958,10 @@ function cotLast(d){return (d?.A?.BTC?.D||[]).at(-1)||''}
 function cotDue(d){const l=cotLast(d);return !!l&&Date.now()>cotNext(l).at}
 function cotSeenSet(d){if(d&&d>(CFG.cotSeen||'')){CFG.cotSeen=d}if(CFG.cotNew&&CFG.cotNew<=CFG.cotSeen)CFG.cotNew='';saveCfg();cotBadge()}
 function cotFound(d){if(!d)return;if(!CFG.cotSeen){CFG.cotSeen=d;saveCfg();return}
-  if(d>CFG.cotSeen&&d!==CFG.cotNew){CFG.cotNew=d;saveCfg();cotBadge();sigDraw();notify('Rapport COT','nouveau rapport publié le '+cdate(d)+' ('+cper(d)+') disponible')}}
+  if(d>CFG.cotSeen&&d!==CFG.cotNew){CFG.cotNew=d;saveCfg();cotBadge();notify('Rapport COT','nouveau rapport publié le '+cdate(d)+' ('+cper(d)+') disponible')}}
 function cotBadge(){try{cotBadge0()}catch(e){}}
-function cotBadge0(){const d=CFG.cotNew,on=!!d&&$('v-cot').hidden;$('t-mk').classList.toggle('nw',on)}
+function cotBadge0(){const d=CFG.cotNew,on=!!d&&$('v-cot').hidden;$('t-cot').classList.toggle('nw',on);$('cnew').hidden=!on;
+  if(on)$('cnew').innerHTML=`<span class="bdot"></span><span><b>Nouveau rapport COT</b><small>Publié le ${esc(cdate(d))} · ${esc(cper(d))}</small></span><span class="nm">Voir ›</span>`}
 async function cotCheck(){try{if(document.hidden)return;const q=new URLSearchParams({'$select':'report_date_as_yyyy_mm_dd','$where':"cftc_contract_market_code='133741'",'$order':'report_date_as_yyyy_mm_dd DESC','$limit':'1'});
   const r=await fetch(`https://publicreporting.cftc.gov/resource/gpe5-46if.json?${q}`,{cache:'no-store'});if(!r.ok)return;const j=await r.json(),d=String(j?.[0]?.report_date_as_yyyy_mm_dd||'').slice(0,10);cotFound(d);
   // nouveau rapport plus récent que les données en mémoire : on recharge, et on réaffiche si la page COT est ouverte
@@ -1127,211 +1112,16 @@ function cotAlerts(){if(!cotData||cotData.src!=='live')return;const first=!CFG.c
 function cotAlertCard(k){const on=CFG.cotAlOn!==false;
   const cur=COT_A.map(([kk,nm])=>{const x=cotData?.A?.[kk];if(!x||x.N.length<3)return '';const ev=cotEvents(x,x.N.length-1);return ev.length?`<li><button class="lnk" data-a="cot" data-k="${kk}">${esc(nm)}</button> : ${esc(ev.join(', '))}</li>`:''}).join('');
   return `<div class="card"><div class="calh"><h3>Alertes COT</h3><button class="btn" data-a="cotal" aria-pressed="${on}">${on?'Activées':'Désactivées'}</button></div><p class="nm">Une notification à chaque nouveau rapport quand un actif atteint un extrême sur un an (longs, shorts ou position nette) ou quand les gérants changent de camp.</p>${cur?`<p class="nm"><b>Signaux du dernier rapport :</b></p><ul class="call">${cur}</ul>`:'<p class="nm">Aucun signal au dernier rapport.</p>'}</div>`}
-// ---------- onglet Marché ----------
-// CFG.mk : bouton du haut (pos, btc, cmp, mac) · CFG.mkp : rubrique de « Positionnement » (cot, etf, exc)
-const MKT={};
-// flux des ETF : pas de source gratuite sans clé trouvée au 31/12/2026. La rubrique apparaît dès que data/marche/etf.json existe.
-let etfOn=false;mkGet('etf').then(d=>{etfOn=!!d?.a?.BTC;mkShow()});
-// données préparées par l'action « Données de l'onglet Marché » (data/marche/<nom>.json)
-async function mkGet(n){const m=MKT[n];if(m&&Date.now()-m.t<18e5)return m.d;
-  try{const r=await fetch('./data/marche/'+n+'.json?t='+Math.floor(Date.now()/9e5),{cache:'no-store'});if(r.ok){const d=await r.json();MKT[n]={t:Date.now(),d};return d}}catch(e){}return m?.d||null}
-const mkVis=()=>!$('v-mk').hidden;
-const mkFr=(d,o)=>new Date(d+'T12:00:00Z').toLocaleDateString('fr-FR',o||{day:'numeric',month:'short',year:'numeric'});
-const mkAgo=d=>Math.floor((Date.now()-Date.parse(d+'T00:00:00Z'))/864e5);
-const mkTile=(l,v,s,c,w)=>`<div class="ck${w?' w':''}"><div class="l">${l}</div><div class="r"><div class="v ${c||''}">${v}</div></div><div class="d">${s||''}</div></div>`;
-const mkSeg=(a,cur,L)=>`<div class="seg2 cper">${L.map(([k,l])=>`<button data-a="${a}" data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join('')}</div>`;
-const mkOut=(id,h)=>{$(id).innerHTML=h};
-const MK_KO='<div class="card"><p class="nm" style="margin:0">Données indisponibles pour le moment. Elles reviennent toutes seules dès que la source répond.</p></div>';
-const mkSrc=(t,d,max)=>`<p class="nm csrc">${t}${d?.maj?` Dernière mise à jour : ${new Date(d.maj).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}.`:''}${d?.maj&&max&&Date.now()-Date.parse(d.maj)>max*864e5?' <b>Attention, ces données ne sont plus à jour.</b>':''}</p>`;
-function mkShow(){const t=CFG.mk||'pos',p=CFG.mkp==='etf'&&!etfOn?'cot':CFG.mkp||'cot',on=mkVis();$('mksub').querySelector('[data-k=etf]').hidden=!etfOn;
-  for(const b of $('mkseg').children)b.setAttribute('aria-pressed',b.dataset.k===t);
-  $('mksub').hidden=t!=='pos';for(const b of $('mksub').children)b.classList.toggle('on',b.dataset.k===p);
-  const cur=t==='pos'?p:t;$('v-cot').hidden=!(on&&cur==='cot');
-  for(const k of ['etf','exc','btc','cmp','mac'])$('mk-'+k).hidden=cur!==k;
-  if(!on)return;cotBadge();({cot:cotInit,etf:etfDraw,exc:excDraw,btc:cycDraw,cmp:cmpDraw,mac:macDraw})[cur]?.()}
-// graphique commun, même style que celui du COT
-const mkCh={};
-async function mkChart(id,build){try{await loadLwc()}catch(e){if($(id))$(id).innerHTML='<p class="nm">Graphique indisponible hors ligne.</p>';return}
-  const el=$(id);if(!el)return;mkCh[id]?.remove();el.innerHTML='';const L=LightweightCharts;
-  const ch=mkCh[id]=L.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:'#8a919c',fontFamily:'Inter,system-ui,sans-serif',fontSize:11},grid:{vertLines:{color:'#141920'},horzLines:{color:'#141920'}},rightPriceScale:{borderColor:'#2c333d'},timeScale:{borderColor:'#2c333d',rightOffset:2,minBarSpacing:.02},
-    handleScroll:{vertTouchDrag:false},crosshair:{mode:0,vertLine:{color:'#5d6571',labelBackgroundColor:'#2c333d'},horzLine:{color:'#5d6571',labelBackgroundColor:'#2c333d'}},localization:{locale:'fr-FR',dateFormat:'dd MMM yyyy'}});
-  build(ch,L)}
-const mkZoom=(ch,days,last)=>{try{days?ch.timeScale().setVisibleRange({from:new Date(Date.parse(last)-days*864e5).toISOString().slice(0,10),to:last}):ch.timeScale().fitContent()}catch(e){ch.timeScale().fitContent()}};
-const mkFmt=f=>({priceFormat:{type:'custom',formatter:f,minMove:.01}});
-
-// ---------- Comparer : force face au BTC ----------
-// performance d'un actif mesurée en BTC : positive, il a fait mieux que le bitcoin ; négative, il a fait moins bien
-const FO_P=[['m1',30,'1 mois'],['m3',91,'3 mois'],['y1',365,'1 an']],FO_REF=[['CASH','Dollars gardés en cash'],['SP500','S&P 500'],['NDX','Nasdaq 100'],['OR','Or'],['WTI','Pétrole WTI'],['EUR','Euro']];
-let foC=(()=>{try{return JSON.parse(localStorage.getItem('pfbtc_force')||'{}')}catch(e){return {}}})();
-// valeur connue à la date ts (dernière clôture avant), vide si le trou dépasse 6 jours
-function foAt(L,ts){let lo=0,hi=L.length;while(lo<hi){const m=(lo+hi)>>1;if(L[m][0]<=ts)lo=m+1;else hi=m}const x=L[lo-1];return x&&ts-x[0]<6*864e5?x[1]:null}
-async function foLoad(sym){const f=formulaOf(sym),c=foC[sym];if(c&&c.f===f&&Date.now()-c.at<6*36e5)return c;
-  let e;try{e=parse(f)}catch(x){return null}
-  const now=Date.now(),from=now-380*864e5,sr={};for(const l of syms(e))sr[l]=await legSeries(l,'1d',from);
-  const r={at:now,f};let n=0;for(const [k,d] of FO_P){const q={};let ok=true;for(const l in sr){const v=foAt(sr[l],now-d*864e5);if(!v){ok=false;break}q[l]=v}if(ok)try{const y=evalE(e,l=>q[l]);if(y>0){r[k]=y;n++}}catch(x){}}
-  if(n){foC[sym]=r;try{localStorage.setItem('pfbtc_force',JSON.stringify(foC))}catch(x){}}return n?r:null}
-// variation en BTC sur chaque période, avec le cours en direct
-function foVal(sym){const c=foC[sym];if(!c)return null;const L=livePx(formulaOf(sym));if(!(L.v>0))return null;const o={};for(const [k] of FO_P){const v=c[k]?L.v/c[k]-1:null;o[k]=v!=null&&Math.abs(v)<.0005?0:v}return o}
-async function foRefs(){const b=await cotPrice('BTC');if(!b?.d?.length)return {list:[],btc:null};
-  const at=(x,d)=>{let i=bsGe(x.d,d);if(i>=x.d.length||x.d[i]>d)i--;return i>=0&&Date.parse(d)-Date.parse(x.d[i])<8*864e5?x.c[i]:null};
-  const back=(d,n)=>new Date(Date.parse(d)-n*864e5).toISOString().slice(0,10),lb=b.d.at(-1),btc={d:lb},list=[];
-  for(const [k,n] of FO_P){const v=at(b,back(lb,n));btc[k]=v?b.c.at(-1)/v-1:null}
-  const px=await Promise.all(FO_REF.map(([k])=>k==='CASH'?null:cotPrice(k)));
-  FO_REF.forEach(([k,nm],i)=>{const x=px[i],r={};if(k==='CASH'){for(const [p] of FO_P)r[p]=btc[p]!=null?1/(1+btc[p])-1:null}
-    else{if(!x?.d?.length||mkAgo(x.d.at(-1))>12)return;const l=x.d.at(-1)<lb?x.d.at(-1):lb,a1=at(x,l),b1=at(b,l);for(const [p,n] of FO_P){const a0=at(x,back(l,n)),b0=at(b,back(l,n));r[p]=a0&&b0&&a1&&b1?(a1/b1)/(a0/b0)-1:null}}
-    if(FO_P.some(([p])=>r[p]!=null))list.push({k,nm,r})});return {list,btc}}
-const foMine=()=>{const P=view('all').P,held=Object.values(P).filter(p=>p.qty>0&&!isFiat(p.sym)&&p.sym!=='BTC').map(p=>p.sym);return {held,watch:Object.keys(S.watch||{}).filter(x=>x!=='BTC'&&!isFiat(x)&&!held.includes(x))}};
-let foBusy=false,foRf=null;
-async function cmpDraw(){cmpRender();if(foBusy)return;foBusy=true;
-  try{if(!foRf||Date.now()-foRf.t>36e5){const v=await foRefs();if(v.btc)foRf={t:Date.now(),v};cmpRender()}
-    const {held,watch}=foMine(),all=[...held,...watch],miss=all.filter(s=>!livePx(formulaOf(s)).v);if(miss.length)await refresh(miss.map(formulaOf));
-    for(const s of all){const c=foC[s],f=c&&c.f===formulaOf(s)&&Date.now()-c.at<6*36e5;if(!f){await foLoad(s);cmpRender()}}}
-  finally{foBusy=false;cmpRender()}}
-function cmpRender(){if(!mkVis()||$('mk-cmp').hidden)return;const p=CFG.foP||'m3',pl=FO_P.find(x=>x[0]===p)[2],{held,watch}=foMine(),btc=foRf?.v.btc;
-  const mk=l=>l.map(s=>({s,nm:S.assets[s]?.name||s,r:foVal(s)})),H=mk(held),W=mk(watch),R=(foRf?.v.list||[]).map(x=>({ref:1,s:x.k,nm:x.nm,r:x.r}));
-  const mx=Math.max(.02,...[...H,...W,...R].map(x=>Math.abs(x.r?.[p]??0)).filter(x=>x<3));
-  const row=x=>{const v=x.r?.[p],w=v==null?0:Math.min(50,Math.abs(v)/mx*50),in0=`${x.ref?'':logo(x.s)}<span class="fon"><b>${esc(x.nm)}</b><span class="fob"><i class="${cls(v)}" style="width:${w}%;${v<0?'right:50%':'left:50%'}"></i></span></span><span class="r2v"><b class="${cls(v)}">${v==null?(foBusy?'…':'—'):cpc(v*100)}</b></span>`;
-    return x.ref?`<div class="r2 for">${in0}</div>`:`<button class="r2" data-a="det" data-s="${esc(x.s)}">${in0}</button>`};
-  const grp=(t,l,e)=>l.length?`<h3 class="mkh">${t}</h3><div class="lst">${l.sort((a,b)=>(b.r?.[p]??-99)-(a.r?.[p]??-99)).map(row).join('')}</div>`:e?`<h3 class="mkh">${t}</h3><p class="nm">${e}</p>`:'';
-  const k=H.filter(x=>x.r?.[p]!=null),up=k.filter(x=>x.r[p]>0).length,none=[...H,...W].filter(x=>x.r?.[p]==null);
-  mkOut('mk-cmp',`<h3 class="mkt">Force face au BTC</h3><p class="nm">En vert, l’actif a fait mieux que le bitcoin sur la période. En rouge, garder des BTC aurait fait mieux.</p>${mkSeg('fop',p,FO_P.map(x=>[x[0],x[2]]))}
-  ${k.length?`<p class="cread"><b>${k.length>1&&up===k.length?`Tes ${up} positions`:`${up||(k.length>1?'Aucune':0)} de tes ${k.length} position${k.length>1?'s':''}`}</b> ${up>1?'ont':'a'} battu le bitcoin sur ${pl}.${btc?.[p]!=null?` Dans le même temps, le bitcoin a fait <b class="${cls(btc[p])}">${cpc(btc[p]*100)}</b> en dollars.`:''}</p>`.replace(/<b>1 de tes 1 position<\/b> a/,'<b>Ta position</b> a').replace(/<b>0 de tes 1 position<\/b> a/,'<b>Ta position</b> n’a pas'):btc?.[p]!=null?`<p class="cread">Le bitcoin a fait <b class="${cls(btc[p])}">${cpc(btc[p]*100)}</b> en dollars sur ${pl}.</p>`:''}
-  ${grp('Tes positions',H,'Aucune position ouverte hors BTC.')}${grp('Tes listes de suivi',W)}${grp('Repères',R)}
-  ${none.length&&!foBusy?`<p class="nm">Pas assez d’historique sur ${pl} pour ${esc(none.map(x=>x.s).join(', '))}${CFG.tdkey?'':' (les actions et métaux demandent la clé Twelve Data, à saisir dans Réglages)'}.</p>`:''}
-  <p class="nm csrc">Calcul en BTC, avec le cours en direct pour tes actifs et la dernière clôture disponible${btc?` (${mkFr(btc.d)})`:''} pour les repères. Une performance passée ne dit rien de la suite.</p>`)}
-
-// ---------- Bitcoin : cycle ----------
-async function cycDraw(){const [d,px]=await Promise.all([mkGet('cycle'),cotPrice('BTC')]);if($('mk-btc').hidden)return;
-  if(!d?.d?.length){mkOut('mk-btc',`<h3 class="mkt">Cycle du bitcoin</h3>${MK_KO}`);return}
-  const n=d.d.length-1,p=btcUsd()||px?.c.at(-1)||d.p[n],m=d.m[n],us=v=>Math.round(v).toLocaleString('fr-FR')+' $';
-  let ath=0,ad='';(px?.h||d.p).forEach((v,i)=>{if(v>ath){ath=v;ad=(px?.d||d.d)[i]}});if(p>ath){ath=p;ad=today()}
-  const g=(p/ath-1),a=p/m-1;let under=0,tot=0;d.m.forEach((v,i)=>{if(v){tot++;if(d.p[i]<v)under++}});
-  const per=CFG.cycP||'10y';
-  mkOut('mk-btc',`<h3 class="mkt">Cycle du bitcoin</h3><p class="nm">Où se trouve le prix par rapport à son dernier sommet et à sa moyenne de long terme.</p>
-  <div class="ckg">${mkTile('Bitcoin aujourd’hui',us(p),'Cours en direct','',1)}
-  ${mkTile('Dernier sommet',us(ath),`<span class="${cls(g)}">${cpc(g*100)}</span> depuis le ${mkFr(ad)}`)}
-  ${mkTile('Moyenne sur 200 semaines',us(m),`<span class="${cls(a)}">${cpc(a*100)}</span> · le prix est ${a>=0?'au-dessus':'en dessous'}`)}</div>
-  <p class="cread">${a>=0?`Le bitcoin est au-dessus de sa moyenne de 200 semaines.`:'Le bitcoin est sous sa moyenne de 200 semaines.'} Depuis ${d.d[d.m.findIndex(x=>x)].slice(0,4)}, il a passé ${Math.round(under/tot*100)} % du temps en dessous.</p>
-  ${mkSeg('cycp',per,[['2y','2 ans'],['5y','5 ans'],['10y','10 ans'],['all','Tout']])}
-  <div class="card cch"><div class="mkl"><span><i style="background:#eceef1"></i>Prix</span><span><i style="background:#f7931a"></i>Moyenne 200 semaines</span></div><div id="cycc" class="mkc"></div><p class="nm chint">Échelle logarithmique : une même hauteur représente toujours le même pourcentage.</p></div>
-  ${mkSrc('Source : Bitstamp, clôtures de chaque semaine.',d,5)}`);
-  mkChart('cycc',(ch,L)=>{ch.priceScale('right').applyOptions({mode:L.PriceScaleMode.Logarithmic});const f=mkFmt(v=>v>=1000?Math.round(v).toLocaleString('fr-FR'):fpx(v)),s=(arr,c,w)=>{const x=ch.addSeries(L.LineSeries,{...f,color:c,lineWidth:w,lastValueVisible:false,priceLineVisible:false});x.setData(d.d.map((t,i)=>arr[i]?{time:t,value:arr[i]}:null).filter(Boolean))};
-    s(d.m,'#f7931a',2);s(d.p,'#eceef1',1.5);mkZoom(ch,{'2y':731,'5y':1826,'10y':3652}[per],d.d[n])})}
-
-// ---------- Positionnement : flux des ETF ----------
-const fmu=(v,s)=>{const a=Math.abs(v),g=v<0?'−':s&&v>0?'+':'';return g+(a>=1000?cdec((a/1000).toFixed(2))+' Md $':Math.round(a)+' M$')};
-const etfSum=(x,n)=>x.f.slice(-n).reduce((a,b)=>a+b,0);
-function etfRun(x){let r=0;const s=Math.sign(x.f.at(-1));if(s)for(let i=x.f.length-1;i>=0&&Math.sign(x.f[i])===s;i--)r++;return [r,s]}
-async function etfDraw(){const d=await mkGet('etf');if($('mk-etf').hidden)return;
-  if(!d?.a?.BTC){mkOut('mk-etf',`<h3 class="mkt">Flux des ETF</h3>${MK_KO}`);return}
-  const ks=['BTC','ETH',...Object.keys(d.a).filter(k=>!['BTC','ETH'].includes(k)).sort()].filter(k=>d.a[k]),k=ks.includes(CFG.etf)?CFG.etf:'BTC',x=d.a[k],per=CFG.etfP||'3m',nm={BTC:'bitcoin',ETH:'ethereum',SOL:'solana'}[k]||k;
-  const l=x.f.at(-1),s5=etfSum(x,5),s21=etfSum(x,21),tot=etfSum(x,x.f.length),[r,sg]=etfRun(x);
-  mkOut('mk-etf',`<h3 class="mkt">Flux des ETF</h3><p class="nm">Argent qui entre ou sort chaque jour de bourse des fonds américains cotés. Une entrée oblige le fonds à acheter la crypto, une sortie à en vendre.</p>
-  <div class="dwc">${ks.map(z=>`<button class="chip${z===k?' on':''}" data-a="etf" data-k="${esc(z)}">${esc({BTC:'Bitcoin',ETH:'Ethereum',SOL:'Solana',HYPE:'Hyperliquid'}[z]||z)}</button>`).join('')}</div>
-  <div class="ckg">${mkTile('Dernière séance, '+mkFr(x.d.at(-1),{weekday:'long',day:'numeric',month:'short'}),fmu(l,1),r>1?`${r}<sup>e</sup> séance d’affilée ${sg>0?'d’entrées':'de sorties'}`:'',cls(l),1)}${mkTile('5 dernières séances',fmu(s5,1),'',cls(s5))}${mkTile('Un mois (21 séances)',fmu(s21,1),'',cls(s21))}</div>
-  <p class="cread">Sur un mois, les ETF ${nm} ont ${s21>=0?'reçu':'perdu'} ${fmu(Math.abs(s21))}. Depuis leur lancement (${mkFr(x.d[0],{month:'long',year:'numeric'})}), le total est de ${fmu(tot,1)}.</p>
-  ${mkSeg('etfp',per,[['1m','1M'],['3m','3M'],['1y','1A'],['all','Tout']])}
-  <div class="card cch"><div class="mkl"><span><i style="background:#16c784"></i>Entrées</span><span><i style="background:#ea3943"></i>Sorties</span><span><i style="background:#f7931a"></i>Total depuis le lancement</span></div><div id="etfc" class="mkc"></div></div>
-  ${mkSrc('Source : DefiLlama, flux nets en dollars.',d,5)}`);
-  mkChart('etfc',(ch,L)=>{const f=mkFmt(v=>fmu(v)),h=ch.addSeries(L.HistogramSeries,{...f,priceLineVisible:false,lastValueVisible:false});h.setData(x.d.map((t,i)=>({time:t,value:x.f[i],color:x.f[i]>=0?'#16c784':'#ea3943'})));
-    let c=0;const t=ch.addSeries(L.LineSeries,{...f,color:'#f7931a',lineWidth:2,priceLineVisible:false},1);t.setData(x.d.map((q,i)=>({time:q,value:+(c+=x.f[i]).toFixed(1)})));ch.panes()[0].setStretchFactor?.(1.6);mkZoom(ch,{'1m':31,'3m':92,'1y':366}[per],x.d.at(-1))})}
-
-// ---------- Positionnement : excès du marché ----------
-const fgL=v=>v<=24?['Peur extrême','down']:v<=44?['Peur','down']:v<=55?['Neutre','']:v<=75?['Euphorie','up']:['Euphorie extrême','up'];
-// taux de financement des contrats perpétuels OKX : ce que les acheteurs à crédit paient aux vendeurs, ramené à l'année
-async function fundGet(b){const m=MKT['f'+b];if(m&&Date.now()-m.t<18e5)return m.d;try{const j=await (await tfetch(`https://www.okx.com/api/v5/public/funding-rate-history?instId=${b}-USDT-SWAP&limit=100`)).json();
-  const L=(j?.data||[]).map(x=>[+x.fundingTime,+(x.realizedRate||x.fundingRate)]).filter(x=>x[0]>0&&isFinite(x[1])).sort((a,b)=>a[0]-b[0]);if(L.length<10)return m?.d||null;
-  const an=n=>{const l=L.filter(x=>x[0]>L.at(-1)[0]-n*864e5);const h=(l.at(-1)[0]-l[0][0])/36e5/(l.length-1);return l.reduce((a,x)=>a+x[1],0)/l.length*(8760/h)*100};
-  const d={w:an(7),all:an(60),at:L.at(-1)[0],n:Math.round((L.at(-1)[0]-L[0][0])/864e5)};MKT['f'+b]={t:Date.now(),d};return d}catch(e){return m?.d||null}}
-const levL=v=>v<0?['Vendeurs dominants','down']:v<5?['Faible','']:v<=15?['Normal','']:v<=30?['Élevé','w']:['Très élevé','w'];
-async function excDraw(){const [d,fb,fe]=await Promise.all([mkGet('exces'),fundGet('BTC'),fundGet('ETH')]);if($('mk-exc').hidden)return;const per=CFG.excP||'1y';let h='<h3 class="mkt">Excès du marché</h3><p class="nm">L’humeur des investisseurs crypto et le niveau des paris à crédit. Les extrêmes signalent un marché tendu, pas un moment pour acheter ou vendre.</p>';
-  if(d?.d?.length){const n=d.d.length-1,v=d.v[n],[l,c]=fgL(v),ag=(x)=>d.v[Math.max(0,n-x)];let r=0;for(let i=n;i>=0&&fgL(d.v[i])[0]===l;i--)r++;const y=d.v.slice(-365),lo=Math.min(...y),hi=Math.max(...y);
-    h+=`<div class="card cch"><div class="cgh"><span>Peur et euphorie <span class="ptag">${esc(l)}</span></span><b>${v} / 100</b></div><div class="pt fgb"><div class="mk" style="left:${v}%;background:#eceef1"></div></div><div class="csc"><span>Peur</span><span>Euphorie</span></div>
-    <p class="nm">Indice Crypto Fear &amp; Greed d’<b>Alternative.me</b>, ${mkFr(d.d[n])}.</p><div class="ikp"><div><span>Il y a 7 jours</span><b>${ag(7)}</b><small>${fgL(ag(7))[0]}</small></div><div><span>Il y a un mois</span><b>${ag(30)}</b><small>${fgL(ag(30))[0]}</small></div></div>
-    <p class="nm">${r>1?`${r} jours d’affilée en « ${l.toLowerCase()} ». `:''}Sur un an : entre ${lo} et ${hi}.</p>
-    ${mkSeg('excp',per,[['3m','3M'],['1y','1A'],['all','Tout']])}<div id="excc" class="mkc s"></div></div>`}else h+=MK_KO;
-  const lev=(nm,x)=>{if(!x)return '';const [l,c]=levL(x.w);return mkTile('Levier sur '+nm,cpc(x.w)+'<small> /an</small>',`<b class="${c==='w'?'mkw':c}">${l}</b> · moyenne ${x.n} jours : ${cpc(x.all)}`)};
-  h+=fb||fe?`<h3 class="mkh">Paris à crédit</h3><div class="ckg">${lev('bitcoin',fb)}${lev('ethereum',fe)}</div><p class="nm">C’est le coût payé par ceux qui parient à la hausse à crédit, en moyenne sur 7 jours. Autour de 10 % par an, c’est l’équilibre habituel. Au-delà de 30 %, beaucoup de monde parie dans le même sens et les baisses peuvent être brutales. En négatif, ce sont les paris à la baisse qui dominent.</p>`:'<p class="nm">Niveau de levier indisponible pour le moment (OKX ne répond pas).</p>';
-  mkOut('mk-exc',h+mkSrc('Sources : Alternative.me (indice), OKX (taux de financement des contrats perpétuels, en direct).',d,3));
-  if(d?.d?.length)mkChart('excc',(ch,L)=>{const s=ch.addSeries(L.LineSeries,{...mkFmt(v=>String(Math.round(v))),color:'#f7931a',lineWidth:2,priceLineVisible:false,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:100}})});s.setData(d.d.map((t,i)=>({time:t,value:d.v[i]})));ch.priceScale('right').applyOptions({scaleMargins:{top:.03,bottom:.03}});for(const p of [25,75])s.createPriceLine({price:p,color:'rgba(236,238,241,.25)',lineWidth:1,lineStyle:1,axisLabelVisible:false});mkZoom(ch,{'3m':92,'1y':366}[per],d.d.at(-1))})}
-
-// ---------- Macro ----------
-// Calendriers officiels 2027 (federalreserve.gov, bls.gov). À compléter chaque année.
-const MAC_C=[['fed','Décision de la Fed sur les taux',14,0,'01-27 03-17 04-28 06-09 07-28 09-15 10-27 11-17'],['cpi','Inflation américaine',8,30,'01-13 02-11 03-10 04-13 05-12 06-10 07-14 08-11 09-14 10-14 11-10 12-10'],['job','Emploi américain',8,30,'01-08 02-05 03-05 04-02 05-07 06-04 07-02 08-06 09-03 10-08 11-05 12-03']];
-const nyAt=(d,h,m)=>{const n=+new Date(d+'T12:00:00Z').toLocaleString('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false});return Date.parse(d+'T00:00:00Z')+(h+12-n)*36e5+m*6e4};
-const macNext=()=>MAC_C.flatMap(([k,t,h,m,l])=>l.split(' ').map(x=>({k,t,at:nyAt('2027-'+x,h,m)}))).filter(x=>x.at>Date.now()).sort((a,b)=>a.at-b.at);
-const MAC_S={taux:['Taux de la Fed','Le loyer de l’argent aux États-Unis. Quand il monte, les placements sans risque rapportent plus et les actifs risqués attirent moins.'],cpi:['Inflation sur un an','Hausse des prix à la consommation américains sur 12 mois. L’objectif de la Fed est proche de 2 %.'],cpi_core:['Inflation hors énergie et alimentation','La même mesure sans les prix les plus changeants. La Fed la regarde de près.'],m2:['Masse monétaire sur un an','Quantité de dollars en circulation (M2), variation sur 12 mois. Quand elle augmente, il y a plus d’argent à placer.'],dxy:['Dollar','Indice du dollar face aux grandes devises. Un dollar fort pèse souvent sur les actifs cotés en dollars.'],t10:['Taux américain à 10 ans','Ce que rapporte un prêt de 10 ans à l’État américain.'],chomage:['Chômage','Part des actifs américains sans emploi.']};
-const macLeft=at=>{const h=Math.floor((at-Date.now())/36e5),j=Math.round((Date.parse(new Date(at).toDateString())-Date.parse(new Date().toDateString()))/864e5);return h<1?'dans moins d’une heure':j===0?'aujourd’hui':j===1?'demain':`dans ${j} jours`};
-async function macDraw(){const [d,dx]=await Promise.all([mkGet('macro'),cotPrice('DXY')]);if($('mk-mac').hidden)return;const Z={...(d?.s||{})};if(dx?.d?.length)Z.dxy={d:dx.d,v:dx.c};
-  const nx=macNext().slice(0,6),one=k=>nx.find(x=>x.k===k),p2=v=>cdec(v.toFixed(2)).replace(/,?0+$/,'')+' %',ks=Object.keys(MAC_S).filter(k=>Z[k]?.v?.length),k=ks.includes(CFG.mac)?CFG.mac:ks[0],per=CFG.macP||'5y';
-  const mo=x=>mkFr(x,{month:'long',year:'numeric'});
-  const tile=q=>{const x=Z[q],n=x.v.length-1,v=x.v[n];let val=p2(v),sub='';
-    if(q==='taux'){const lo=Z.taux_bas?.v?.at(-1);if(lo!=null)val=`${cdec(lo.toFixed(2))} à ${cdec(v.toFixed(2))} %`;let i=n;while(i>0&&x.v[i-1]===v)i--;if(i>0)sub=`${v>x.v[i-1]?'relevé':'baissé'} de ${cdec(Math.abs(v-x.v[i-1]).toFixed(2))} point, effectif le ${mkFr(x.d[i])}`}
-    else if(q==='dxy'){let i=bsGe(x.d,new Date(Date.parse(x.d[n])-91*864e5).toISOString().slice(0,10));const c=v/x.v[i]-1;val=cdec(v.toFixed(1));sub=`<span class="${cls(c)}">${cpc(c*100)}</span> sur 3 mois`}
-    else if(q==='t10'){let i=bsGe(x.d,new Date(Date.parse(x.d[n])-91*864e5).toISOString().slice(0,10));sub=`${cdec(x.v[i].toFixed(2))} % il y a 3 mois`}
-    else sub=`${mo(x.d[n])}, contre ${p2(x.v[n-1])} le mois d’avant`;
-    return `<button class="ck mkb${q===k?' on':''}" data-a="mac" data-k="${q}" aria-pressed="${q===k}"><div class="l">${MAC_S[q][0]}</div><div class="r"><div class="v">${val}</div></div><div class="d">${sub}</div></button>`};
-  mkOut('mk-mac',`<h3 class="mkt">Macro</h3><p class="nm">L’environnement économique américain, celui qui pèse le plus sur le bitcoin et les actions.</p>
-  <h3 class="mkh">Prochaines annonces</h3>${nx.length?`<div class="lst">${nx.map(x=>`<div class="r2 bl"><span><b>${x.t}</b><small>${new Date(x.at).toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</small></span><span class="r2v"><small>${macLeft(x.at)}</small></span></div>`).join('')}</div>`:'<p class="nm">Calendrier de l’année suivante pas encore ajouté.</p>'}
-  <h3 class="mkh">Les chiffres</h3>${ks.length?`<div class="ckg">${ks.map(tile).join('')}</div>
-  <div class="card cch"><h3>${MAC_S[k][0]}</h3><p class="nm">${MAC_S[k][1]}</p>${mkSeg('macp',per,[['1y','1A'],['5y','5A'],['all','Tout']])}<div id="macc" class="mkc s"></div></div>`:MK_KO}
-  ${mkSrc('Sources : FRED (Réserve fédérale de Saint-Louis), calendriers officiels de la Fed et du BLS. Dollar : indice recalculé à partir des taux de la BCE. Heures affichées à ton heure locale.',d,9)}`);
-  if(ks.length)mkChart('macc',(ch,L)=>{const x=Z[k],s=ch.addSeries(L.LineSeries,{...mkFmt(v=>k==='dxy'?cdec(v.toFixed(1)):cdec(v.toFixed(2))+' %'),color:'#f7931a',lineWidth:2,lineType:k==='taux'?1:0,priceLineVisible:false});s.setData(x.d.map((t,i)=>({time:t,value:x.v[i]})));mkZoom(ch,{'1y':366,'5y':1826}[per],x.d.at(-1))})}
-
-// ---------- fiche d'un actif : tout ce que dit le marché ----------
-const insOf=(d,t)=>{const x=d?.a?.[t];return x?Object.values(x.f).flat().sort((a,b)=>b.d.localeCompare(a.d)):null};
-const insName=n=>n.toLowerCase().replace(/(^|[\s\-'.])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
-async function mkFiche(sym){const box=$('dmk');box.innerHTML='';if(isFiat(sym))return;
-  const F=await fiches(),f=F.actifs?.[F.alias?.[sym]||sym],tk=f?.type==='action'?f.ticker:null,ck=COT_A.find(x=>x[0]===sym&&x[4]==='crypto');
-  if(sym!=='BTC'&&!livePx(formulaOf(sym)).v)await refresh([formulaOf(sym)]).catch?.(()=>{});
-  const [,etf,ini]=await Promise.all([sym==='BTC'?null:foLoad(sym),mkGet('etf'),tk?mkGet('inities'):null,ck&&!cotData?(cotBusy??=cotRefresh().finally(()=>{cotBusy=null})):null]);if(dSym!==sym)return;
-  const it=[];
-  if(sym!=='BTC'){const v=foVal(sym);if(v&&FO_P.some(([k])=>v[k]!=null))it.push(`<button class="mkf" data-a="gomk" data-k="cmp"><span class="l">Face au BTC</span><span class="mk3">${FO_P.map(([k,,l])=>`<span><small>${l}</small><b class="${cls(v[k])}">${v[k]==null?'—':cpc(v[k]*100)}</b></span>`).join('')}</span></button>`)}
-  const cd=ck&&cotData?.A?.[sym];if(cd?.N?.length>1){const z=cotAnal(cd);it.push(`<button class="mkf" data-a="gomk" data-k="cot" data-s="${sym}"><span class="l">Positionnement COT <span class="cst ${z.v[0]}">${z.v[1]}</span></span><span class="d">${z.t}</span></button>`)}
-  const x=etf?.a?.[sym];if(x){const s=etfSum(x,5),l=x.f.at(-1);it.push(`<button class="mkf" data-a="gomk" data-k="etf" data-s="${sym}"><span class="l">Flux des ETF</span><span class="d"><b class="${cls(l)}">${fmu(l,1)}</b> le ${mkFr(x.d.at(-1),{day:'numeric',month:'long'})}, <b class="${cls(s)}">${fmu(s,1)}</b> sur 5 séances</span></button>`)}
-  if(sym==='BTC')it.push(`<button class="mkf" data-a="gomk" data-k="btc"><span class="l">Cycle du bitcoin</span><span class="d">Moyenne sur 200 semaines et écart au dernier sommet</span></button>`);
-  let h=it.length?`<h2 class="ih">Ce que dit le marché</h2><div class="lst mkfl">${it.join('')}</div>`:'';
-  const T=tk?insOf(ini,tk):null;if(T){const c=new Date(Date.now()-91*864e5).toISOString().slice(0,10),L=T.filter(t=>t.d>=c),sm=q=>L.filter(t=>t.c===q).reduce((a,t)=>a+t.m,0),b=sm('P'),v=sm('S'),pl=L.filter(t=>t.c==='S'&&t.plan).reduce((a,t)=>a+t.m,0),m$=q=>q>=1e6?fmu(q/1e6):Math.round(q/1e3)+' k$';
-    h+=`<h2 class="ih">Achats et ventes des dirigeants</h2><div class="ikp"><div><span>Achats sur 3 mois</span><b class="${b?'up':''}">${b?m$(b):'Aucun'}</b></div><div><span>Ventes sur 3 mois</span><b class="${v?'down':''}">${v?m$(v):'Aucune'}</b>${v?`<small>dont ${Math.round(pl/v*100)} % programmées à l’avance</small>`:''}</div></div>
-    ${T.length?`<div class="lst">${T.slice(0,6).map(t=>`<div class="r2 bl"><span><b>${esc(insName(t.n))}</b><small>${esc(t.r)}${t.r?' · ':''}${mkFr(t.d)}${t.plan?' · programmé':''}</small></span><span class="r2v"><b class="${t.c==='P'?'up':'down'}">${t.c==='P'?'Achat':'Vente'} ${m$(t.m)}</b><small>${t.q.toLocaleString('fr-FR')} actions</small></span></div>`).join('')}</div>`:''}
-    <p class="nm">Un dirigeant vend souvent pour payer ses impôts ou diversifier son patrimoine. Un achat avec son propre argent est plus rare, et plus parlant. Source : SEC, formulaires 4 de ${esc(tk)}.</p>`}
-  box.innerHTML=h}
-
-// ---------- signaux de l'accueil : une ligne quand une rubrique dit quelque chose d'important sur ses actifs ----------
-async function sigList(){const {held,watch}=foMine(),mine=new Set(['BTC',...held]),out=[],add=(id,p,t,s,go,sym)=>out.push({id,p,t,s,go,sym});
-  if(CFG.cotNew)add('cot'+CFG.cotNew,5,'Nouveau rapport COT','Publié le '+cdate(CFG.cotNew),'cot');
-  const c=cotData||cotLoadCache();if(c?.A)for(const k of mine){const x=c.A[k];if(!x||x.N?.length<3)continue;const ev=cotEvents(x,x.N.length-1),D=x.D.at(-1);if(ev.length&&mkAgo(cPub(D))<=5)add('cote'+k+D,8,`COT, ${COT_A.find(z=>z[0]===k)[1]}`,ev.join(', '),'cot',k)}
-  const [e,x,m,cy,ini,F]=await Promise.all([mkGet('etf'),mkGet('exces'),mkGet('macro'),mkGet('cycle'),mkGet('inities'),fiches()]);
-  if(e?.a)for(const k of mine){const z=e.a[k];if(!z||z.f.length<60||mkAgo(z.d.at(-1))>5)continue;const l=z.f.at(-1),w=z.f.slice(-61,-1),nm=COT_A.find(q=>q[0]===k)?.[1]||k,[r,sg]=etfRun(z),dd=mkFr(z.d.at(-1),{day:'numeric',month:'long'});
-    if(l>Math.max(...w)&&l>0)add('etf'+k+z.d.at(-1),7,`ETF ${nm} : ${fmu(l,1)}`,`Plus grosse entrée en 3 mois, le ${dd}`,'etf',k);
-    else if(l<Math.min(...w)&&l<0)add('etf'+k+z.d.at(-1),7,`ETF ${nm} : ${fmu(l,1)}`,`Plus grosse sortie en 3 mois, le ${dd}`,'etf',k);
-    else if(r>=7)add('etfr'+k+z.d.at(-r),6,`ETF ${nm} : ${r} séances ${sg>0?'d’entrées':'de sorties'} d’affilée`,`${fmu(z.f.slice(-r).reduce((a,b)=>a+b,0),1)} au total`,'etf',k)}
-  if(x?.v?.length>40&&mkAgo(x.d.at(-1))<=3){const v=x.v.at(-1),z=v<=20?'b':v>=80?'h':'';if(z){let i=x.v.length-1;while(i>0&&(z==='b'?x.v[i-1]<=20:x.v[i-1]>=80))i--;add('fg'+z+x.d[i],4,`${fgL(v)[0]} sur le marché crypto`,`Indice à ${v} sur 100 (Alternative.me)`,'exc')}}
-  if(cy?.d?.length>60&&mkAgo(cy.d.at(-1))<=8){const n=cy.d.length-1,s=i=>Math.sign(cy.p[i]-cy.m[i]);for(let i=n-1;i>=n-2;i--){if(s(n)!==s(i)&&s(i)){add('c2'+cy.d[i],9,`Le bitcoin passe ${s(n)>0?'au-dessus de':'sous'} sa moyenne de 200 semaines`,'Repère de long terme','btc');break}}}
-  const mn=macNext()[0];if(mn&&mn.at-Date.now()<36*36e5)add('mac'+mn.at,7.5,mn.t,`${macLeft(mn.at).replace(/^./,z=>z.toUpperCase())} à ${new Date(mn.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`,'mac');
-  if(m?.s?.taux){const z=m.s.taux,n=z.v.length-1;let i=n;while(i>0&&z.v[i-1]===z.v[n])i--;if(i&&mkAgo(z.d[i])<=4)add('fed'+z.d[i],9,`La Fed ${z.v[n]>z.v[i-1]?'relève':'baisse'} son taux`,`Désormais ${cdec(z.v[n].toFixed(2))} % au maximum`,'mac')}
-  for(const k of [...held,...watch]){const t=F.actifs?.[F.alias?.[k]||k]?.ticker,L=t&&insOf(ini,t);if(!L)continue;const b=L.filter(z=>z.c==='P'&&mkAgo(z.d)<=14);if(b.length)add('in'+t+b[0].d,8,`${t} : un dirigeant a acheté`,`${esc(insName(b[0].n))}, ${mkFr(b[0].d)}`,'det',k)}
-  const seen=new Set(CFG.sigSeen||[]);return out.filter(z=>!seen.has(z.id)).sort((a,b)=>b.p-a.p)}
-let SIG=[],sigOpen=false;
-async function sigDraw(){try{SIG=await sigList()}catch(e){SIG=[]}sigRender()}
-function sigRender(){const b=$('sig');b.hidden=!SIG.length;if(!SIG.length){b.innerHTML='';sigOpen=false;return}
-  b.innerHTML=(sigOpen?SIG:SIG.slice(0,1)).map(z=>`<button class="sgr" data-a="sig" data-id="${esc(z.id)}"><span class="bdot"></span><span><b>${esc(z.t)}</b><small>${z.s}</small></span><span class="nm">Voir ›</span></button>`).join('')+(SIG.length>1?`<button class="lnk sgm" data-a="sigm">${sigOpen?'Réduire':`et ${SIG.length-1} autre${SIG.length>2?'s':''} signa${SIG.length>2?'ux':'l'}`}</button>`:'')}
-function sigGo(id){const z=SIG.find(x=>x.id===id);if(!z)return;CFG.sigSeen=[...(CFG.sigSeen||[]),id].slice(-80);SIG=SIG.filter(x=>x!==z);saveCfg();sigRender();if(z.go==='det')openDetail(z.sym);else mkGo(z.go,z.sym)}
-function mkGo(k,sym){if($('ddlg').open){$('ddlg').close();$('dtv').innerHTML=''}if(['cot','etf','exc'].includes(k)){CFG.mk='pos';CFG.mkp=k}else CFG.mk=k;
-  if(k==='cot'&&sym){CFG.cot=sym;if($('cota').options.length)$('cota').value=sym}if(k==='etf'&&sym)CFG.etf=sym;show('mk');scrollTo({top:0})}
-setTimeout(sigDraw,3000);setInterval(()=>{if(!document.hidden)sigDraw()},15*6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(sigDraw,1500)});
-const MK_A={cycp:['cycP',cycDraw],etf:['etf',etfDraw],etfp:['etfP',etfDraw],excp:['excP',excDraw],mac:['mac',macDraw],macp:['macP',macDraw]};
-
 // ---------- menu d'actions (⋯) ----------
 const MORE={};
 function more(k,title,items){MORE[k]={title,items};return `<button class="mbtn" data-a="more" data-m="${k}" aria-label="Plus d’actions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`}
 function openMore(k){const m=MORE[k];if(!m)return;$('msheet').innerHTML=`<div class="msh"><div class="mgrab"></div><div class="mt">${m.title}</div>${m.items.map(([a,l,sy,ex])=>`<button class="mi" data-a="${a}"${sy!=null?` data-s="${esc(sy)}"`:''} ${ex||''}>${esc(l)}</button>`).join('')}<button class="mi mc" data-a="mclose">Annuler</button></div>`;$('msheet').showModal()}
 $('msheet').addEventListener('click',e=>{if(e.target===$('msheet'))$('msheet').close()});
 // ---------- onglets ----------
-const TABS=['home','pos','mk','set'];
-function show(t){CFG.tab=t;saveCfg();document.querySelector('header').classList.toggle('mini',t!=='home');document.querySelector('header').hidden=t==='mk'||t==='set';
+const TABS=['home','pos','cot','set'];
+function show(t){CFG.tab=t;saveCfg();document.querySelector('header').classList.toggle('mini',t!=='home');document.querySelector('header').hidden=t==='cot'||t==='set';
   for(const k of TABS){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}
-  $('add').hidden=!(t==='home'||t==='pos');if(t==='home')requestAnimationFrame(drawLine);mkShow();if(t==='set'){drawBk();drawAlerts()}if(t==='pos')subShow(CFG.sub)}
+  $('add').hidden=!(t==='home'||t==='pos');if(t==='home')requestAnimationFrame(drawLine);if(t==='cot')cotInit();if(t==='set'){drawBk();drawAlerts()}if(t==='pos')subShow(CFG.sub)}
 function subShow(k){k='list';CFG.sub=k;saveCfg();for(const b of $('sub').children)b.setAttribute('aria-pressed',b.dataset.k===k);$('v-list').hidden=k!=='list';$('v-jour').hidden=k!=='jour';$('v-watch').hidden=k!=='watch';$('sort').hidden=k!=='list';$('wbar').hidden=k==='watch';$('pq').hidden=k==='watch';$('pfpie').hidden=k!=='list';drawDonut()}
 for(const k of TABS)$('t-'+k).onclick=()=>{if(k==='pos'&&!$('v-pos').hidden){jsym=null;render()}show(k)};
 $('sort').value=CFG.sort;$('sort').onchange=()=>{CFG.sort=$('sort').value;saveCfg();render()};
@@ -1545,13 +1335,7 @@ document.addEventListener('click',e=>{
   else if(a==='bkres'){const l=bkList();const k=l[+b.dataset.i];if(k)confirmBox('Restaurer cette copie ?',`Copie du ${new Date(k.at).toLocaleString('fr-FR')}. Tes données actuelles seront remplacées (une copie en est gardée).`,()=>{snapshot('avant restauration');S=JSON.parse(k.s);S.hist??={};S.alerts??={};save();toast('Copie restaurée')},'Restaurer','Annuler')}
   else if(a==='hist')openDetail(s);
   else if(a==='dw'){dW=b.dataset.w;detailTop()}
-  else if(a==='mk'){CFG.mk=b.dataset.k;saveCfg();mkShow()}
-  else if(a==='mkp'){CFG.mkp=b.dataset.k;saveCfg();mkShow()}
-  else if(a==='gomk')mkGo(b.dataset.k,s);
-  else if(a==='sig')sigGo(b.dataset.id);
-  else if(a==='sigm'){sigOpen=!sigOpen;sigRender()}
-  else if(a==='fop'){CFG.foP=b.dataset.k;saveCfg();cmpRender()}
-  else if(MK_A[a]){CFG[MK_A[a][0]]=b.dataset.k;saveCfg();MK_A[a][1]()}
+  else if(a==='gocot'){show('cot')}
   else if(a==='det')openDetail(s);
   else if(a==='cotp'){CFG.cotP=b.dataset.p;saveCfg();for(const x of $('cper').children)x.setAttribute('aria-pressed',x===b);$('crng').hidden=CFG.cotP!=='rng';cotRange()}
   else if(a==='cotal'){CFG.cotAlOn=CFG.cotAlOn===false;saveCfg();if(CFG.cotAlOn&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission();b.setAttribute('aria-pressed',CFG.cotAlOn);b.textContent=CFG.cotAlOn?'Activées':'Désactivées'}
@@ -1889,8 +1673,8 @@ const TUT=[
  ['3. Acheter ou vendre','<ol><li><b>+ Nouvel ordre</b>, puis <b>Acheter</b> ou <b>Vendre</b>.</li><li>Actif, quantité, puis le <b>montant total en BTC</b> payé ou reçu.</li><li>Touche <b>Acheter</b> ou <b>Vendre</b>.</li></ol><p>L’appli calcule seule le <b>prix moyen</b> en BTC et le gain ou la perte. Raccourci : sur une position, les boutons <b>Acheter</b> et <b>Vendre</b> préremplissent l’actif.</p>'],
  ['4. Modifier ou supprimer un ordre','<ol><li>Dans <b>Portefeuille</b>, choisis le portefeuille puis touche l’actif : son <b>historique des transactions</b> s’affiche en bas de sa fiche.</li><li>Touche l’ordre à corriger (ou son bouton <b>Modifier</b>).</li><li>Change ce que tu veux (quantité, montant, date, portefeuille…) puis <b>Enregistrer</b>.</li><li>Pour l’effacer : bouton rouge <b>Supprimer</b>.</li></ol><p>L’historique d’un actif peut aussi être filtré par portefeuille.</p>'],
  ['5. Plusieurs portefeuilles','<ul><li>Dans l’onglet <b>Portefeuille</b>, les boutons <b>Tous</b>, <b>Principal</b>… changent de portefeuille.</li><li><b>+ Portefeuille</b> en crée un (Binance, Coinbase…).</li><li>Dans un portefeuille, <b>Renommer ou supprimer</b>.</li><li><b>Transférer des BTC</b> ou le bouton <b>Transférer</b> d’un actif le déplace d’un portefeuille à l’autre.</li></ul>'],
- ['6. Prix en direct et TradingView','<ul><li>Les cryptos se mettent à jour toutes seules.</li><li>Pour les actions et les métaux : crée une clé gratuite sur twelvedata.com et colle-la dans <b>Réglages</b>.</li><li>Sur une position, <b>Réglages</b> te permet de coller la formule de ton ticker TradingView, par exemple <code>NASDAQ:AAPL/BINANCE:BTCUSDT</code>.</li><li>Touche un actif pour ouvrir sa fiche : graphique, ce que dit le marché, alertes, transactions et actualités.</li></ul>'],
- ['7. L’onglet Marché','<ul><li><b>Positionnement</b> : rapports COT et excès du marché.</li><li><b>Bitcoin</b> : où en est le prix dans son cycle.</li><li><b>Comparer</b> : lesquels de tes actifs battent le BTC.</li><li><b>Macro</b> : taux, inflation et prochaines annonces.</li></ul><p>Quand une rubrique signale quelque chose d’important sur tes actifs, une ligne apparaît sur l’accueil.</p>'],
+ ['6. Prix en direct et TradingView','<ul><li>Les cryptos se mettent à jour toutes seules.</li><li>Pour les actions et les métaux : crée une clé gratuite sur twelvedata.com et colle-la dans <b>Réglages</b>.</li><li>Sur une position, <b>Réglages</b> te permet de coller la formule de ton ticker TradingView, par exemple <code>NASDAQ:AAPL/BINANCE:BTCUSDT</code>.</li><li>Touche un actif pour ouvrir sa fiche : graphique, alertes, transactions et actualités.</li></ul>'],
+ ['7. Le rapport COT','<p>L’onglet <b>COT</b> montre comment les grands investisseurs sont placés sur les marchés à terme : leurs achats, leurs ventes et ce qui s’est passé ensuite. Quand un nouveau rapport sort, une ligne apparaît sur l’accueil.</p>'],
  ['8. Alertes et synchro','<ul><li>Pour une <b>alerte de prix</b>, ouvre la fiche de l’actif.</li><li>Dans <b>Réglages</b>, « Synchronisation » relie ton téléphone et ton ordinateur grâce à ton compte GitHub.</li><li>Une <b>copie automatique</b> est faite chaque jour. Tu peux la restaurer depuis Réglages.</li></ul>'],
  ['9. Sur ton téléphone','<ul><li>iPhone (Safari) : bouton Partager, puis « Sur l’écran d’accueil ».</li><li>Android (Chrome) : menu ⋮, puis « Ajouter à l’écran d’accueil ».</li></ul><p>Tes données restent sur ton téléphone. Pense à <b>Réglages</b>, puis « Copier la sauvegarde », de temps en temps.</p><p>Tu peux revoir ce guide à tout moment avec le bouton <b>Voir le guide</b> dans Réglages.</p>'],
 ];
@@ -1921,7 +1705,7 @@ async function unlockNow(){if(lockBusy)return;lockBusy=true;try{if(await bioChec
 $('unlock').onclick=unlockNow;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(CFG.lock&&hidAt&&Date.now()-hidAt>6e4){lockNow();unlockNow()}});
 lockUi();if(CFG.lock&&canLock()){lockNow();setTimeout(unlockNow,300)}
-render();show(CFG.tab==='cot'?'mk':TABS.includes(CFG.tab)?CFG.tab:'home');schedule();refresh();syncNow();
+render();show(CFG.tab==='mk'?'cot':TABS.includes(CFG.tab)?CFG.tab:'home');schedule();refresh();syncNow();
 for(const k of TABS)$('t-'+k).addEventListener('click',()=>{try{navigator.vibrate?.(6)}catch(e){}scrollTo({top:0,behavior:'smooth'})});
 // appli installable + hors ligne
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
