@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31",
+ "maj": "2027-01-01",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -179,6 +179,18 @@
      "t": "Le bitcoin repasse 51 000 $, en hausse d’environ 7 %",
      "s": "Pointe à 51 577 $ après le compromis sur Waystone, avec environ 343 M$ de positions vendeuses liquidées en 24 h. Les ETF américains ont reçu 53,2 M$ le 30 décembre (chiffre provisoire), après 12,6 M$ de sorties la veille.",
      "u": "https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations/"
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Les agences américaines pressent de quitter les signatures du type utilisé par Bitcoin",
+     "s": "La NSA, le NIST et la CISA demandent de remplacer en priorité plusieurs familles de signatures, dont celle à laquelle appartient la courbe de Bitcoin. Le texte ne cite pas Bitcoin ; le NIST prévoit d’abandonner les courbes de moins de 384 bits après le 31 décembre 2027.",
+     "u": "https://bitcoinmagazine.com/news/nsa-urges-faster-post-quantum-migration"
+    },
+    {
+     "d": "2027-01-01",
+     "t": "Le bitcoin retombe vers 49 100 $ pour le Nouvel An",
+     "s": "Il perd environ 4 % en 24 h et efface une bonne partie du rebond de la veille, alors que Donald Trump dit n’avoir pas encore décidé de nouvelles frappes contre l’Iran. Le pétrole Brent bondit de 7,1 % et 90,1 M$ de positions acheteuses sur le bitcoin sont liquidées.",
+     "u": "https://crypto.news/why-bitcoin-price-down-today-january-1/"
     }
    ]
   },
@@ -322,6 +334,12 @@
      "t": "Coinbase confirme 87,5 M$ de pertes dans le piratage de Noël",
      "s": "Cela représente environ 1 % de ses 8,6 Md$ de trésorerie fin septembre. Son logiciel ne vérifiait pas qu’il contrôlait encore certains comptes Solana en fin de transaction : 298 faux dépôts ont été crédités en 34 minutes. Le défaut est corrigé et les fonds des clients ne sont pas touchés.",
      "u": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "Coinbase donne une échéance à ses contrats sur actions pour contourner le blocage",
+     "s": "Sa filiale de dérivés a déposé auprès de la CFTC une modification de 58 contrats (56 actions et 2 ETF), qui expireraient désormais en décembre 2036 au lieu d’être perpétuels. Elle prend effet le 1er janvier 2027, mais rien ne dit si les échanges peuvent reprendre malgré la décision du juge.",
+     "u": "https://www.cryptotimes.io/2027/01/01/coinbase-files-new-rule-after-court-blocks-equity-perpetual-trading/"
     }
    ]
   },
@@ -439,6 +457,12 @@
      "t": "Le Trésor américain fixe les règles des stablecoins gérés par les États",
      "s": "Les émetteurs jusqu’à 10 Md$ pourront choisir la supervision d’un État américain, avec une transition de 12 mois maximum à partir du 18 janvier 2027. Circle, avec environ 69 Md$ d’USDC, dépasse largement ce seuil, réservé aux émetteurs plus petits.",
      "u": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "Le directeur financier de Circle part, une remplaçante par intérim nommée",
+     "s": "Le départ de Jeremy Fox-Geen, annoncé en septembre, prend effet le 31 décembre. Tamara Schulz, directrice comptable, assure l’intérim dès le 1er janvier 2027 ; Circle précise qu’il n’y a aucun désaccord sur les comptes.",
+     "u": "https://kalkine.com/news/announcements/tamara-schulz-named-circle-internet-group-interim-cfo"
     }
    ]
   },
@@ -756,6 +780,18 @@
      "t": "Lido propose de fermer ses coffres stVaults avant Izar",
      "s": "Ces coffres de staking ne permettent pas d’enregistrer les nouvelles clés post-quantiques à temps. Leurs validateurs devraient sortir vers le 9 janvier 2027 au plus tard ; le vote de la communauté est proposé pour le 4 janvier.",
      "u": "https://research.lido.fi/t/wind-down-stvaults/12360"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "Les signatures des validateurs Ethereum jugées parmi les plus vulnérables",
+     "s": "Cinq agences américaines, dont la NSA et le NIST, demandent de remplacer sans attendre les signatures « à couplage », le type utilisé par les validateurs Ethereum. Leur texte ne cite pas Ethereum, qui prépare déjà leur remplacement avec PQ-Orbit.",
+     "u": "https://www.yahoo.com/news/us/articles/us-agencies-urge-immediate-action-120000610.html"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "8 509 anciens validateurs doivent changer de format avant Izar",
+     "s": "Ces validateurs au format d’origine « 0x00 » détiennent environ 317 300 ETH et doivent être convertis avant la mise à jour Izar. Les ETH dont les clés de retrait sont perdues resteraient bloqués ; les clients des services de staking n’ont rien à faire.",
+     "u": "https://www.cryptotimes.io/2026/12/31/ethereum-starts-phasing-out-0x00-validators-holding-317300-eth/"
     }
    ]
   },
@@ -863,6 +899,12 @@
      "t": "Le SOL perd environ 49 % au 4e trimestre",
      "s": "Vers 60 $ le 30 décembre, il recule d’environ 52 % sur l’année, sa plus forte baisse annuelle depuis 2022. Seuls août (+41 %) et septembre (+15 %) ont été positifs en 2026.",
      "u": "https://www.cryptopolitan.com/solana-faces-worst-quarterly-loss-four-years/"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "Afterglow ajoute une protection post-quantique facultative à Solana",
+     "s": "L’outil de Blueshift permet aux validateurs de signer environ toutes les 13 secondes un point de contrôle résistant aux ordinateurs quantiques. Il est déployé sur le réseau principal, mais reste expérimental, non audité et hors de la feuille de route officielle.",
+     "u": "https://solanacompass.com/news/blueshifts-afterglow-brings-opt-in-post-quantum-finality-checkpoints-to-solana-unaudited"
     }
    ]
   },
@@ -984,6 +1026,12 @@
      "t": "Hyperliquid Strategies retire encore 245 870 HYPE du staking",
      "s": "Ce retrait (environ 16 M$) porte le total de décembre à environ 75 M$, un peu moins de 3 % de ses 39 M de HYPE. Les jetons seront disponibles le 6 janvier 2027 ; aucune vente n’est confirmée.",
      "u": "https://crypto.news/hyperliquid-strategies-unstakes-75m-hype/"
+    },
+    {
+     "d": "2027-01-01",
+     "t": "Bilan 2026 : 3,7 M d’utilisateurs sur Hyperliquid",
+     "s": "C’est 2,3 M de plus qu’un an avant. Les positions ouvertes ont culminé à 18 Md$ en 2026 et les dépôts en stablecoins à 7,7 Md$, un record ; ce sont des pics annuels, pas les niveaux de fin d’année.",
+     "u": "https://crypto.news/hyperliquid-users-37m-open-interest-18b-2026/"
     }
    ]
   },
@@ -1276,12 +1324,12 @@
    "dilution": "Pas de dilution nette : les rachats d’actions (plus de 20 Md$ par trimestre, 227 Md$ d’autorisation restante) dépassent les actions émises pour rémunérer les salariés, ce qui fait baisser lentement le nombre d’actions.",
    "calendrier": [
     {
-     "d": "2027-01",
-     "t": "Entrée en vigueur prévue le 1er janvier, sans la signature de Donald Trump, de la loi américaine limitant l’exportation des puces d’IA."
-    },
-    {
      "d": "2027-02",
      "t": "Résultats le 24 février (date attendue) du 4e trimestre de l’exercice 2027 (prévision : 130 Md$ de chiffre d’affaires)."
+    },
+    {
+     "d": "2027-03",
+     "t": "Règles américaines attendues vers le 2 mars sur l’accès à distance (cloud) aux puces d’IA depuis les pays visés, dont la Chine."
     }
    ],
    "news": [
@@ -1404,6 +1452,18 @@
      "t": "Google viserait autant de puces d’IA que Nvidia en 2027, l’action perd 2,5 %",
      "s": "Selon Reuters, qui cite des sources anonymes, Google attend une production de ses puces TPU à peu près égale à celle de Nvidia ; Alphabet n’a pas commenté. L’action Nvidia clôture à 136,67 $ le 30 décembre.",
      "u": "https://www.fxleaders.com/news/2026/12/31/top-big-tech-movers-nvidia-stock-google-ai-chips/"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "Nvidia termine 2026 en baisse de plus de 27 %",
+     "s": "L’action clôture à 134,85 $ (-1,3 % sur la séance), loin de son plus haut de 243,37 $. Crise de direction, annulations de commandes et durcissement des exportations ont pesé, malgré un chiffre d’affaires trimestriel en hausse de 103 %.",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-31-223921054.html"
+    },
+    {
+     "d": "2027-01-01",
+     "t": "La loi américaine sur les puces d’IA prend effet",
+     "s": "Elle interdit la vente des puces Blackwell à la Chine, mais des modèles moins avancés comme la H200 restent autorisables. L’amende maximale passe d’environ 374 000 $ à 1,2 M$ par infraction, et les puces exportées devront intégrer un contrôle anti-détournement d’ici un an.",
+     "u": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
     }
    ]
   }
