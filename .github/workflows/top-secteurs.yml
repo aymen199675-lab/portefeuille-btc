@@ -1,0 +1,21 @@
+name: Plus grosses actions par secteur
+on:
+  schedule:
+    - cron: '12 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  top:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Classer les actions de chaque secteur
+        run: python3 -u scripts/top_secteurs.py
+      - name: Enregistrer
+        run: |
+          git add data/top-secteurs.json
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Plus grosses actions par secteur : $(date -u +%F)"
+          git pull --rebase -q && git push
