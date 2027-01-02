@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01",
+ "maj": "2027-01-02",
  "alias": {
   "COIN": "XCOIN",
   "CRCL": "XCRCL",
@@ -191,6 +191,18 @@
      "t": "Le bitcoin retombe vers 49 100 $ pour le Nouvel An",
      "s": "Il perd environ 4 % en 24 h et efface une bonne partie du rebond de la veille, alors que Donald Trump dit n’avoir pas encore décidé de nouvelles frappes contre l’Iran. Le pétrole Brent bondit de 7,1 % et 90,1 M$ de positions acheteuses sur le bitcoin sont liquidées.",
      "u": "https://crypto.news/why-bitcoin-price-down-today-january-1/"
+    },
+    {
+     "d": "2027-01-01",
+     "t": "Le bitcoin ouvre 2027 à 47 346 $, plus basse clôture depuis le 23 décembre",
+     "s": "Il perd 4 % le 1er janvier, sa deuxième baisse de suite, et se situe 51 % sous sa plus haute clôture de 2026 (96 929 $ le 14 janvier). Aucune cause précise n’est confirmée.",
+     "u": "https://riotimesonline.com/crypto-markets-bitcoin-majors-friday-january-1-2027"
+    },
+    {
+     "d": "2027-01-01",
+     "t": "7,29 Md$ sortis des ETF bitcoin en 2026, première année négative",
+     "s": "Après 453,9 M$ d’entrées nettes jusqu’à fin octobre, les fonds américains ont perdu 6,2 Md$ en novembre et 1,54 Md$ en décembre. Le GBTC de Grayscale (-3,29 Md$) et l’IBIT de BlackRock (-2,39 Md$) ont subi les plus gros retraits.",
+     "u": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-starts-2027-below-50k-183300481.html"
     }
    ]
   },
@@ -209,6 +221,10 @@
    ],
    "dilution": "Pas de blocage d’actions en cours. La dilution vient surtout de la rémunération en actions des salariés, compensée en partie par un programme de rachat de 4 Md$ autorisé en janvier 2026 (1,9 Md$ utilisés au 31 mars 2026).",
    "calendrier": [
+    {
+     "d": "2027-01",
+     "t": "Contrats sur actions : reprise des échanges attendue le 4 janvier avec une échéance en 2036, non confirmée ; la CFTC a jusqu’au 5 janvier pour appliquer la suspension ordonnée par le juge."
+    },
     {
      "d": "2027-02",
      "t": "Résultats du 4e trimestre et de l’année 2026 (date à confirmer)."
@@ -340,6 +356,12 @@
      "t": "Coinbase donne une échéance à ses contrats sur actions pour contourner le blocage",
      "s": "Sa filiale de dérivés a déposé auprès de la CFTC une modification de 58 contrats (56 actions et 2 ETF), qui expireraient désormais en décembre 2036 au lieu d’être perpétuels. Elle prend effet le 1er janvier 2027, mais rien ne dit si les échanges peuvent reprendre malgré la décision du juge.",
      "u": "https://www.cryptotimes.io/2027/01/01/coinbase-files-new-rule-after-court-blocks-equity-perpetual-trading/"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "L’action Coinbase perd 58 % en 2026",
+     "s": "Elle termine l’année à 94,46 $, contre 226,14 $ fin 2025.",
+     "u": "https://www.crypto-reporter.com/news/riot-platforms-gained-34-2-in-2026-while-coinbase-and-strategy-fell-about-58-135024/"
     }
    ]
   },
@@ -463,6 +485,12 @@
      "t": "Le directeur financier de Circle part, une remplaçante par intérim nommée",
      "s": "Le départ de Jeremy Fox-Geen, annoncé en septembre, prend effet le 31 décembre. Tamara Schulz, directrice comptable, assure l’intérim dès le 1er janvier 2027 ; Circle précise qu’il n’y a aucun désaccord sur les comptes.",
      "u": "https://kalkine.com/news/announcements/tamara-schulz-named-circle-internet-group-interim-cfo"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "L’action Circle perd près de 45 % en 2026",
+     "s": "Elle termine l’année à 43,89 $, contre 79,30 $ fin 2025, un peu au-dessus de son plus bas historique de 39,22 $ touché le 16 décembre.",
+     "u": "https://www.crypto-reporter.com/news/riot-platforms-gained-34-2-in-2026-while-coinbase-and-strategy-fell-about-58-135024/"
     }
    ]
   },
@@ -748,7 +776,7 @@
     {
      "d": "2026-12-28",
      "t": "Lido propose de passer ses validateurs à des clés post-quantiques",
-     "s": "Un premier vote est prévu à partir du 11 janvier 2027. Lors de la mise à jour Izar, un validateur sans nouvelle clé enregistrée serait sorti du réseau et ses ETH bloqués environ 73 jours sans récompense.",
+     "s": "Le vote, d’abord prévu le 11 janvier 2027, est avancé au 4 janvier. Lors de la mise à jour Izar, un validateur sans nouvelle clé enregistrée serait sorti du réseau et ses ETH bloqués environ 73 jours sans récompense.",
      "u": "https://research.lido.fi/t/lido-core-staking-pqai-plan/12348"
     },
     {
@@ -792,6 +820,12 @@
      "t": "8 509 anciens validateurs doivent changer de format avant Izar",
      "s": "Ces validateurs au format d’origine « 0x00 » détiennent environ 317 300 ETH et doivent être convertis avant la mise à jour Izar. Les ETH dont les clés de retrait sont perdues resteraient bloqués ; les clients des services de staking n’ont rien à faire.",
      "u": "https://www.cryptotimes.io/2026/12/31/ethereum-starts-phasing-out-0x00-validators-holding-317300-eth/"
+    },
+    {
+     "d": "2027-01-01",
+     "t": "Environ 1,5 Md$ sortis des ETF Ethereum en 2026",
+     "s": "Ces fonds américains détiennent environ 5,2 M d’ETH au 30 décembre, soit 15 % de moins qu’un an plus tôt, selon Trader T. Octobre a été leur pire mois (-1,61 Md$) ; l’ETH a perdu environ 47 % sur l’année.",
+     "u": "https://www.kucoin.com/news/flash/2026-u-s-spot-bitcoin-and-ethereum-etfs-record-net-outflows-of-7-29b-and-1-52b"
     }
    ]
   },
@@ -905,6 +939,12 @@
      "t": "Afterglow ajoute une protection post-quantique facultative à Solana",
      "s": "L’outil de Blueshift permet aux validateurs de signer environ toutes les 13 secondes un point de contrôle résistant aux ordinateurs quantiques. Il est déployé sur le réseau principal, mais reste expérimental, non audité et hors de la feuille de route officielle.",
      "u": "https://solanacompass.com/news/blueshifts-afterglow-brings-opt-in-post-quantum-finality-checkpoints-to-solana-unaudited"
+    },
+    {
+     "d": "2027-01-01",
+     "t": "Contrats perpétuels : plus faible semaine sur Solana depuis janvier 2024",
+     "s": "Le volume tombe à 1,67 Md$ sur sept jours (-19,6 % en une semaine), dont 945 M$ sur Jupiter. Les échanges au comptant tiennent mieux, à 7,24 Md$ (+1,4 %), et le SOL est brièvement passé à 59,08 $.",
+     "u": "https://crypto.news/solana-price-60-perps-volume-three-year-low"
     }
    ]
   },
@@ -1032,6 +1072,18 @@
      "t": "Bilan 2026 : 3,7 M d’utilisateurs sur Hyperliquid",
      "s": "C’est 2,3 M de plus qu’un an avant. Les positions ouvertes ont culminé à 18 Md$ en 2026 et les dépôts en stablecoins à 7,7 Md$, un record ; ce sont des pics annuels, pas les niveaux de fin d’année.",
      "u": "https://crypto.news/hyperliquid-users-37m-open-interest-18b-2026/"
+    },
+    {
+     "d": "2027-01-01",
+     "t": "Hyperliquid Strategies remet en staking 903 700 HYPE",
+     "s": "Ces jetons (environ 65,3 M$), dont le retrait avait commencé le 24 décembre, sont de nouveau bloqués sur huit nouveaux portefeuilles. Ils n’ont donc pas été vendus.",
+     "u": "https://www.tokenpost.com/news/investing/85157"
+    },
+    {
+     "d": "2027-01-01",
+     "t": "13,75 M$ d’intérêts USDC pour racheter des HYPE",
+     "s": "Ce quatrième versement au fonds de rachat était programmé pour la nuit du 1er au 2 janvier, ce qui porte le total à environ 59,2 M$ depuis octobre. Il représente près de 193 000 HYPE à 71 $, mais baisse de 7,7 % par rapport à décembre.",
+     "u": "https://www.coingabbar.com/en/hyperliquid-assistance-fund-fourth-usdc-yield-payment"
     }
    ]
   },
@@ -1304,6 +1356,12 @@
      "t": "Bilan 2026 : environ 70 % du marché des oracles pour Chainlink",
      "s": "Le réseau annonce 39,5 Md$ d’actifs sécurisés et 2 758 projets utilisateurs. Plus de 16 Md$ de jetons ont migré vers son système de transferts entre blockchains, CCIP.",
      "u": "https://www.tokenpost.com/news/investing/84185"
+    },
+    {
+     "d": "2026-12-31",
+     "t": "La réserve Chainlink monte à environ 7,65 M de LINK",
+     "s": "Elle reçoit 147 003 LINK le 31 décembre, ce qui porte les dépôts du mois à environ 727 000 LINK, contre 452 134 en novembre. Elle vaut environ 56,5 M$.",
+     "u": "https://www.ad-hoc-news.de/boerse/news/marktberichte/chainlink-price-strategic-reserve-receives-147-003-link/70717894"
     }
    ]
   },
