@@ -3,9 +3,6 @@ on:
   schedule:
     - cron: '12 5 * * 1'
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-29j6b8]
-    paths: [scripts/top_secteurs.py]
 permissions:
   contents: write
 jobs:
